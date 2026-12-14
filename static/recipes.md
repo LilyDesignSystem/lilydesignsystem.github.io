@@ -63,6 +63,56 @@ Uses [card](https://lilydesignsystem.com/components/card/), [button](https://lil
 </div>
 ```
 
+## Chat composer: send a message later
+
+Uses [chat-composer](https://lilydesignsystem.com/components/chat-composer/), [date-time-local-input](https://lilydesignsystem.com/components/date-time-local-input/), [select](https://lilydesignsystem.com/components/select/). Tags: chat, schedule, time-zone, date. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html).
+
+```html
+<!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer's
+     slot, before the message. A datetime-local input has no zone, so the zone is its own required choice with nothing
+     selected: the person's own zone is never assumed (AGENTS/internationalization.md). Once both are set, a line says the
+     send time in words with the zone named; sending without a zone says what is missing instead of guessing. Zone
+     names can come from shared/zone-names (CLDR) or the time-zone picker helper. -->
+<form class="chat-composer">
+  <input
+    class="date-time-local-input"
+    type="datetime-local"
+    aria-label="Send at"
+    value="2026-12-14T09:00"
+  />
+  <select
+    class="select"
+    aria-label="Time zone"
+    required
+  >
+    <option
+      value=""
+      selected
+    >
+      Choose a time zone
+    </option>
+    <option value="Europe/London">London</option>
+    <option value="Africa/Lagos">Lagos</option>
+    <option value="Asia/Tokyo">Tokyo</option>
+    <option value="America/Sao_Paulo">São Paulo</option>
+  </select>
+  <p role="status">Choose a time zone to schedule this message.</p>
+  <textarea
+    class="chat-composer-input"
+    aria-label="Message"
+    rows="1"
+  >
+Happy birthday!</textarea>
+  <button
+    class="chat-composer-button"
+    type="submit"
+    data-state="send"
+  >
+    <span class="chat-composer-button-label">Schedule</span>
+  </button>
+</form>
+```
+
 ## Checkbox group: select all that apply
 
 Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), [checkbox-input](https://lilydesignsystem.com/components/checkbox-input/), [label](https://lilydesignsystem.com/components/label/), [hint](https://lilydesignsystem.com/components/hint/). Tags: form, choice. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html).
@@ -116,6 +166,117 @@ Uses [checkbox-group](https://lilydesignsystem.com/components/checkbox-group/), 
     >Latex</label
   >
 </fieldset>
+```
+
+## Command palette: a prefix chooses what is searched
+
+Uses [command](https://lilydesignsystem.com/components/command/). Tags: command-palette, search, scope, prefix. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html).
+
+```html
+<!-- A command palette whose first character picks the scope (tasks.md P82-T6, from spec/lessons/cresoedit). The
+     prefixes are the consumer's: here ">" for commands, "@" for symbols on this page, ":" for a line, and no prefix for
+     files. When the scope changes, the listbox is relabelled with the scope's name and the polite status line says it
+     once ("Searching symbols"); typing within a scope says nothing. Filtering and the options are the consumer's; the
+     component's keys (arrows, Enter, Escape) are unchanged. Say what the prefixes are in visible help text, since a
+     prefix nobody knows is a prefix nobody uses. -->
+<div
+  class="command"
+  role="search"
+  aria-label="Go to anything"
+>
+  <input
+    type="search"
+    autocomplete="off"
+    aria-label="Go to anything"
+    aria-controls="scoped-command-listbox"
+    aria-describedby="scoped-command-help"
+    value="@total"
+  />
+  <p id="scoped-command-help">
+    Start with &gt; for commands, @ for symbols, or : for a line number.
+  </p>
+  <div
+    role="listbox"
+    id="scoped-command-listbox"
+    aria-label="Symbols"
+  >
+    <div
+      role="option"
+      aria-selected="false"
+    >
+      budgetTotal
+    </div>
+    <div
+      role="option"
+      aria-selected="false"
+    >
+      totalByMonth
+    </div>
+  </div>
+  <p role="status">Searching symbols</p>
+</div>
+```
+
+## Document list: the files an agent reply changed
+
+Uses [document-list](https://lilydesignsystem.com/components/document-list/), [document-list-item](https://lilydesignsystem.com/components/document-list-item/), [button](https://lilydesignsystem.com/components/button/). Tags: ai, agent, files, diff, undo. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html).
+
+```html
+<!-- The files one agent reply changed (tasks.md P82-T5, from spec/lessons/cresoedit). Each file links to its change,
+     and its counts are text from the consumer's own template ("12 lines added, 3 removed"), linked to the link with
+     aria-describedby, so a screen reader hears them with the file and a forced-colours or colour-blind reader still
+     reads them. The bar beside them is decoration only: aria-hidden, drawn by the consumer's CSS from data-added and
+     data-removed. One Undo per reply, after its list, described by the reply's heading. Once
+     it is used, its button goes, focus moves to that heading (tabindex="-1") and the status line says once what was
+     undone. -->
+<ul
+  class="document-list"
+  aria-label="Files changed in this reply"
+>
+  <li class="document-list-item">
+    <a
+      href="/changes/412/src/budget.ts"
+      aria-describedby="changed-file-1-counts"
+      >src/budget.ts</a
+    >
+    <span
+      class="document-list-item-counts"
+      id="changed-file-1-counts"
+      >12 lines added, 3 removed</span
+    >
+    <span
+      class="document-list-item-bar"
+      aria-hidden="true"
+      data-added="12"
+      data-removed="3"
+    ></span>
+  </li>
+  <li class="document-list-item">
+    <a
+      href="/changes/412/README.md"
+      aria-describedby="changed-file-2-counts"
+      >README.md</a
+    >
+    <span
+      class="document-list-item-counts"
+      id="changed-file-2-counts"
+      >1 line added, 0 removed</span
+    >
+    <span
+      class="document-list-item-bar"
+      aria-hidden="true"
+      data-added="1"
+      data-removed="0"
+    ></span>
+  </li>
+</ul>
+<button
+  class="button"
+  type="button"
+>
+  Undo the changes from this reply
+</button>
+<p role="status"></p>
 ```
 
 ## Field: browser autocomplete
@@ -642,6 +803,144 @@ Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](http
 </form>
 ```
 
+## Line chart: step through the points on the table
+
+Uses [line-chart](https://lilydesignsystem.com/components/line-chart/), [table](https://lilydesignsystem.com/components/table/). Tags: chart, keyboard, table. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html).
+
+```html
+<!-- The graphic is role="img" with nothing focusable in it; the data table beside it is where a keyboard user steps
+     through the points (decision beside the chart pattern in AGENTS/components.md). The rows take a roving tab stop:
+     the row in the tab order has tabindex="0" and the rest tabindex="-1". The consumer's script moves it: Up and Down
+     a row, Home and End to the first and last, focusing the new row; when a row has focus it sets data-active="true" on
+     the point with the same index, and clears it on blur, so the consumer's CSS can ring that point. A screen reader
+     keeps reading mode and its own table commands. Working example: /chart-points in the SvelteKit app. -->
+<figure class="line-chart">
+  <div
+    class="line-chart-graphic"
+    role="img"
+    aria-label="Resting heart rate over 3 days, from 61 to 64 beats per minute; the table below has each day"
+  >
+    <svg
+      viewBox="0 0 120 60"
+      aria-hidden="true"
+    >
+      <polyline
+        points="20,30 60,42 100,22"
+        fill="none"
+        stroke="currentColor"
+      />
+      <circle
+        class="line-chart-point"
+        cx="20"
+        cy="30"
+        r="4"
+      />
+      <circle
+        class="line-chart-point"
+        cx="60"
+        cy="42"
+        r="4"
+      />
+      <circle
+        class="line-chart-point"
+        cx="100"
+        cy="22"
+        r="4"
+      />
+    </svg>
+  </div>
+  <div class="line-chart-data-table">
+    <table class="table">
+      <caption>
+        Resting heart rate, beats per minute
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col">Beats per minute</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr tabindex="0">
+          <th scope="row"><time datetime="2026-12-07">Monday 7 December</time></th>
+          <td>64</td>
+        </tr>
+        <tr tabindex="-1">
+          <th scope="row"><time datetime="2026-12-08">Tuesday 8 December</time></th>
+          <td>61</td>
+        </tr>
+        <tr tabindex="-1">
+          <th scope="row"><time datetime="2026-12-09">Wednesday 9 December</time></th>
+          <td>66</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+```
+
+## QR code image: pair a device with a code
+
+Uses [qr-code-image](https://lilydesignsystem.com/components/qr-code-image/), [timer](https://lilydesignsystem.com/components/timer/), [collection-list](https://lilydesignsystem.com/components/collection-list/), [collection-list-item](https://lilydesignsystem.com/components/collection-list-item/), [button](https://lilydesignsystem.com/components/button/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/). Tags: pairing, device, sign-in, qr-code, expiry. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html).
+
+```html
+<!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by
+     side, so a person who cannot scan types it; the image's name carries the code too. The expiry is said in words, and
+     the countdown is a role="timer", which is not live: a screen reader reads it when asked, never every second. When
+     the code expires, a polite status line says so once and offers a new one. Each paired device has its own Revoke,
+     named with the device, and a revoke is said once. The QR drawing is the consumer's (any QR library's SVG). The
+     catalog's device-record-list is a patient's medical devices, so it is not used for signed-in devices. -->
+<div
+  class="qr-code-image"
+  role="img"
+  aria-label="QR code for the pairing code 4821 7390"
+>
+  <svg
+    viewBox="0 0 21 21"
+    aria-hidden="true"
+  ></svg>
+</div>
+<p>Or type this code on the new device: <strong>4821 7390</strong></p>
+<p>
+  This code works for 10 minutes. Time left:
+  <time
+    class="timer"
+    role="timer"
+    aria-label="Time left"
+    datetime="PT9M42S"
+    >9:42</time
+  >
+</p>
+<p role="status"></p>
+
+<h2 id="paired-devices">Paired devices</h2>
+<ul
+  class="collection-list"
+  aria-labelledby="paired-devices"
+>
+  <li class="collection-list-item">
+    <h3 class="collection-list-item-heading">Pixel 8</h3>
+    <p class="collection-list-item-meta">Paired 2 December 2026</p>
+    <button
+      class="button"
+      type="button"
+    >
+      Revoke<span class="screen-reader-span"> Pixel 8</span>
+    </button>
+  </li>
+  <li class="collection-list-item">
+    <h3 class="collection-list-item-heading">Kitchen tablet</h3>
+    <p class="collection-list-item-meta">Paired 9 November 2026</p>
+    <button
+      class="button"
+      type="button"
+    >
+      Revoke<span class="screen-reader-span"> Kitchen tablet</span>
+    </button>
+  </li>
+</ul>
+```
+
 ## Radio group: a follow-up question shown for one answer
 
 Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio-input](https://lilydesignsystem.com/components/radio-input/), [label](https://lilydesignsystem.com/components/label/), [field](https://lilydesignsystem.com/components/field/), [hint](https://lilydesignsystem.com/components/hint/), [text-input](https://lilydesignsystem.com/components/text-input/). Tags: form, choice, conditional. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html).
@@ -766,4 +1065,173 @@ Uses [radio-group](https://lilydesignsystem.com/components/radio-group/), [radio
     >By video</label
   >
 </fieldset>
+```
+
+## Sortable list: drag as well as the buttons
+
+Uses [sortable-list](https://lilydesignsystem.com/components/sortable-list/), [sortable-list-item](https://lilydesignsystem.com/components/sortable-list-item/). Tags: sortable, drag, pointer, keyboard. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html).
+
+```html
+<!-- Dragging is an extra, never the only way to move an item (WCAG 2.5.7): the move buttons stay on every item, keep
+     focus and work from the keyboard, and the polite status line below says where an item went, once per move, as it
+     does for a button press. The handle is for a pointer only, so it is aria-hidden and not focusable; give it a target
+     of at least 24 by 24 CSS pixels (WCAG 2.5.8).
+
+     The consumer's script, with Pointer Events (one code path for mouse, pen and touch):
+       pointerdown on a handle: note the item and its index, call handle.setPointerCapture(event.pointerId), and set
+         data-dragging="true" on the item for the consumer's CSS.
+       pointermove: move the item with a transform by the pointer's offset, and work out the target index from the
+         other items' midpoints (getBoundingClientRect, read again on every move, since the list may have scrolled).
+       pointerup: move the li to the target index, the same way the buttons do (in HTML, Web Components, Nunjucks and
+         Alpine the list's "move" event fires; in a framework, reorder the list), clear the transform and
+         data-dragging, and announce the new place once.
+       pointercancel, or Escape while dragging: put the item back where it started and announce nothing.
+
+     Limits to handle in the consumer's code and CSS:
+       Stacking contexts: a dragged item with a transform can pass under a later sibling or an ancestor with its own
+         z-index, transform or opacity; give the dragged item position: relative and a z-index above its list, and keep
+         the list itself out of a clipping ancestor (overflow: hidden) while dragging.
+       Touch: set touch-action: none on the handle only, never on the whole item or list, so a swipe elsewhere still
+         scrolls the page; a long press on the handle can open the platform's text selection or context menu, so
+         prevent the contextmenu event on the handle and set user-select: none on it.
+       A scrolling ancestor: pointer capture does not scroll. Near the top or bottom edge of the scroll container,
+         scroll it a little on each pointermove (scrollBy), and recompute the target index after it scrolls.
+       Reduced motion: under prefers-reduced-motion: reduce, move the item without an animated settle.
+
+     Example: /sortable-priorities in the SvelteKit app has the buttons and status; this recipe adds the handle. -->
+<ol
+  class="sortable-list"
+  aria-label="Your priorities, most important first"
+>
+  <li class="sortable-list-item">
+    <span
+      class="sortable-list-item-handle"
+      aria-hidden="true"
+    ></span>
+    Sleep
+    <button
+      type="button"
+      class="sortable-list-item-up"
+      aria-label="Move Sleep up"
+    >
+      Up
+    </button>
+    <button
+      type="button"
+      class="sortable-list-item-down"
+      aria-label="Move Sleep down"
+    >
+      Down
+    </button>
+  </li>
+  <li class="sortable-list-item">
+    <span
+      class="sortable-list-item-handle"
+      aria-hidden="true"
+    ></span>
+    Walking
+    <button
+      type="button"
+      class="sortable-list-item-up"
+      aria-label="Move Walking up"
+    >
+      Up
+    </button>
+    <button
+      type="button"
+      class="sortable-list-item-down"
+      aria-label="Move Walking down"
+    >
+      Down
+    </button>
+  </li>
+  <li class="sortable-list-item">
+    <span
+      class="sortable-list-item-handle"
+      aria-hidden="true"
+    ></span>
+    Medication on time
+    <button
+      type="button"
+      class="sortable-list-item-up"
+      aria-label="Move Medication on time up"
+    >
+      Up
+    </button>
+    <button
+      type="button"
+      class="sortable-list-item-down"
+      aria-label="Move Medication on time down"
+    >
+      Down
+    </button>
+  </li>
+</ol>
+<p
+  class="sortable-list-status"
+  role="status"
+  aria-live="polite"
+></p>
+```
+
+## Tool call: ask before acting
+
+Uses [tool-call](https://lilydesignsystem.com/components/tool-call/), [tool-call-name](https://lilydesignsystem.com/components/tool-call-name/), [tool-call-status](https://lilydesignsystem.com/components/tool-call-status/), [tool-call-input](https://lilydesignsystem.com/components/tool-call-input/), [button-group](https://lilydesignsystem.com/components/button-group/), [button](https://lilydesignsystem.com/components/button/). Tags: ai, agent, permission, confirmation. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html).
+
+```html
+<!-- An agent asks before it acts (tasks.md P82-T4, from spec/lessons/cresoedit). The question names the action and its
+     target in the consumer's words ("Delete 3 files in the Drafts folder?"), never a bare "Allow this tool?", and the
+     input lists exactly what would change. Allow and Deny are real buttons in a group named by the question.
+     - When the request appears, move focus to the group (tabindex="-1"), so a keyboard or screen-reader user is at it.
+     - When it is answered, remove the buttons, move focus to the summary, and write the outcome once into the polite
+       status line after the record. The status word in the summary changes too.
+     - A request that times out is denied, never approved: the outcome says nothing was done. -->
+<details
+  class="tool-call"
+  data-status="pending"
+  open
+>
+  <summary class="tool-call-summary">
+    <span class="tool-call-name">delete_files</span>
+    <span
+      class="tool-call-status"
+      data-status="pending"
+      >Waiting for you</span
+    >
+  </summary>
+  <div class="tool-call-content">
+    <div
+      class="tool-call-input"
+      role="group"
+      aria-label="Files"
+    >
+      <ul>
+        <li>drafts/budget-2025-old.txt</li>
+        <li>drafts/notes-copy.txt</li>
+        <li>drafts/untitled-3.txt</li>
+      </ul>
+    </div>
+    <p id="permission-question">Delete 3 files in the Drafts folder?</p>
+    <div
+      class="button-group"
+      role="group"
+      aria-labelledby="permission-question"
+      tabindex="-1"
+    >
+      <button
+        class="button"
+        type="button"
+      >
+        Allow
+      </button>
+      <button
+        class="button"
+        type="button"
+      >
+        Deny
+      </button>
+    </div>
+  </div>
+</details>
+<p role="status"></p>
 ```

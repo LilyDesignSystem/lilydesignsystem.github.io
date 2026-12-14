@@ -731,7 +731,67 @@ from a recipe per core component, with a light and a dark form; the national ide
 [spec/components](spec/components/index.md#card-images). Tasks:
 [tasks.md](tasks.md#phase-78--component-card-images-2026-12-10).
 
-Status (2026-12-10): 486 core images and the shared national image drawn; the components page shows them; not yet deployed.
+Status (2026-12-10): 486 core images and the shared national image drawn; the components page shows them; deployed 2026-12-10.
+
+## Phase 79 — Framework documentation pages (2026-12-10)
+
+The docs site gains pages per framework: `/{framework}/components/` and `/{framework}/components/{slug}/` for the ten web
+catalogs, so a React or Svelte developer reads the install line, the import, the props and the usage in their own
+framework, and reaches its source and tests. The data is read from the packages by `bin/generate-framework-docs`; the
+contract and live example stay on the catalog page. Contract:
+[spec/examples](spec/examples/index.md#framework-pages-on-the-docs-site). Tasks:
+[tasks.md](tasks.md#phase-79--framework-documentation-pages-2026-12-10).
+
+Status (2026-12-10): built for the ten web frameworks (6,705 component pages); not yet deployed.
+
+## Phase 80 — Lessons from svelte-sheet and svelte-draw (2026-12-11)
+
+A review of svelte-sheet, a Svelte spreadsheet with a formula engine, and svelte-draw, the infinite canvas whose record store
+it uses (both MIT, young, by one author). Neither is a headless library to adopt, and Lily's `data-grid` already has most of
+svelte-sheet's grid. The lessons: numbers typed with a decimal comma (today `NaN`), an undo that never overwrites a later
+change, typing to start editing with input methods, kept state tested against fresh state, stored grid state that survives a
+change of shape, a written rule that a drawn surface is never the only way, and a picker choice that follows to other open
+tabs. English default labels, a shipped stylesheet and a spreadsheet component are declined. Findings:
+[spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md). Tasks:
+[tasks.md](tasks.md#phase-80--lessons-from-svelte-sheet-and-svelte-draw-2026-12-11).
+
+Status (2026-12-11): researched; nothing built.
+
+## Phase 81 — Lessons from svelte-board (2026-12-11)
+
+A review of svelte-board, a young MIT kanban board for Svelte built on svelte-draw's store. Lily's `kanban-board` is far
+ahead of it (move menu, reorder, drop positions, WIP limits, swimlanes, undo, virtualization, ten frameworks). The
+lessons are its gaps: moving a card by touch, where a card landed in a cross-column announcement, focus and drops around a
+collapsed column, scrolling while dragging, and order keys that survive two editors. Arrow-key carrying, English default
+words and a shipped stylesheet are declined. Findings: [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md).
+Tasks: [tasks.md](tasks.md#phase-81--lessons-from-svelte-board-2026-12-11).
+
+Status (2026-12-11): researched; nothing built.
+
+## Phase 82 — Lessons from CresoEdit (2026-12-13)
+
+A review of CresoEdit, a GPL Rust/GPUI code editor that puts nine coding-agent CLIs in one chat interface. It is an
+application, so the lessons are rules and patterns, not components. The rules:
+
+- **Unused means free:** a closed component keeps no timers or listeners.
+- **A table of every network connection**, beside a plain "no telemetry" statement.
+- **Muted text in the contrast gate.** Its own themes pass body text but fail comments and line numbers in most themes,
+  which shows where themes slip.
+
+The patterns are agent-interface recipes on Lily's existing components: changed files, a tool permission request, a
+scheduled message, a pairing code, and a command palette scoped by prefix.
+
+Declined:
+
+- native rendering, as its documentation says nothing on accessibility;
+- capturing desktop shortcuts;
+- a file-size ratchet;
+- copying anything, as its licence is GPL-3.0-or-later.
+
+Findings: [spec/lessons/cresoedit](spec/lessons/cresoedit/index.md). Tasks:
+[tasks.md](tasks.md#phase-82--lessons-from-cresoedit-2026-12-13).
+
+Status (2026-12-13): researched; nothing built.
 
 ---
 

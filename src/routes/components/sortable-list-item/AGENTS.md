@@ -29,16 +29,33 @@
 
 - Tab: move to each item's move-up and move-down buttons
 - Enter or Space on a move button: move the item one place; focus stays on that button, so pressing again keeps moving it
+- Enter or Space on move to the top or move to the bottom (when given): move the item to that end; focus stays on the button
 
 ## Props
 
 - `moveUpLabel`: string (required) -- the move-up button's name, naming the item, such as "Move Milk up"
 - `moveDownLabel`: string (required) -- the move-down button's name, such as "Move Milk down"
-- `first`: boolean (default: false) -- the item is first, so its move-up button is `aria-disabled`
-- `last`: boolean (default: false) -- the item is last, so its move-down button is `aria-disabled`
-- `onMoveUp`, `onMoveDown`: callbacks (optional) -- move the item in the consumer's own list. Angular: `moveUp` and `moveDown` outputs. Blazor: `OnMoveUp` and `OnMoveDown`. Web Components, HTML, Nunjucks and Alpine: the list moves the item itself and dispatches `move` (detail: `{from, to}`)
+- `moveFirstLabel`: string (optional) -- the move-to-the-top button's name, such as "Move Milk to the top"; without it there is no such button. The button (`sortable-list-item-first`) comes before move up. Web Components: `move-first-label`. Blazor: `MoveFirstLabel`
+- `moveLastLabel`: string (optional) -- the move-to-the-bottom button's name; without it there is no such button. The button (`sortable-list-item-last`) comes after move down. Web Components: `move-last-label`. Blazor: `MoveLastLabel`
+- `first`: boolean (default: false) -- the item is first, so its move-up (and move-to-the-top) button is `aria-disabled`
+- `last`: boolean (default: false) -- the item is last, so its move-down (and move-to-the-bottom) button is `aria-disabled`
+- `onMoveUp`, `onMoveDown`, `onMoveFirst`, `onMoveLast`: callbacks (optional) -- move the item in the consumer's own list. Angular: `moveUp`, `moveDown`, `moveFirst` and `moveLast` outputs. Vue: the same four events. Blazor: `OnMoveUp`, `OnMoveDown`, `OnMoveFirst` and `OnMoveLast`. Web Components, HTML, Nunjucks and Alpine: the list moves the item itself and dispatches `move` (detail: `{from, to}`)
 - `children`: slot (required) -- the item's content
 - `...restProps`: unknown -- additional attributes spread onto the `<li>`
+
+## Controls inside an item
+
+An item may hold its own controls, such as a text field and a "Remove" button, before its move buttons. The list takes no keys
+of its own, so typing, arrow keys and Home and End in a field work as usual, and Tab goes through the item's controls in order.
+
+When the consumer removes an item, it moves focus so it never falls to `<body>` (WCAG 2.4.3):
+
+1. to the same control in the next item (its "Remove" button);
+2. if the last item was removed, to that control in the new last item;
+3. if the list is now empty, to the control that adds an item, or the list's heading.
+
+Name each control with the item it belongs to ("Remove question 2"), and say what happened in a polite `status`. Example:
+`/appointment-questions` in the SvelteKit app, checked by `e2e/appointment-questions.spec.ts`.
 
 ## Acceptance Criteria
 
@@ -52,7 +69,7 @@
 - Not yet checked with a screen reader.
 - No dragging: a consumer can add pointer dragging on top, as long as the buttons stay.
 - The new position is not announced by the component; pair it with `status` and say it in the consumer's language (WCAG 4.1.3).
-- One place at a time: moving an item to the top of a long list takes a press per place.
+- Without `moveFirstLabel` and `moveLastLabel`, moving an item to the top of a long list takes a press per place; give both for a long list.
 
 ### Disabled controls
 

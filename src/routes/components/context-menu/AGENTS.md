@@ -37,6 +37,8 @@
 - Home: Move focus to the first menu item
 - End: Move focus to the last menu item
 - Escape: Close the menu
+- Enter or Space on an item: activates it and closes the menu, and a click on an item closes it too; focus returns to what opened it (APG menu button; tasks.md P75-T2a; every catalog)
+- Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press elsewhere leaves it where the person pressed (on `<body>` after plain text, and in WebKit after a control). The table is in `components/popover/spec/index.md`.
 
 ## Props
 
@@ -54,6 +56,14 @@
 - Could use: CSS anchor positioning (positioning at the pointer stays consumer CSS)
 - Notes: No declarative trigger (right-click or long-press), so open calls showPopover(); top layer, Escape and light dismiss from the browser. Blazor was a bare stub, ported from Svelte with the focus code in Popover.razor.js (P18-T11, 2026-10-30).
 - Source: `spec/competitive-position/native-primitives.tsv` (P16-T4)
+
+## Opening on a right-click
+
+macOS fires `contextmenu` on the mouse button's press, not its release. A menu shown then was closed again by the same
+click's `pointerup`, the Popover API's light dismiss, so it flashed and vanished (seen in Firefox and WebKit in Vitest
+browser mode, tasks.md P75-T1). While the menu is open, a `pointerup` with no `pointerdown` before it is that
+release, and the close it causes is undone; any other press or key ends the watch, and a closed menu keeps no
+listeners. The watch is `shared/context-menu-release.ts`, in every catalog: Svelte (browser-tested in Chromium, Firefox and WebKit, `browser-tests/more-overlays.browser.ts`), React, Vue, Solid, Angular, Web Components, Alpine (`lily-alpine.js`), the HTML snippet's script and Blazor's `Popover.razor.js` (`contextMenu` option), each with a test that fails without it. Nunjucks, where the consumer's script shows the menu, ships it as `context-menu-release.js` beside the macro, whose comment says how to call it.
 
 ## Acceptance Criteria
 

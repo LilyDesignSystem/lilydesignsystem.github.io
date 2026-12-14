@@ -79,6 +79,56 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="chat-composer-scheduled-message">
+        <h2 id="chat-composer-scheduled-message">Chat composer: send a message later</h2>
+        <p>Uses <a href="/components/chat-composer/">chat-composer</a>, <a href="/components/date-time-local-input/">date-time-local-input</a>, <a href="/components/select/">select</a>. Tags: chat, schedule, time-zone, date. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Chat composer: send a message later markup"><code>&lt;!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer&#x27;s
+     slot, before the message. A datetime-local input has no zone, so the zone is its own required choice with nothing
+     selected: the person&#x27;s own zone is never assumed (AGENTS/internationalization.md). Once both are set, a line says the
+     send time in words with the zone named; sending without a zone says what is missing instead of guessing. Zone
+     names can come from shared/zone-names (CLDR) or the time-zone picker helper. --&gt;
+&lt;form class=&quot;chat-composer&quot;&gt;
+  &lt;input
+    class=&quot;date-time-local-input&quot;
+    type=&quot;datetime-local&quot;
+    aria-label=&quot;Send at&quot;
+    value=&quot;2026-12-14T09:00&quot;
+  /&gt;
+  &lt;select
+    class=&quot;select&quot;
+    aria-label=&quot;Time zone&quot;
+    required
+  &gt;
+    &lt;option
+      value=&quot;&quot;
+      selected
+    &gt;
+      Choose a time zone
+    &lt;/option&gt;
+    &lt;option value=&quot;Europe/London&quot;&gt;London&lt;/option&gt;
+    &lt;option value=&quot;Africa/Lagos&quot;&gt;Lagos&lt;/option&gt;
+    &lt;option value=&quot;Asia/Tokyo&quot;&gt;Tokyo&lt;/option&gt;
+    &lt;option value=&quot;America/Sao_Paulo&quot;&gt;São Paulo&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;p role=&quot;status&quot;&gt;Choose a time zone to schedule this message.&lt;/p&gt;
+  &lt;textarea
+    class=&quot;chat-composer-input&quot;
+    aria-label=&quot;Message&quot;
+    rows=&quot;1&quot;
+  &gt;
+Happy birthday!&lt;/textarea&gt;
+  &lt;button
+    class=&quot;chat-composer-button&quot;
+    type=&quot;submit&quot;
+    data-state=&quot;send&quot;
+  &gt;
+    &lt;span class=&quot;chat-composer-button-label&quot;&gt;Schedule&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="checkbox-group-select-all-that-apply">
         <h2 id="checkbox-group-select-all-that-apply">Checkbox group: select all that apply</h2>
         <p>Uses <a href="/components/checkbox-group/">checkbox-group</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html">Source</a>.</p>
@@ -132,6 +182,117 @@
     &gt;Latex&lt;/label
   &gt;
 &lt;/fieldset&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="command-scoped-search">
+        <h2 id="command-scoped-search">Command palette: a prefix chooses what is searched</h2>
+        <p>Uses <a href="/components/command/">command</a>. Tags: command-palette, search, scope, prefix. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Command palette: a prefix chooses what is searched markup"><code>&lt;!-- A command palette whose first character picks the scope (tasks.md P82-T6, from spec/lessons/cresoedit). The
+     prefixes are the consumer&#x27;s: here &quot;&gt;&quot; for commands, &quot;@&quot; for symbols on this page, &quot;:&quot; for a line, and no prefix for
+     files. When the scope changes, the listbox is relabelled with the scope&#x27;s name and the polite status line says it
+     once (&quot;Searching symbols&quot;); typing within a scope says nothing. Filtering and the options are the consumer&#x27;s; the
+     component&#x27;s keys (arrows, Enter, Escape) are unchanged. Say what the prefixes are in visible help text, since a
+     prefix nobody knows is a prefix nobody uses. --&gt;
+&lt;div
+  class=&quot;command&quot;
+  role=&quot;search&quot;
+  aria-label=&quot;Go to anything&quot;
+&gt;
+  &lt;input
+    type=&quot;search&quot;
+    autocomplete=&quot;off&quot;
+    aria-label=&quot;Go to anything&quot;
+    aria-controls=&quot;scoped-command-listbox&quot;
+    aria-describedby=&quot;scoped-command-help&quot;
+    value=&quot;@total&quot;
+  /&gt;
+  &lt;p id=&quot;scoped-command-help&quot;&gt;
+    Start with &amp;gt; for commands, @ for symbols, or : for a line number.
+  &lt;/p&gt;
+  &lt;div
+    role=&quot;listbox&quot;
+    id=&quot;scoped-command-listbox&quot;
+    aria-label=&quot;Symbols&quot;
+  &gt;
+    &lt;div
+      role=&quot;option&quot;
+      aria-selected=&quot;false&quot;
+    &gt;
+      budgetTotal
+    &lt;/div&gt;
+    &lt;div
+      role=&quot;option&quot;
+      aria-selected=&quot;false&quot;
+    &gt;
+      totalByMonth
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p role=&quot;status&quot;&gt;Searching symbols&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="document-list-changed-files">
+        <h2 id="document-list-changed-files">Document list: the files an agent reply changed</h2>
+        <p>Uses <a href="/components/document-list/">document-list</a>, <a href="/components/document-list-item/">document-list-item</a>, <a href="/components/button/">button</a>. Tags: ai, agent, files, diff, undo. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Document list: the files an agent reply changed markup"><code>&lt;!-- The files one agent reply changed (tasks.md P82-T5, from spec/lessons/cresoedit). Each file links to its change,
+     and its counts are text from the consumer&#x27;s own template (&quot;12 lines added, 3 removed&quot;), linked to the link with
+     aria-describedby, so a screen reader hears them with the file and a forced-colours or colour-blind reader still
+     reads them. The bar beside them is decoration only: aria-hidden, drawn by the consumer&#x27;s CSS from data-added and
+     data-removed. One Undo per reply, after its list, described by the reply&#x27;s heading. Once
+     it is used, its button goes, focus moves to that heading (tabindex=&quot;-1&quot;) and the status line says once what was
+     undone. --&gt;
+&lt;ul
+  class=&quot;document-list&quot;
+  aria-label=&quot;Files changed in this reply&quot;
+&gt;
+  &lt;li class=&quot;document-list-item&quot;&gt;
+    &lt;a
+      href=&quot;/changes/412/src/budget.ts&quot;
+      aria-describedby=&quot;changed-file-1-counts&quot;
+      &gt;src/budget.ts&lt;/a
+    &gt;
+    &lt;span
+      class=&quot;document-list-item-counts&quot;
+      id=&quot;changed-file-1-counts&quot;
+      &gt;12 lines added, 3 removed&lt;/span
+    &gt;
+    &lt;span
+      class=&quot;document-list-item-bar&quot;
+      aria-hidden=&quot;true&quot;
+      data-added=&quot;12&quot;
+      data-removed=&quot;3&quot;
+    &gt;&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;document-list-item&quot;&gt;
+    &lt;a
+      href=&quot;/changes/412/README.md&quot;
+      aria-describedby=&quot;changed-file-2-counts&quot;
+      &gt;README.md&lt;/a
+    &gt;
+    &lt;span
+      class=&quot;document-list-item-counts&quot;
+      id=&quot;changed-file-2-counts&quot;
+      &gt;1 line added, 0 removed&lt;/span
+    &gt;
+    &lt;span
+      class=&quot;document-list-item-bar&quot;
+      aria-hidden=&quot;true&quot;
+      data-added=&quot;1&quot;
+      data-removed=&quot;0&quot;
+    &gt;&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;button
+  class=&quot;button&quot;
+  type=&quot;button&quot;
+&gt;
+  Undo the changes from this reply
+&lt;/button&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
 </code></pre>
     </article>
     <article class="recipe" aria-labelledby="field-autocomplete">
@@ -658,6 +819,144 @@
 &lt;/form&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="line-chart-points-on-the-table">
+        <h2 id="line-chart-points-on-the-table">Line chart: step through the points on the table</h2>
+        <p>Uses <a href="/components/line-chart/">line-chart</a>, <a href="/components/table/">table</a>. Tags: chart, keyboard, table. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Line chart: step through the points on the table markup"><code>&lt;!-- The graphic is role=&quot;img&quot; with nothing focusable in it; the data table beside it is where a keyboard user steps
+     through the points (decision beside the chart pattern in AGENTS/components.md). The rows take a roving tab stop:
+     the row in the tab order has tabindex=&quot;0&quot; and the rest tabindex=&quot;-1&quot;. The consumer&#x27;s script moves it: Up and Down
+     a row, Home and End to the first and last, focusing the new row; when a row has focus it sets data-active=&quot;true&quot; on
+     the point with the same index, and clears it on blur, so the consumer&#x27;s CSS can ring that point. A screen reader
+     keeps reading mode and its own table commands. Working example: /chart-points in the SvelteKit app. --&gt;
+&lt;figure class=&quot;line-chart&quot;&gt;
+  &lt;div
+    class=&quot;line-chart-graphic&quot;
+    role=&quot;img&quot;
+    aria-label=&quot;Resting heart rate over 3 days, from 61 to 64 beats per minute; the table below has each day&quot;
+  &gt;
+    &lt;svg
+      viewBox=&quot;0 0 120 60&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;
+      &lt;polyline
+        points=&quot;20,30 60,42 100,22&quot;
+        fill=&quot;none&quot;
+        stroke=&quot;currentColor&quot;
+      /&gt;
+      &lt;circle
+        class=&quot;line-chart-point&quot;
+        cx=&quot;20&quot;
+        cy=&quot;30&quot;
+        r=&quot;4&quot;
+      /&gt;
+      &lt;circle
+        class=&quot;line-chart-point&quot;
+        cx=&quot;60&quot;
+        cy=&quot;42&quot;
+        r=&quot;4&quot;
+      /&gt;
+      &lt;circle
+        class=&quot;line-chart-point&quot;
+        cx=&quot;100&quot;
+        cy=&quot;22&quot;
+        r=&quot;4&quot;
+      /&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;line-chart-data-table&quot;&gt;
+    &lt;table class=&quot;table&quot;&gt;
+      &lt;caption&gt;
+        Resting heart rate, beats per minute
+      &lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot;&gt;Day&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Beats per minute&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr tabindex=&quot;0&quot;&gt;
+          &lt;th scope=&quot;row&quot;&gt;&lt;time datetime=&quot;2026-12-07&quot;&gt;Monday 7 December&lt;/time&gt;&lt;/th&gt;
+          &lt;td&gt;64&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr tabindex=&quot;-1&quot;&gt;
+          &lt;th scope=&quot;row&quot;&gt;&lt;time datetime=&quot;2026-12-08&quot;&gt;Tuesday 8 December&lt;/time&gt;&lt;/th&gt;
+          &lt;td&gt;61&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr tabindex=&quot;-1&quot;&gt;
+          &lt;th scope=&quot;row&quot;&gt;&lt;time datetime=&quot;2026-12-09&quot;&gt;Wednesday 9 December&lt;/time&gt;&lt;/th&gt;
+          &lt;td&gt;66&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="qr-code-image-pairing-code">
+        <h2 id="qr-code-image-pairing-code">QR code image: pair a device with a code</h2>
+        <p>Uses <a href="/components/qr-code-image/">qr-code-image</a>, <a href="/components/timer/">timer</a>, <a href="/components/collection-list/">collection-list</a>, <a href="/components/collection-list-item/">collection-list-item</a>, <a href="/components/button/">button</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: pairing, device, sign-in, qr-code, expiry. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="QR code image: pair a device with a code markup"><code>&lt;!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by
+     side, so a person who cannot scan types it; the image&#x27;s name carries the code too. The expiry is said in words, and
+     the countdown is a role=&quot;timer&quot;, which is not live: a screen reader reads it when asked, never every second. When
+     the code expires, a polite status line says so once and offers a new one. Each paired device has its own Revoke,
+     named with the device, and a revoke is said once. The QR drawing is the consumer&#x27;s (any QR library&#x27;s SVG). The
+     catalog&#x27;s device-record-list is a patient&#x27;s medical devices, so it is not used for signed-in devices. --&gt;
+&lt;div
+  class=&quot;qr-code-image&quot;
+  role=&quot;img&quot;
+  aria-label=&quot;QR code for the pairing code 4821 7390&quot;
+&gt;
+  &lt;svg
+    viewBox=&quot;0 0 21 21&quot;
+    aria-hidden=&quot;true&quot;
+  &gt;&lt;/svg&gt;
+&lt;/div&gt;
+&lt;p&gt;Or type this code on the new device: &lt;strong&gt;4821 7390&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;
+  This code works for 10 minutes. Time left:
+  &lt;time
+    class=&quot;timer&quot;
+    role=&quot;timer&quot;
+    aria-label=&quot;Time left&quot;
+    datetime=&quot;PT9M42S&quot;
+    &gt;9:42&lt;/time
+  &gt;
+&lt;/p&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;paired-devices&quot;&gt;Paired devices&lt;/h2&gt;
+&lt;ul
+  class=&quot;collection-list&quot;
+  aria-labelledby=&quot;paired-devices&quot;
+&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3 class=&quot;collection-list-item-heading&quot;&gt;Pixel 8&lt;/h3&gt;
+    &lt;p class=&quot;collection-list-item-meta&quot;&gt;Paired 2 December 2026&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Revoke&lt;span class=&quot;screen-reader-span&quot;&gt; Pixel 8&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3 class=&quot;collection-list-item-heading&quot;&gt;Kitchen tablet&lt;/h3&gt;
+    &lt;p class=&quot;collection-list-item-meta&quot;&gt;Paired 9 November 2026&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Revoke&lt;span class=&quot;screen-reader-span&quot;&gt; Kitchen tablet&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="radio-group-conditional-question">
         <h2 id="radio-group-conditional-question">Radio group: a follow-up question shown for one answer</h2>
         <p>Uses <a href="/components/radio-group/">radio-group</a>, <a href="/components/radio-input/">radio-input</a>, <a href="/components/label/">label</a>, <a href="/components/field/">field</a>, <a href="/components/hint/">hint</a>, <a href="/components/text-input/">text-input</a>. Tags: form, choice, conditional. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html">Source</a>.</p>
@@ -782,6 +1081,175 @@
     &gt;By video&lt;/label
   &gt;
 &lt;/fieldset&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="sortable-list-drag">
+        <h2 id="sortable-list-drag">Sortable list: drag as well as the buttons</h2>
+        <p>Uses <a href="/components/sortable-list/">sortable-list</a>, <a href="/components/sortable-list-item/">sortable-list-item</a>. Tags: sortable, drag, pointer, keyboard. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Sortable list: drag as well as the buttons markup"><code>&lt;!-- Dragging is an extra, never the only way to move an item (WCAG 2.5.7): the move buttons stay on every item, keep
+     focus and work from the keyboard, and the polite status line below says where an item went, once per move, as it
+     does for a button press. The handle is for a pointer only, so it is aria-hidden and not focusable; give it a target
+     of at least 24 by 24 CSS pixels (WCAG 2.5.8).
+
+     The consumer&#x27;s script, with Pointer Events (one code path for mouse, pen and touch):
+       pointerdown on a handle: note the item and its index, call handle.setPointerCapture(event.pointerId), and set
+         data-dragging=&quot;true&quot; on the item for the consumer&#x27;s CSS.
+       pointermove: move the item with a transform by the pointer&#x27;s offset, and work out the target index from the
+         other items&#x27; midpoints (getBoundingClientRect, read again on every move, since the list may have scrolled).
+       pointerup: move the li to the target index, the same way the buttons do (in HTML, Web Components, Nunjucks and
+         Alpine the list&#x27;s &quot;move&quot; event fires; in a framework, reorder the list), clear the transform and
+         data-dragging, and announce the new place once.
+       pointercancel, or Escape while dragging: put the item back where it started and announce nothing.
+
+     Limits to handle in the consumer&#x27;s code and CSS:
+       Stacking contexts: a dragged item with a transform can pass under a later sibling or an ancestor with its own
+         z-index, transform or opacity; give the dragged item position: relative and a z-index above its list, and keep
+         the list itself out of a clipping ancestor (overflow: hidden) while dragging.
+       Touch: set touch-action: none on the handle only, never on the whole item or list, so a swipe elsewhere still
+         scrolls the page; a long press on the handle can open the platform&#x27;s text selection or context menu, so
+         prevent the contextmenu event on the handle and set user-select: none on it.
+       A scrolling ancestor: pointer capture does not scroll. Near the top or bottom edge of the scroll container,
+         scroll it a little on each pointermove (scrollBy), and recompute the target index after it scrolls.
+       Reduced motion: under prefers-reduced-motion: reduce, move the item without an animated settle.
+
+     Example: /sortable-priorities in the SvelteKit app has the buttons and status; this recipe adds the handle. --&gt;
+&lt;ol
+  class=&quot;sortable-list&quot;
+  aria-label=&quot;Your priorities, most important first&quot;
+&gt;
+  &lt;li class=&quot;sortable-list-item&quot;&gt;
+    &lt;span
+      class=&quot;sortable-list-item-handle&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;&lt;/span&gt;
+    Sleep
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-up&quot;
+      aria-label=&quot;Move Sleep up&quot;
+    &gt;
+      Up
+    &lt;/button&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-down&quot;
+      aria-label=&quot;Move Sleep down&quot;
+    &gt;
+      Down
+    &lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;sortable-list-item&quot;&gt;
+    &lt;span
+      class=&quot;sortable-list-item-handle&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;&lt;/span&gt;
+    Walking
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-up&quot;
+      aria-label=&quot;Move Walking up&quot;
+    &gt;
+      Up
+    &lt;/button&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-down&quot;
+      aria-label=&quot;Move Walking down&quot;
+    &gt;
+      Down
+    &lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;sortable-list-item&quot;&gt;
+    &lt;span
+      class=&quot;sortable-list-item-handle&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;&lt;/span&gt;
+    Medication on time
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-up&quot;
+      aria-label=&quot;Move Medication on time up&quot;
+    &gt;
+      Up
+    &lt;/button&gt;
+    &lt;button
+      type=&quot;button&quot;
+      class=&quot;sortable-list-item-down&quot;
+      aria-label=&quot;Move Medication on time down&quot;
+    &gt;
+      Down
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;p
+  class=&quot;sortable-list-status&quot;
+  role=&quot;status&quot;
+  aria-live=&quot;polite&quot;
+&gt;&lt;/p&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="tool-call-permission-request">
+        <h2 id="tool-call-permission-request">Tool call: ask before acting</h2>
+        <p>Uses <a href="/components/tool-call/">tool-call</a>, <a href="/components/tool-call-name/">tool-call-name</a>, <a href="/components/tool-call-status/">tool-call-status</a>, <a href="/components/tool-call-input/">tool-call-input</a>, <a href="/components/button-group/">button-group</a>, <a href="/components/button/">button</a>. Tags: ai, agent, permission, confirmation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Tool call: ask before acting markup"><code>&lt;!-- An agent asks before it acts (tasks.md P82-T4, from spec/lessons/cresoedit). The question names the action and its
+     target in the consumer&#x27;s words (&quot;Delete 3 files in the Drafts folder?&quot;), never a bare &quot;Allow this tool?&quot;, and the
+     input lists exactly what would change. Allow and Deny are real buttons in a group named by the question.
+     - When the request appears, move focus to the group (tabindex=&quot;-1&quot;), so a keyboard or screen-reader user is at it.
+     - When it is answered, remove the buttons, move focus to the summary, and write the outcome once into the polite
+       status line after the record. The status word in the summary changes too.
+     - A request that times out is denied, never approved: the outcome says nothing was done. --&gt;
+&lt;details
+  class=&quot;tool-call&quot;
+  data-status=&quot;pending&quot;
+  open
+&gt;
+  &lt;summary class=&quot;tool-call-summary&quot;&gt;
+    &lt;span class=&quot;tool-call-name&quot;&gt;delete_files&lt;/span&gt;
+    &lt;span
+      class=&quot;tool-call-status&quot;
+      data-status=&quot;pending&quot;
+      &gt;Waiting for you&lt;/span
+    &gt;
+  &lt;/summary&gt;
+  &lt;div class=&quot;tool-call-content&quot;&gt;
+    &lt;div
+      class=&quot;tool-call-input&quot;
+      role=&quot;group&quot;
+      aria-label=&quot;Files&quot;
+    &gt;
+      &lt;ul&gt;
+        &lt;li&gt;drafts/budget-2025-old.txt&lt;/li&gt;
+        &lt;li&gt;drafts/notes-copy.txt&lt;/li&gt;
+        &lt;li&gt;drafts/untitled-3.txt&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;p id=&quot;permission-question&quot;&gt;Delete 3 files in the Drafts folder?&lt;/p&gt;
+    &lt;div
+      class=&quot;button-group&quot;
+      role=&quot;group&quot;
+      aria-labelledby=&quot;permission-question&quot;
+      tabindex=&quot;-1&quot;
+    &gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Allow
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Deny
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/details&gt;
+&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
 </code></pre>
     </article>
 </section>

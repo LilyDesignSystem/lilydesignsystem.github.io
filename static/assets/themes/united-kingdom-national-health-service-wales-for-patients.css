@@ -721,8 +721,10 @@
     /* Hover affordance — switches the border to the primary brand colour so
        users get a visual cue that the field is interactive. The `:not(:disabled)`
        guard prevents the cue from appearing on locked-out controls. */
-    :where([class$="-input"], .input):hover:not(:disabled) {
-        border-color: var(--color-primary);
+    @media (hover: hover) {
+        :where([class$="-input"], .input):hover:not(:disabled) {
+            border-color: var(--color-primary);
+        }
     }
 
     /* Disabled / aria-disabled — desaturate and shift to the muted surface so
@@ -1027,15 +1029,17 @@
        would make the control *lighter* and lower-contrast, exactly backwards.
        DHCW's own hover is #1B2A49 against a #1B365D rest state, i.e. a
        darkening, and that is what this mix reproduces. */
-    :where(.button, [class$="-button"]):hover:not(:disabled):not(
-            [aria-disabled="true"]
-        ) {
-        background-color: color-mix(
-            in oklch,
-            var(--color-primary) 85%,
-            black
-        );
-        color: var(--color-primary-content);
+    @media (hover: hover) {
+        :where(.button, [class$="-button"]):hover:not(:disabled):not(
+                [aria-disabled="true"]
+            ) {
+            background-color: color-mix(
+                in oklch,
+                var(--color-primary) 85%,
+                black
+            );
+            color: var(--color-primary-content);
+        }
     }
 
     /* Press — sink into the ledge. translateY(1px) against a 2px shadow
@@ -1093,11 +1097,13 @@
         border-color: var(--color-neutral);
         box-shadow: 0 2px 0 var(--color-neutral);
     }
-    :where([class$="-button"], .button)[data-variant="secondary"]:hover:not(
-            :disabled
-        ) {
-        background-color: var(--lily-surface-alt);
-        color: var(--lily-text);
+    @media (hover: hover) {
+        :where([class$="-button"], .button)[data-variant="secondary"]:hover:not(
+                :disabled
+            ) {
+            background-color: var(--lily-surface-alt);
+            color: var(--lily-text);
+        }
     }
 
     /* Warning / destructive — DHCW calls this `--warning`, but it is the
@@ -1114,11 +1120,13 @@
         border-color: color-mix(in oklch, var(--color-error) 80%, black);
         box-shadow: 0 2px 0 color-mix(in oklch, var(--color-error) 50%, black);
     }
-    :where([class$="-button"], .button)[data-variant="warning"]:hover:not(
-            :disabled
-        ) {
-        background-color: color-mix(in oklch, var(--color-error) 75%, black);
-        color: var(--color-error-content);
+    @media (hover: hover) {
+        :where([class$="-button"], .button)[data-variant="warning"]:hover:not(
+                :disabled
+            ) {
+            background-color: color-mix(in oklch, var(--color-error) 75%, black);
+            color: var(--color-error-content);
+        }
     }
 
     /* Exceptional — the warm gold fill. DHCW's name for "the one action on
@@ -1132,15 +1140,17 @@
         border-color: var(--lily-accent-soft);
         box-shadow: 0 2px 0 var(--lily-accent-deep);
     }
-    :where([class$="-button"], .button)[data-variant="exceptional"]:hover:not(
-            :disabled
-        ) {
-        background-color: color-mix(
-            in oklch,
-            var(--lily-accent-soft) 88%,
-            black
-        );
-        color: var(--color-base-content);
+    @media (hover: hover) {
+        :where([class$="-button"], .button)[data-variant="exceptional"]:hover:not(
+                :disabled
+            ) {
+            background-color: color-mix(
+                in oklch,
+                var(--lily-accent-soft) 88%,
+                black
+            );
+            color: var(--color-base-content);
+        }
     }
 
     /* Full-width — DHCW buttons are full-width below 40rem and auto above
@@ -1231,6 +1241,7 @@
         min-height: 1.5rem;
         padding: 0;
         background-color: var(--lily-surface-sunken);
+        box-shadow: inset 0 0 0 1px var(--lily-border-strong);
         border-radius: 999px;
     }
     :where(.switch-button[aria-checked="true"]) {
@@ -1342,9 +1353,11 @@
     }
     /* Hover — DHCW moves to #7C2855 and thickens the rule.
        Both, not either: colour alone is not a state change (WCAG 1.4.1). */
-    :where([class$="-link"]):hover {
-        color: var(--lily-link-hover);
-        text-decoration-thickness: max(3px, 0.1875rem);
+    @media (hover: hover) {
+        :where([class$="-link"]):hover {
+            color: var(--lily-link-hover);
+            text-decoration-thickness: max(3px, 0.1875rem);
+        }
     }
     /* Visited — #330072 (`$nhswales-link-visited-colour`). Worth
        keeping on a patient surface specifically: someone working through
@@ -1397,14 +1410,18 @@
         height: 2.25rem;
         fill: var(--lily-action-green);
     }
-    :where(.action-link):hover {
-        color: var(--lily-text);
-        text-decoration: underline;
-        text-decoration-thickness: max(3px, 0.1875rem);
-        text-underline-offset: 0.12em;
+    @media (hover: hover) {
+        :where(.action-link):hover {
+            color: var(--lily-text);
+            text-decoration: underline;
+            text-decoration-thickness: max(3px, 0.1875rem);
+            text-underline-offset: 0.12em;
+        }
     }
-    :where(.action-link):hover > svg {
-        fill: color-mix(in oklch, var(--lily-action-green) 80%, black);
+    @media (hover: hover) {
+        :where(.action-link):hover > svg {
+            fill: color-mix(in oklch, var(--lily-action-green) 80%, black);
+        }
     }
     /* On a dark surface the chevron goes white and the text inverts —
        DHCW's `--on-dark` modifier, exposed as data-tone. */
@@ -1756,14 +1773,16 @@
     }
 
     /* Row hover — subtle highlight for scanning long tables. */
-    :where(
-        .table-row,
-        .data-table-row,
-        .calendar-table-row,
-        .kanban-table-row,
-        .gantt-table-tr
-    ):hover {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(
+            .table-row,
+            .data-table-row,
+            .calendar-table-row,
+            .kanban-table-row,
+            .gantt-table-tr
+        ):hover {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* Data-table filter form — chips that sit above the table. */
@@ -1810,7 +1829,7 @@
     }
     :where(.data-grid-search, .data-grid-search-field) {
         padding: var(--lily-space-xs) var(--lily-space-sm);
-        border: var(--border) solid var(--lily-border);
+        border: var(--border) solid var(--lily-border-strong);
         border-radius: var(--lily-radius-sm);
         background-color: var(--lily-surface);
         color: var(--lily-text);
@@ -1974,9 +1993,11 @@
     :where(.card, .feature-card, .product-card, .care-card) {
         box-shadow: 0 4px 0 var(--lily-border);
     }
-    :where(.card, .feature-card, .product-card):has(a:hover) {
-        border-color: var(--lily-text);
-        box-shadow: 0 4px 0 var(--lily-text);
+    @media (hover: hover) {
+        :where(.card, .feature-card, .product-card):has(a:hover) {
+            border-color: var(--lily-text);
+            box-shadow: 0 4px 0 var(--lily-text);
+        }
     }
     /* Whole-card focus. DHCW rings the card, not the link inside it, so a
        keyboard user sees the same target a mouse user clicks. */
@@ -2523,13 +2544,7 @@
         max-width: min(40rem, 90vw); /* cap on big screens, fit on small */
     }
     /* Backdrop — dim the page and blur slightly so focus stays on the dialog. */
-    :where(
-        .dialog::backdrop,
-        .alert-dialog::backdrop,
-        .timeout-dialog::backdrop,
-        .popconfirm-dialog::backdrop,
-        .file-dialog::backdrop
-    ) {
+    :where(.dialog, .alert-dialog, .timeout-dialog, .popconfirm-dialog, .file-dialog)::backdrop {
         background-color: color-mix(in oklch, black 50%, transparent);
         backdrop-filter: blur(2px);
     }
@@ -2624,18 +2639,19 @@
         cursor: pointer;
     }
     /* Highlight on hover / aria-selected — alt surface. */
-    :where(
-        .menu-item:hover,
-        .context-menu-item:hover,
-        .menu-item[aria-selected="true"]
-    ) {
+    :where(.menu-item[aria-selected="true"]) {
         background-color: var(--lily-surface-alt);
+    }
+    @media (hover: hover) {
+        :where(.menu-item:hover, .context-menu-item:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
     /* Menu group — section within a menu. The aria-label becomes a header. */
     :where(.menu-group) {
         padding: 0.25rem 0;
     }
-    :where(.menu-group::before) {
+    :where(.menu-group)::before {
         content: attr(aria-label);
         display: block;
         padding: 0.25rem 0.75rem;
@@ -2721,22 +2737,23 @@
         height: 0.5rem;
         appearance: none;
         background-color: var(--lily-surface-sunken);
+        box-shadow: inset 0 0 0 1px var(--lily-border-strong);
         border: 0;
         border-radius: 999px;
         overflow: hidden;
     }
     /* Vendor pseudo-elements: track + value. */
-    :where(.progress::-webkit-progress-bar, .meter::-webkit-meter-bar) {
-        background-color: var(--lily-surface-sunken);
+    :where(.progress)::-webkit-progress-bar, :where(.meter)::-webkit-meter-bar {
+        background: var(--lily-surface-sunken);
+        border: 0;
+        block-size: 100%;
+        box-shadow: inset 0 0 0 1px var(--lily-border-strong);
     }
-    :where(
-        .progress::-webkit-progress-value,
-        .meter::-webkit-meter-optimum-value
-    ) {
-        background-color: var(--color-primary);
+    :where(.progress)::-webkit-progress-value, :where(.meter)::-webkit-meter-optimum-value {
+        background: var(--color-primary);
     }
-    :where(.progress::-moz-progress-bar) {
-        background-color: var(--color-primary);
+    :where(.progress)::-moz-progress-bar {
+        background: var(--color-primary);
     }
 
     /* Progress circle — conic-gradient renders the sweep based on the
@@ -3220,8 +3237,10 @@
         cursor: pointer;
     }
 
-    :where(.share-picker-target:hover, .share-picker-copy:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.share-picker-target:hover, .share-picker-copy:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* link-picker's list holds real page links (a disclosure, not a menu),
@@ -3240,8 +3259,10 @@
         cursor: pointer;
     }
 
-    :where(.link-picker-link:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.link-picker-link:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     :where(.link-picker-link[aria-current="page"]) {
@@ -3626,8 +3647,10 @@
         cursor: pointer;
     }
 
-    :where(.search-picker-submit:hover) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.search-picker-submit:hover) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     :where(
@@ -3903,21 +3926,23 @@
         cursor: pointer;
     }
 
-    :where(
-        .date-time-picker-previous-year:hover,
-        .date-time-picker-previous-month:hover,
-        .date-time-picker-previous-week:hover,
-        .date-time-picker-previous-day:hover,
-        .date-time-picker-next-day:hover,
-        .date-time-picker-next-week:hover,
-        .date-time-picker-next-month:hover,
-        .date-time-picker-next-year:hover,
-        .date-time-picker-shortcut:hover,
-        .date-time-picker-clear:hover,
-        .date-time-picker-cancel:hover,
-        .date-time-picker-confirm:hover
-    ) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(
+            .date-time-picker-previous-year:hover,
+            .date-time-picker-previous-month:hover,
+            .date-time-picker-previous-week:hover,
+            .date-time-picker-previous-day:hover,
+            .date-time-picker-next-day:hover,
+            .date-time-picker-next-week:hover,
+            .date-time-picker-next-month:hover,
+            .date-time-picker-next-year:hover,
+            .date-time-picker-shortcut:hover,
+            .date-time-picker-clear:hover,
+            .date-time-picker-cancel:hover,
+            .date-time-picker-confirm:hover
+        ) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* The commit action is the primary one on the dialog. */
@@ -3970,8 +3995,10 @@
         cursor: pointer;
     }
 
-    :where(.date-time-picker-day:hover:not([data-disabled])) {
-        background-color: var(--lily-surface-alt);
+    @media (hover: hover) {
+        :where(.date-time-picker-day:hover:not([data-disabled])) {
+            background-color: var(--lily-surface-alt);
+        }
     }
 
     /* Adjacent-month days stay legible rather than being hidden: they are
@@ -4666,8 +4693,10 @@
     :where(.details > summary)::marker {
         content: "";
     }
-    :where(.details > summary):hover {
-        color: var(--lily-link-hover);
+    @media (hover: hover) {
+        :where(.details > summary):hover {
+            color: var(--lily-link-hover);
+        }
     }
     /* The closed marker — a right-pointing triangle in currentColor. */
     :where(.details > summary)::before {
@@ -5055,9 +5084,38 @@
  * hooks. Links inside running text are exempt, so bare `a` is not listed. The
  * query is the capability, never a viewport width. :where() keeps specificity
  * at zero, so any consumer rule still wins.
+ *
+ * A page can force the same sizes (tasks.md P76-T2): data-density="touch" on
+ * <html> or on any element gives everything inside it 44x44 targets, for a
+ * laptop with a touch screen or a person who wants larger targets. The nearest
+ * data-density wins: a "compact" (or any other value) inside a "touch" region
+ * ends it there, which @scope's lower boundary expresses. "compact" never takes
+ * a target below 44x44 under a coarse pointer: the query above still applies.
  * ========================================================================= */
 
 @media (pointer: coarse) {
+    :where(button,
+           [role="button"],
+           [role="tab"],
+           [role="option"],
+           [role="menuitem"],
+           [class*="-picker-button"],
+           summary,
+           input:not([type="hidden"]),
+           select,
+           textarea,
+           .action-link,
+           .back-link,
+           .breadcrumb-list-item > a,
+           .pagination-list-item > a,
+           .contents-list-item > a,
+           .section-list-item > a) {
+        min-inline-size: 44px;
+        min-block-size: 44px;
+    }
+}
+
+@scope ([data-density="touch"]) to ([data-density]:not([data-density="touch"])) {
     :where(button,
            [role="button"],
            [role="tab"],
@@ -5333,8 +5391,10 @@
         cursor: pointer;
     }
 
-    :where(.rail-nav-toggle:hover, .rail-link:hover) {
-        background: color-mix(in oklch, var(--color-base-content) 8%, transparent);
+    @media (hover: hover) {
+        :where(.rail-nav-toggle:hover, .rail-link:hover) {
+            background: color-mix(in oklch, var(--color-base-content) 8%, transparent);
+        }
     }
 
     :where(.rail-link[aria-current="page"]) {
@@ -5418,8 +5478,13 @@
         text-underline-offset: 0.15em;
     }
 
-    :where(.quick-exit-link:hover, .quick-exit-link:focus-visible) {
+    :where(.quick-exit-link:focus-visible) {
         text-decoration-thickness: 0.15em;
+    }
+    @media (hover: hover) {
+        :where(.quick-exit-link:hover) {
+            text-decoration-thickness: 0.15em;
+        }
     }
 }
 
@@ -5471,8 +5536,13 @@
         cursor: pointer;
     }
 
-    :where(.cookie-banner-hide:hover, .cookie-banner-hide:focus-visible) {
+    :where(.cookie-banner-hide:focus-visible) {
         text-decoration-thickness: 0.15em;
+    }
+    @media (hover: hover) {
+        :where(.cookie-banner-hide:hover) {
+            text-decoration-thickness: 0.15em;
+        }
     }
 }
 
@@ -5916,7 +5986,7 @@
 
 :where(.kanban-board-search, .gantt-chart-search, .calendar-view-search) {
     padding: var(--lily-space-xs) var(--lily-space-sm);
-    border: var(--border) solid var(--lily-border);
+    border: var(--border) solid var(--lily-border-strong);
     border-radius: var(--lily-radius-sm);
     background-color: var(--lily-surface);
     color: var(--lily-text);
@@ -6210,7 +6280,7 @@
 :where(html[data-motion="reduce"]) {
     scroll-behavior: auto;
 }
-:where(html[data-motion="reduce"], html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after) {
+:where(html[data-motion="reduce"], html[data-motion="reduce"] *), :where(html[data-motion="reduce"] *)::before, :where(html[data-motion="reduce"] *)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
@@ -6943,7 +7013,7 @@
     inline-size: 100%;
     min-block-size: 10rem;
     padding: var(--lily-space-sm);
-    border: 1px solid var(--lily-border);
+    border: 1px solid var(--lily-border-strong);
     border-radius: var(--lily-radius-sm);
     font-family: var(--lily-font-mono);
     background: var(--lily-surface);
