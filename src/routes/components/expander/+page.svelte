@@ -84,7 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>aria-expanded=&#123;expanded&#125;</code> -- on the button, indicates whether the controlled content is currently visible</li>
-      <li><code>aria-controls=&#123;contentId&#125;</code> -- on the button, references the id of the expandable content region</li>
+      <li><code>aria-controls=&#123;contentId&#125;</code> -- on the button, references the id of the expandable content region, only while it is mounted: where the region is unmounted when collapsed (Svelte, React, Vue, Solid, Angular, Blazor), a collapsed button has no <code>aria-controls</code>, which would name nothing (tasks.md P85-T7). Web Components, HTML, Alpine and Nunjucks keep the region in the page with <code>hidden</code>, so their reference stays valid</li>
       <li><code>role="region"</code> -- on the content container, identifies the expandable area as a landmark region</li>
       <li><code>aria-label=&#123;label&#125;</code> -- on the content region, provides an accessible name for the region</li>
     </ul>
@@ -98,9 +98,18 @@
     <ul>
       <li><code>label</code>: string (required) -- button text and accessible name for both the button and the content region</li>
       <li><code>expanded</code>: boolean (default: false) -- bindable boolean controlling whether the content is visible</li>
+      <li><code>focusOnOpen</code>: boolean (default: false) -- on opening, move focus to the first control in the region (<code>focus-on-open</code> in Web Components, <code>FocusOnOpen</code> in Blazor)</li>
+      <li><code>trigger</code>: snippet (optional) -- the button's content in place of <code>label</code> (a translated summary, a count, a decorative chevron); phrasing content only, and its text names the button (tasks.md P85-T7)</li>
+      <li><code>actions</code>: snippet (optional) -- controls beside the button, never inside it, in <code>.expander-actions</code> (stable sub-class) between the button and the region</li>
+      <li><code>region</code>: boolean (default: true) -- whether the content is a labelled <code>role="region"</code>; set false when the content names itself (a fieldset with a legend), so the name is not announced twice. The content keeps its id for <code>aria-controls</code> either way</li>
+      <li>Sub-classes (stable): <code>.expander-trigger</code> on the button and <code>.expander-content</code> on the content, besides <code>.expander-actions</code></li>
       <li><code>children</code>: slot (required) -- expandable content rendered when expanded is true</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the outer <code>&lt;div&gt;</code> wrapper</li>
       <li>Closing (fixed): only its button (or the consumer's <code>expanded</code>) closes it; Escape and a click outside do not.</li>
+    </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/expander/expandable-rows.html">Expander: rows that open, with their own actions</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

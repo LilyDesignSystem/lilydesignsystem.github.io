@@ -29,6 +29,7 @@
     "`imageUrl`: string (optional) -- thumbnail image src",
     "`imageAlt`: string (optional) -- thumbnail image alt",
     "`href`: string (optional) -- wraps heading in <a>",
+    "`wholeItemLink`: boolean (optional, default false) -- with `href`, the heading link carries `data-lily-item-link`",
     "`label`: string (optional) -- aria-label override",
     "`children`: slot -- additional content",
     "`...restProps`: any additional HTML attributes"
@@ -51,6 +52,16 @@
   "markdown": "https://lilydesignsystem.com/components/collection-list-item.md",
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/collection-list-item/AGENTS.md",
   "recipes": [
+    {
+      "title": "Collection list: a single-link card beside an item with its own actions",
+      "path": "recipes/collection-list/independent-actions.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/independent-actions.html"
+    },
+    {
+      "title": "Collection list: each item as one link",
+      "path": "recipes/collection-list/whole-item-link.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html"
+    },
     {
       "title": "QR code image: pair a device with a code",
       "path": "recipes/qr-code-image/pairing-code.html",

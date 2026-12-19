@@ -162,7 +162,7 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "drawer", pascal: "Drawer", description: "a panel that slides in from the edge of the screen", purpose: "act", category: "overlays", status: "stable" },
   { name: "dropdown-menu", pascal: "DropdownMenu", description: "a menu that opens below a trigger button", purpose: "navigate", category: "navigation", status: "stable" },
   { name: "editable", pascal: "Editable", description: "an inline-editable text element that toggles between view and edit modes", purpose: "show", category: "content", status: "stable" },
-  { name: "editable-form", pascal: "EditableForm", description: "a form wrapper for inline editing of content", purpose: "collect", category: "forms", status: "beta" },
+  { name: "inline-edit-form", pascal: "InlineEditForm", description: "a form wrapper for inline editing of content", purpose: "collect", category: "forms", status: "beta" },
   { name: "eesti-isikukood-input", pascal: "EestiIsikukoodInput", description: "an input for entering Estonia's Isikukood (IK)", purpose: "collect", category: "national", status: "beta" },
   { name: "eesti-isikukood-view", pascal: "EestiIsikukoodView", description: "a read-only display of Estonia's Isikukood (IK)", purpose: "show", category: "national", status: "beta" },
   { name: "ellada-dematerialised-securities-system-input", pascal: "ElladaDematerialisedSecuritiesSystemInput", description: "an input for entering Greece's Dematerialised Securities System (DSS)", purpose: "collect", category: "national", status: "beta" },
@@ -687,7 +687,7 @@ export const LILY_COMPONENTS: LilyComponent[] = [
   { name: "lightbox-dialog", pascal: "LightboxDialog", description: "a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery", purpose: "show", category: "overlays", status: "experimental" },
   { name: "sortable-list", pascal: "SortableList", description: "an ordered list the person can reorder with move up and move down buttons, without dragging", purpose: "collect", category: "lists", status: "experimental" },
   { name: "sortable-list-item", pascal: "SortableListItem", description: "one item in a sortable list, with move up and move down buttons", purpose: "collect", category: "lists", status: "experimental" },
-  { name: "page-feedback", pascal: "PageFeedback", description: "a", purpose: "collect", category: "navigation", status: "experimental" },
+  { name: "page-feedback", pascal: "PageFeedback", description: "a short question asking whether the page was useful, with yes and no buttons", purpose: "collect", category: "navigation", status: "experimental" },
 ];
 
 /** Purpose id → display label (tasks.md P46-T3). */

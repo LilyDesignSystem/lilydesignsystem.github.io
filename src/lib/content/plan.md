@@ -697,7 +697,7 @@ component tests in a real browser with a pinned locale, a written rule for where
 server-render and hydration tests, overflow navigation without a layout shift, one shared live region, focus after a
 `transfer-list` move, a decision on point-by-point charts, and scrolling benchmarks. English fallback strings, a scripted
 modal and `role="application"` charts are declined. Findings: [spec/lessons/human-kit-ui](spec/lessons/human-kit-ui/index.md).
-Tasks: [tasks.md](tasks.md#phase-75--lessons-from-human-kit-ui-2026-12-10).
+Tasks: [tasks.md](tasks-archive.md#phase-75--lessons-from-human-kit-ui-2026-12-10).
 
 Status (2026-12-10): researched; nothing built.
 
@@ -789,9 +789,186 @@ Declined:
 - copying anything, as its licence is GPL-3.0-or-later.
 
 Findings: [spec/lessons/cresoedit](spec/lessons/cresoedit/index.md). Tasks:
-[tasks.md](tasks.md#phase-82--lessons-from-cresoedit-2026-12-13).
+[tasks.md](tasks-archive.md#phase-82--lessons-from-cresoedit-2026-12-13).
 
 Status (2026-12-13): researched; nothing built.
+
+## Phase 85 — Lessons from the Roadmaps integration (2026-12-15)
+
+The Roadmaps staff editor team built on the Svelte components, the record editor and the NHS Wales DHCW themes, and
+reported 37 findings. Each was checked against the code. The work, in order:
+
+- **A theme defect.** Every theme's tokens match plain `:root`, so with two themes loaded the last one wins whatever
+  `data-theme` says, against what the theme-picker documents. Fix all 67 themes and pin it.
+- **The shared record draft:** a validation baseline apart from the defaults, an item parser, server-side errors.
+- **The record editor:** a fields wrapper for a pinned footer, a submit intent, an error prefix, option `lang`, a slot
+  beside each control, custom fields that draw their own label; Svelte first, then the five ports, before the remaining
+  four ports.
+- **Live-region defects:** `Badge` is always a live region; an empty `Alert` is not empty; a role without `aria-live`.
+- **Visible names** for `RadioInput`, `CheckboxInput`, `Form`, `TextInput` and `Table`, then component additions
+  (Collapsible, Menu, DropdownMenu, Splitter, ClipboardCopyButton, TagInputDiv, Expander, Tooltip).
+- **Recipes** for the DHCW themes inside an existing application, and for loading, narrow and responsive layouts.
+- **A second report (15 December):** accepting part of a saved draft, a focusable disabled button, dialog focus targets
+  and an AlertDialog heading level, a backdrop-click option for drawers, Menu positioning near an edge, and recipes for
+  conflict resolution, nested confirmations, modals under a hidden root and a palette export.
+- **A third report (15 December), on Dialog:** a name change closing it, a late close event from a removed dialog,
+  focus stolen from a dialog on top (all three defects), a mandatory action that Escape cannot dismiss, a visible
+  heading as the name, and staying modal through an exit animation.
+- **A fourth report (15 December), the team's analysis:** two theme defects (suffix selectors that miss a class list,
+  in every theme; the shared link colour replacing DHCW's), the practitioner theme's minimum, visible names for the
+  remaining 35 inputs, button size variables, AlertDialog class hooks, and recipes for Tailwind.
+
+Declined: an editable outline control (one consumer; the hard parts are the consumer's). Waiting for the maintainer:
+publishing `svelte-record-editor`, and making `Badge`'s live region opt-in by default (breaking in ten catalogs).
+
+Findings: [spec/lessons/roadmaps-integration](spec/lessons/roadmaps-integration/index.md). Tasks:
+[tasks.md](tasks.md#phase-85--lessons-from-the-roadmaps-integration-2026-12-15).
+
+Status (2026-12-15): assessed; in progress.
+
+## Phase 88 — Lessons from TanStack Table (2026-12-16)
+
+TanStack Table v9 is a headless table state engine with ten framework adapters: it hands over state and row models and no
+markup, so every ARIA attribute is the consumer's. Lily's `data-grid` hands over the markup, keyboard and announcements,
+and already has most of TanStack's state (bindable sort, filter, order and page, each with a change callback). The work,
+in order:
+
+- **A server-side mode** for `data-grid`, Svelte first: a flag that stops the grid processing rows itself, and a
+  `totalRows`; the consumer fetches. Takes server-side sort, filter and pagination off the non-goals.
+- **Skills inside each package**, versioned with it and tested against the catalog.
+- **A recipe** for TanStack Table state rendered with Lily's `DataTable` parts.
+- **Facets** in the shared pipeline, and a client or server guide.
+- **Resizing measured** before any change.
+
+Kept a non-goal: grouping, aggregation and expanding (the treegrid pattern; requirements recorded). Declined: cell
+spanning, cell range selection, the worker row model, fuzzy ranking, a feature registry and devtools.
+
+Findings: [spec/lessons/tanstack/table](spec/lessons/tanstack/table/index.md). Tasks:
+[tasks.md](tasks.md#phase-88--lessons-from-tanstack-table-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
+## Phase 89 — Lessons from the MUI X Data Grid (2026-12-16)
+
+The MUI X Data Grid ships markup, styling and ARIA, like Lily's `data-grid`, and Lily already has most of what it
+documents (row headers, keyboard column moves, multi-sort, undo). The work: a save that can fail (`onCellEdit` may
+return a promise; a rejection keeps the draft and shows the error), server mode per state slice (with P88-T1), the
+column-move keys described on each header with the reason announced at an end, and research into a list layout for
+narrow screens. Later, if asked: keyboard row moves, pasting a range. Declined: a fetching data source, Tab between
+cells, header filters, pivoting, formulas, the AI assistant, overlay variants.
+
+Findings: [spec/lessons/mui/react-data-grid](spec/lessons/mui/react-data-grid/index.md). Tasks:
+[tasks.md](tasks.md#phase-89--lessons-from-the-mui-x-data-grid-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
+## Phase 90 — Lessons from MUI (2026-12-16)
+
+Material UI, Base UI, MUI X, Pigment CSS (on hold) and Toolpad (archived). Base UI is the nearest to Lily, headless and
+React only. The work: every theme rule in `@layer lily` in all 67 themes (141 rules in `light.css` are outside any
+layer today); popups animated open and closed with `@starting-style` and `allow-discrete`, a recipe that answers
+P85-T21 without script; a rule for where the focus ring goes inside a control; the screen-reader record linked per
+component after P87-T9. Declined: a Material Design theme, per-component density props.
+
+Findings: [spec/lessons/mui](spec/lessons/mui/index.md). Tasks:
+[tasks.md](tasks.md#phase-90--lessons-from-mui-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
+## Phase 91 — OpenEMR, second review (2026-12-16)
+
+A second look at OpenEMR, at its repository (8.6.0). Phase 30 is done. The work: a data-grid state for data that failed
+to load, never shown as "no rows" (OpenEMR's drug-interaction check said "No interactions found" when the check had
+failed); patient flags in the patient banner as text with their instruction; a clinical task inbox example with a
+monthly-recurrence rule that never drifts; a recipe for adding Lily's markup and a theme to a server-rendered PHP and
+Twig application, aimed at the accessibility gaps OpenEMR lists in its open epic. Declined: billing, integrations, task
+logic, flag storage.
+
+Findings: [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-2026-12-16). Tasks:
+[tasks.md](tasks.md#phase-91--openemr-second-review-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
+## Phase 92 — Lessons from Google Material 3 Expressive (2026-12-16)
+
+Material 3 Expressive is Google's 2025 update to Material Design: spring-based motion, a shape library with morphing,
+and new button groups, split buttons, toolbars and a loading indicator. Most of it is visual and belongs to a theme. The
+work: a spring motion recipe in CSS `linear()`, with Material's split of spatial springs (may overshoot) and effects springs
+(colour and opacity, never overshoot); a button group that overflows into a "More" menu instead of clipping; a rule for
+loading indicators; a rule that a toolbar hidden on scroll never hides while it holds focus (Material keeps its floating
+toolbar expanded under TalkBack); and a theme note on shape changes with state. Google's own research supports Lily's text
+labels: removing them from email actions lowered usability, and expressive design is "not suitable for something like a
+banking interface". Declined: an M3E theme, shape assets, scroll choreography.
+
+Findings: [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-expressive/index.md). Tasks:
+[tasks.md](tasks.md#phase-92--lessons-from-google-material-3-expressive-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
+## Phase 93 — The Roadmaps adoption blueprint, assessed (2026-12-16)
+
+An advisory blueprint for Lily and the Roadmaps apps, by another AI agent, read and checked against the code. Most of its
+Lily track is already planned (P87-T14 to T16, P88-T2, P90-T1, P90-T3) or landed today (focused links on hover, SearchInput's
+Escape, the form words). It brings two maintainer decisions: the themes package exports three tiers (tokens, controls, full)
+for every theme, the smaller two generated from the full one; and RecordEditor's fields carry Field's class hooks beside
+their own. New small work: `timeoutDialogMessages`, a number formatter for `labelsFor`, the space before a
+`ScreenReaderSpan`, and recipes for a search field's clear button in a dialog, a bilingual preview and a skip link without
+script. Declined: a script Tab wrap in dialogs (decided against on 2026-12-16).
+
+Findings: [spec/roadmaps-adoption](spec/roadmaps-adoption/index.md). Tasks:
+[tasks.md](tasks.md#phase-93--the-roadmaps-adoption-blueprint-assessed-2026-12-16).
+
+Status (2026-12-16): assessed; nothing built.
+
+## Phase 95 — International, United Nations and popular themes (2026-12-17)
+
+The maintainer asked for themes from government design systems worldwide, a United Nations theme, and a row of popular
+themes on the home page. Seven themes were built from each system's published npm package: Australian Health (colour values
+only, GPL), Queensland, NSW, Italy, the UAE, Argentina and the United Nations (from UNDP's system, because the un.org style
+guide and web guidelines refused automated reading). New Zealand is deferred (alpha, no palette); France's DSFR and the NL
+Design System stay declined. A survey of VS Code, Vim, Neovim, Emacs and UI-library themes chose the home page's twelve and
+names themes Lily lacks. Ideas: an Acknowledgement of Country recipe, a Māori label pack, a map of each country's
+accessibility law to WCAG 2.2, an accessibility statement recipe, an "about the data" block for charts, a low-bandwidth
+budget, the SDG colours as a palette recipe, a review of the six UN languages' packs, endonyms in the locale picker, a
+right-to-left theme sweep, and editor-family themes (One Dark, Catppuccin, Tokyo Night, Solarized).
+
+Findings: [lessons/international-government-design-systems](spec/lessons/international-government-design-systems/index.md),
+[lessons/united-nations](spec/lessons/united-nations/index.md), [lessons/popular-themes](spec/lessons/popular-themes/index.md).
+Tasks: [tasks.md](tasks.md#phase-95--international-united-nations-and-popular-themes-2026-12-17).
+
+Status (2026-12-17): seven themes and the home page row built; the rest planned.
+
+## Phase 96 — Staff styling, smaller theme imports and administration patterns (2026-12-17)
+
+The Roadmaps trackers of 2026-12-17 ask Lily to own most of the DHCW staff editor's CSS (46% of 5,371 lines reviewed,
+with an 80 to 85% ambition measured by local rules retired). The work: split theme imports with published sizes, a
+versioned DHCW-to-role mapping, shared structure across Light and Dark, an opt-in staff density, and recipes and
+compositions for administration screens and editing (layouts, inline creation, tags, outlines, checklists, comparison).
+Two fixes started the same day: checked segments in every theme, and FlexStack and Grid without inline styles.
+
+Tasks: [tasks.md](tasks.md#phase-96--roadmaps-trackers-of-2026-12-17-staff-styling-smaller-imports-and-administration-patterns).
+
+Status (2026-12-17): two fixes in progress; the rest planned.
+
+## Phase 97 — Lessons from Cally (2026-12-18)
+
+Cally is a small set of calendar web components whose three calendars share one base for limits, today and paging. Lily's two
+date helpers do not share theirs, and they disagree: the `calendar` helper stops at its limits, and the `date-time-picker`
+pages past them and leaves the keyboard stuck. The work, in order, Svelte first:
+
+- **Fix paging past `min` and `max`** in every catalog's `date-time-picker` (a defect, reproduced in Svelte).
+- **A `today` prop** on the picker, as `calendar` has.
+- **A range without Shift** in `calendar`, so touch can make one, and a worked `calendar-range-picker` example.
+- **ISO weekday numbers** settled before 1.0: 0 and 7 are both Sunday, and neither is deprecated.
+- **Week numbers that say "week"**, with the consumer's words.
+- Later: month and year selects. For the screen-reader sessions: a table against a grid, and dashes in ranges.
+
+Declined: Cally as a dependency, English fallback words, a Monday default, `Date` objects in events.
+
+Findings: [spec/lessons/wickynilliams/cally](spec/lessons/wickynilliams/cally/index.md). Tasks:
+[tasks.md](tasks.md#phase-97--lessons-from-cally-2026-12-18).
+
+Status (2026-12-18): the first five built in Svelte; the other catalogs, and the rest, open.
 
 ---
 

@@ -20,8 +20,15 @@ The component manages the input value and dropdown open state as bindable props,
 
 ## Props
 
-- `label`: string (required) -- accessible name applied via `aria-label` on both the input and listbox.
+- `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible name applied via `aria-label` on both the input and listbox. An empty label renders no `aria-label`.
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
+- `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
+- `describedBy`: string (optional) -- ids for `aria-describedby` on the inner `<input>`, such as `Field`'s description and error (its `describedBy`); rest props go to the wrapper, so they cannot carry it (tasks.md P96-T17; Svelte, then React, Vue, Solid, Angular, Blazor (`DescribedBy`, `Invalid`), Web Components (`described-by`, `invalid`) and Nunjucks since 2026-12-17; in HTML and Alpine write the attributes on the `<input>`; Swift and Kotlin to follow).
+- `invalid`: boolean (default: `false`) -- `aria-invalid="true"` on the inner `<input>` while an error is shown, such as `Field`'s `invalid` (tasks.md P96-T17; the same catalogs).
 - `value`: string (default: `""`) -- bindable current text input value.
+- `selected`: string (default: `""`) -- bindable; the chosen option's value (`data-value`, else its text), cleared when the person types (every web catalog, tasks.md P96-T45; Angular calls it `selectedValue`, since its `selected` output is the event of choosing).
+- `name`: string (optional) -- form field name: a hidden input inside the combobox sends `selected`, the option's value, never the words in the field, and a form reset restores the first text and selection (every web catalog, P96-T45; Web Components send it through `ElementInternals`; in HTML and Alpine write the hidden input and the script fills it).
+- `form`: string (optional) -- the id of the form the hidden input belongs to, when the combobox sits outside it.
 - `open`: boolean (default: `false`) -- bindable dropdown visibility state.
 - `resultCount`: number (optional) -- how many options match the text, as the consumer counts them (the consumer filters the options)
 - `resultsLabel`: (count) => string (optional) -- the count in the consumer's words ("4 matches"), in a polite `combobox-status` region after the listbox, updated when typing pauses

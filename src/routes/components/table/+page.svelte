@@ -93,13 +93,15 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible label for the table via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional) -- accessible label for the table via <code>aria-label</code>. Optional when a <code>&lt;caption&gt;</code> or <code>aria-labelledby</code> names it; an empty label renders no <code>aria-label</code>, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).</li>
       <li><code>children</code>: slot (required) -- table content including thead, tbody, tfoot, etc.</li>
       <li><code>...restProps</code>: any -- additional HTML attributes spread onto the <code>&lt;table&gt;</code> element</li>
     </ul>
     <h3>Recipes</h3>
     <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html">Checkbox input: standard, dense and roomy sizes</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Line chart: step through the points on the table</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html">Table: a row on a wide screen, a card on a narrow one</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

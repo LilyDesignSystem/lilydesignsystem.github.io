@@ -38,6 +38,7 @@
 
 - `label`: string (required) -- the tooltip text content
 - `visible`: boolean (default: false) -- bindable boolean controlling whether the tooltip is shown; with `triggerId` the component sets it, and in React and Solid, and in Angular, Web Components and Blazor, it is not read
+- `trigger`: HTMLElement (default: undefined) -- the trigger element itself, for one with no id, in a portal or a shadow root, or bound with `bind:this`; it wins over `triggerId` and behaves the same (tasks.md P85-T10). In React, Vue, Solid and Angular it is a prop, in Web Components a property, and in Blazor a function that returns the `ElementReference`; HTML, Nunjucks and Alpine.js take the id. A tooltip showing when its trigger is taken away hides
 - `triggerId`: string (default: undefined) -- id of the trigger element, which must be in the document when the tooltip is. Web Components: `trigger-id`. Nunjucks: the `trigger` param, wired by `autoInit()` from `components/tooltip/tooltip.js`. HTML: `data-lily-tooltip-trigger` on the tooltip. Alpine: `x-data="lilyTooltip()"` does it
 - Delay: with `triggerId` it shows at once and hides 100 ms after the pointer leaves, time to cross to the tooltip; both are fixed
 - `id`: string (default: undefined) -- optional id for linking to a trigger element via `aria-describedby`
@@ -61,7 +62,12 @@
 
 ## Known limitations
 
-None known.
+- The reference themes give an anchored tooltip `max-width: calc(100vw - 1rem)` on a content box, so with its padding a long
+  label is wider than a 320px viewport and, with no fallback position that fits, runs off the edge (Chromium, Firefox and
+  WebKit, 2026-12-17). Until the themes size it as a border box, `.tooltip { box-sizing: border-box; }` in the consumer's
+  CSS keeps it whole; `browser-tests/popup-placement-edge.browser.ts` pins both (tasks.md P96-T26). Without anchor
+  positioning it is whole but not beside its trigger. Hovering across the gap onto it and Escape with focus kept on the
+  trigger hold in every engine.
 
 ## References
 
@@ -70,3 +76,8 @@ None known.
 - HTML headless: lily-design-system-html-headless/components/tooltip.html
 - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
 - MDN aria-describedby: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby
+
+## Styles
+
+- Width (2026-12-17, tasks.md P96-T24): an anchored tooltip is `box-sizing: border-box` in every reference theme, so its
+  `max-width: calc(100vw - 1rem)` counts its padding and border and a long label stays whole inside a 320px viewport.

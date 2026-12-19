@@ -95,5 +95,10 @@
       <li><code>disabled</code>: boolean (default: false) -- whether all controls in the fieldset are disabled</li>
       <li><code>children</code>: slot (required) -- grouped form controls</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html">Check list: searchable, with ticks a search cannot lose</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html">Dialog: settle conflicts one by one</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

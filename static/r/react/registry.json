@@ -136,6 +136,7 @@
       "description": "A group of action buttons that can collapse to an overflow menu when space is constrained.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/popover",
         "@lily/widget-keys-utils"
       ],
@@ -428,7 +429,7 @@
       "description": "A range input for selecting an angle in degrees.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -708,6 +709,20 @@
           "path": "lily-design-system-react-headless-identifiers/components/AustraliaTaxFileNumberView.tsx",
           "type": "registry:component",
           "target": "@components/lily/AustraliaTaxFileNumberView.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auto-resize-utils",
+      "type": "registry:lib",
+      "title": "auto-resize.ts",
+      "description": "Shared helper module auto-resize.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/auto-resize.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/auto-resize.ts"
         }
       ]
     },
@@ -1778,6 +1793,9 @@
       "title": "CharacterCounter",
       "description": "A counter showing remaining or used characters in a text field.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/text-length-utils"
+      ],
       "categories": [
         "content"
       ],
@@ -1900,6 +1918,9 @@
       "title": "CheckListItem",
       "description": "One check list item component with a checkbox.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/form-reset-utils"
+      ],
       "categories": [
         "lists"
       ],
@@ -1918,7 +1939,7 @@
       "description": "A group component that manages a collection of checkboxes with shared state.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -1939,6 +1960,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/form-reset-utils"
       ],
       "categories": [
@@ -2061,7 +2083,8 @@
       "description": "A button that copies text to the clipboard.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/select-text-utils"
       ],
       "categories": [
         "buttons"
@@ -2240,7 +2263,7 @@
       "description": "A fieldset radio group for selecting a color swatch.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -2537,6 +2560,7 @@
       "registryDependencies": [
         "@lily/context-menu-release-utils",
         "@lily/dev-warning-utils",
+        "@lily/menu-keys-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -2588,6 +2612,7 @@
       "description": "A help button that opens a popover with explanatory content.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -3038,7 +3063,7 @@
       "description": "An input for entering a date value <input type=\"date\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -3078,7 +3103,7 @@
       "description": "An input for entering a date and time without time zone <input type=\"datetime-local\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -3335,7 +3360,9 @@
       "description": "A modal or non-modal dialog window.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
+        "@lily/modal-stack-utils"
       ],
       "categories": [
         "overlays"
@@ -3547,6 +3574,8 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
+        "@lily/menu-keys-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -3655,26 +3684,6 @@
           "path": "lily-design-system-react-headless/components/Editable.tsx",
           "type": "registry:component",
           "target": "@components/lily/Editable.tsx"
-        }
-      ]
-    },
-    {
-      "name": "editable-form",
-      "type": "registry:component",
-      "title": "EditableForm",
-      "description": "A form wrapper for inline editing of content.",
-      "author": "Lily Design System <https://lilydesignsystem.com>",
-      "registryDependencies": [
-        "@lily/dev-warning-utils"
-      ],
-      "categories": [
-        "forms"
-      ],
-      "files": [
-        {
-          "path": "lily-design-system-react-headless/components/EditableForm.tsx",
-          "type": "registry:component",
-          "target": "@components/lily/EditableForm.tsx"
         }
       ]
     },
@@ -3847,7 +3856,7 @@
       "description": "A fieldset radio group for selecting an emoji character.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -4080,7 +4089,8 @@
       "description": "A control that expands to reveal more content.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils"
       ],
       "categories": [
         "content"
@@ -4133,6 +4143,9 @@
       "title": "Field",
       "description": "A form field wrapper with label, input, and error message.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/field-control-utils"
+      ],
       "categories": [
         "content"
       ],
@@ -4141,6 +4154,20 @@
           "path": "lily-design-system-react-headless/components/Field.tsx",
           "type": "registry:component",
           "target": "@components/lily/Field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-control-utils",
+      "type": "registry:lib",
+      "title": "field-control.ts",
+      "description": "Shared helper module field-control.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/field-control.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/field-control.ts"
         }
       ]
     },
@@ -4280,7 +4307,7 @@
       "description": "A fieldset radio group for selecting a 1-5 satisfaction rating using face labels.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -4334,7 +4361,7 @@
       "description": "A fieldset radio group for selecting a 1-5 star rating.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -4449,6 +4476,20 @@
           "path": "lily-design-system-react-headless/components/FloatingPanel.tsx",
           "type": "registry:component",
           "target": "@components/lily/FloatingPanel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "followed-prop-utils",
+      "type": "registry:lib",
+      "title": "followed-prop.ts",
+      "description": "Shared helper module followed-prop.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/followed-prop.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/followed-prop.ts"
         }
       ]
     },
@@ -5346,7 +5387,7 @@
       "description": "An input for entering an International Bank Account Number (IBAN).",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -5627,6 +5668,26 @@
           "path": "lily-design-system-react-headless/components/InformationCallout.tsx",
           "type": "registry:component",
           "target": "@components/lily/InformationCallout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit-form",
+      "type": "registry:component",
+      "title": "InlineEditForm",
+      "description": "A form wrapper for inline editing of content.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/InlineEditForm.tsx",
+          "type": "registry:component",
+          "target": "@components/lily/InlineEditForm.tsx"
         }
       ]
     },
@@ -7287,6 +7348,20 @@
       ]
     },
     {
+      "name": "modal-stack-utils",
+      "type": "registry:lib",
+      "title": "modal-stack.ts",
+      "description": "Shared helper module modal-stack.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/modal-stack.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/modal-stack.ts"
+        }
+      ]
+    },
+    {
       "name": "month-input",
       "type": "registry:component",
       "title": "MonthInput",
@@ -7310,8 +7385,9 @@
       "description": "A native select that allows choosing several options at once.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils",
-        "@lily/form-reset-utils"
+        "@lily/followed-prop-utils",
+        "@lily/form-reset-utils",
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -7332,6 +7408,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/form-reset-utils"
       ],
       "categories": [
@@ -7342,6 +7419,23 @@
           "path": "lily-design-system-react-headless/components/MultiSelectWithExtras.tsx",
           "type": "registry:component",
           "target": "@components/lily/MultiSelectWithExtras.tsx"
+        }
+      ]
+    },
+    {
+      "name": "name-warning-utils",
+      "type": "registry:lib",
+      "title": "name-warning.ts",
+      "description": "Shared helper module name-warning.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/dev-warning-utils"
+      ],
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/name-warning.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/name-warning.ts"
         }
       ]
     },
@@ -7586,7 +7680,7 @@
       "description": "A fieldset radio group for selecting a 0-10 Net Promoter Score.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -7843,7 +7937,7 @@
       "description": "A single one-time-password input with a numeric keypad, SMS autofill, and a fixed length.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -8016,7 +8110,7 @@
       "name": "page-feedback",
       "type": "registry:component",
       "title": "PageFeedback",
-      "description": "A.",
+      "description": "A short question asking whether the page was useful, with yes and no buttons.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils"
@@ -8932,7 +9026,8 @@
       "description": "A quantity entered as a number and a unit, each unit with its own limits.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils"
       ],
       "categories": [
         "content"
@@ -9020,7 +9115,7 @@
       "description": "A group of radio buttons for selecting one option.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9119,7 +9214,7 @@
       "description": "A slider input for selecting a value within a range <input type=\"range\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9217,7 +9312,7 @@
       "description": "A fieldset radio group for selecting a red/amber/green status.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9271,7 +9366,7 @@
       "description": "A fieldset radio group for selecting a five-level color status.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9764,7 +9859,7 @@
       "description": "An input for entering a search query <input type=\"search\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9921,7 +10016,7 @@
       "description": "A dropdown select element for choosing one option.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -9931,6 +10026,20 @@
           "path": "lily-design-system-react-headless/components/Select.tsx",
           "type": "registry:component",
           "target": "@components/lily/Select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select-text-utils",
+      "type": "registry:lib",
+      "title": "select-text.ts",
+      "description": "Shared helper module select-text.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/select-text.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/select-text.ts"
         }
       ]
     },
@@ -10018,6 +10127,9 @@
       "title": "ShowMore",
       "description": "A content region clamped to a shorter height with a button that reveals the rest.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/followed-prop-utils"
+      ],
       "categories": [
         "content"
       ],
@@ -10168,7 +10280,7 @@
       "description": "A draggable control for selecting a value along a track.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -10431,6 +10543,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -10841,7 +10954,8 @@
       "description": "A toggle switch for turning a setting on or off.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils"
       ],
       "categories": [
         "buttons"
@@ -11046,6 +11160,20 @@
       ]
     },
     {
+      "name": "tag-entry-utils",
+      "type": "registry:lib",
+      "title": "tag-entry.ts",
+      "description": "Shared helper module tag-entry.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/tag-entry.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/tag-entry.ts"
+        }
+      ]
+    },
+    {
       "name": "tag-group",
       "type": "registry:component",
       "title": "TagGroup",
@@ -11069,7 +11197,8 @@
       "description": "An input for adding and removing tags.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/tag-entry-utils"
       ],
       "categories": [
         "content"
@@ -11235,7 +11364,8 @@
       "description": "A multi-line text input area.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/auto-resize-utils",
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -11302,6 +11432,20 @@
           "path": "lily-design-system-react-headless/components/TextInputWithSearch.tsx",
           "type": "registry:component",
           "target": "@components/lily/TextInputWithSearch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-length-utils",
+      "type": "registry:lib",
+      "title": "text-length.ts",
+      "description": "Shared helper module text-length.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/text-length.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/text-length.ts"
         }
       ]
     },
@@ -11380,7 +11524,8 @@
       "description": "A collapsible block that shows an AI agent's reasoning or thinking, closed by default.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/followed-prop-utils"
       ],
       "categories": [
         "navigation"
@@ -11454,7 +11599,7 @@
       "description": "An input with a dropdown for picking a time.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"
@@ -11656,6 +11801,9 @@
       "title": "ToolCall",
       "description": "A collapsible record of one tool invocation by an AI agent, with a name, a status word, and its input, output or error.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/followed-prop-utils"
+      ],
       "categories": [
         "navigation"
       ],
@@ -12442,7 +12590,7 @@
       "description": "An input for selecting a week and year <input type=\"week\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/name-warning-utils"
       ],
       "categories": [
         "forms"

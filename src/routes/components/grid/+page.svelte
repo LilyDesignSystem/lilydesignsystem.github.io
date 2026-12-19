@@ -94,8 +94,19 @@
       <li><code>columns</code>: number | string (default: 12) -- column count or grid-template-columns value</li>
       <li><code>minColumnWidth</code>: string (optional CSS length) -- fluid mode; replaces <code>columns</code> when set</li>
       <li><code>gap</code>: string (default: "1rem") -- gap CSS value</li>
+      <li><code>inlineStyle</code>: boolean (default: true) -- false writes no <code>style</code> attribute and exposes the layout as <code>data-*</code></li>
+    </ul>
+    <p>  (<code>inline-style</code> in Web Components, <code>InlineStyle</code> in Blazor, the <code>inlineStyle</code> param in Nunjucks; in HTML and Alpine,</p>
+    <p>  write the element without <code>style</code>)</p>
+    <ul>
       <li><code>children</code>: slot -- laid-out content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+    </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html">Grid: columns by container width</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html">Grid: without a style attribute</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html">Splitter: a static split and a resizable one</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

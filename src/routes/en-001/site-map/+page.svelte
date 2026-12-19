@@ -24,7 +24,8 @@
         { href: '/recipes/', label: 'Recipes' },
         { href: '/patterns/motion/', label: 'Motion patterns' },
         { href: '/label-packs/', label: 'Label packs' },
-        { href: '/markdown-editor/', label: 'Markdown editor' }
+        { href: '/markdown-editor/', label: 'Markdown editor' },
+        { href: '/org-editor/', label: 'Org editor' }
       ]
     },
     {
@@ -128,6 +129,7 @@
         { href: '/en-001/cookie-policy/', label: 'Cookie policy' },
         { href: '/en-001/privacy-policy/', label: 'Privacy policy' },
         { href: '/en-001/terms-of-use/', label: 'Terms of use' },
+        { href: '/en-us/licenses/', label: 'Licenses' },
         { href: '/en-001/site-map/', label: 'Site map' }
       ]
     }

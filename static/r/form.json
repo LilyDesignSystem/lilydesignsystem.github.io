@@ -15,7 +15,7 @@
     "No keyboard interactions — this is a passive element"
   ],
   "props": [
-    "`label`: string (required) -- accessible name for the form via `aria-label`",
+    "`label`: string (optional) -- accessible name for the form via `aria-label`. Optional when `aria-labelledby` (a visible heading) names it; an empty label renders no `aria-label`, so it never overrides visible (for example bilingual) text (tasks.md P85-T6).",
     "`onsubmit`: function (default: `undefined`) -- callback receiving `SubmitEvent` (default already prevented)",
     "`onreset`: function (default: `undefined`) -- callback receiving `Event` on form reset",
     "`children`: slot (required) -- form content to render inside",
@@ -42,9 +42,24 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/form/AGENTS.md",
   "recipes": [
     {
+      "title": "Button: a secondary action in a narrow form keeps its width",
+      "path": "recipes/button/secondary-action-in-a-narrow-form.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html"
+    },
+    {
+      "title": "Dialog: a long form that asks before it throws work away",
+      "path": "recipes/dialog/form-with-confirmation.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html"
+    },
+    {
       "title": "Form: a complete form",
       "path": "recipes/form/complete-form.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
+    },
+    {
+      "title": "Step list: a form in steps",
+      "path": "recipes/step-list/form-steps.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"
     }
   ]
 }

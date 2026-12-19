@@ -92,11 +92,15 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name applied via <code>aria-label</code></li>
       <li><code>value</code>: string (default: "") -- current search text, bindable with two-way <code>value</code> binding</li>
       <li><code>required</code>: boolean (default: false) -- whether the field must be filled before form submission</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the input is disabled</li>
       <li><code>...restProps</code>: spread onto the <code>&lt;input&gt;</code> element</li>
+    </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html">Check list: searchable, with ticks a search cannot lose</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

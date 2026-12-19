@@ -5,14 +5,17 @@
   "htmlTag": "div",
   "category": "content",
   "baseClass": ".field",
-  "subClasses": [],
+  "subClasses": [
+    "field-description",
+    "field-error"
+  ],
   "interactive": false,
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
     "`<label for={fieldId}>` -- links the visible label to the input element",
-    "`role=\"alert\"` -- on the error paragraph, announces the error message to screen readers",
-    "`aria-hidden=\"true\"` -- on the required asterisk, prevents screen readers from reading the decorative indicator",
-    "`data-required` -- data attribute on the wrapper for consumer CSS styling"
+    "`aria-describedby` on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (every web catalog, P96-T46), and passed to the children too (Svelte, React, Solid, Vue: `{ id, describedBy, invalid }`) for server-rendered HTML",
+    "`aria-invalid=\"true\"` on the control -- while an error is shown (every web catalog sets it, P96-T46)",
+    "`data-required`, `data-invalid` -- data attributes on the wrapper for consumer CSS styling"
   ],
   "keyboard": [
     "No keyboard interactions — this is a passive element"
@@ -20,10 +23,16 @@
   "props": [
     "`label`: string (required) -- visible label text",
     "`description`: string (default: undefined) -- helper text displayed below the label",
-    "`error`: string (default: undefined) -- error message displayed below the input",
-    "`required`: boolean (default: false) -- whether the field is required, adds a visual asterisk",
+    "`error`: string (default: undefined) -- error message, after the control unless `errorPosition` is \"before\"",
+    "`errorPrefix`: string (default: undefined) -- words read before the error, in the consumer's language",
+    "`errorPosition`: \"before\" | \"after\" (default: \"after\") -- where the error sits",
+    "`describedBy`: string (default: undefined) -- more ids that describe the control, read after the description and the error",
+    "`required`: boolean (default: false) -- whether the field is required; sets `data-required`, with no asterisk",
+    "`requiredText`: string (optional) -- your words after the label of a required field, such as \"(required)\", in a `field-required` span, read with the label",
+    "`optionalText`: string (optional) -- your words after the label of a field that is not required, such as \"(optional)\", in a `field-optional` span",
+    "`as`: \"div\" | \"fieldset\" (default: \"div\") -- `\"fieldset\"` for a group of controls: the root is a `<fieldset>`, the label its `<legend>`, and the description and error describe the fieldset instead of each control. Not in Web Components, where the element is its own wrapper: use `lily-fieldset`",
     "`inputId`: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted",
-    "`children`: slot (required) -- form control (input, select, text-area-input, etc.)"
+    "`children`: slot (required) -- form control (input, select, text-area-input, etc.). Svelte, React, Solid (a function child) and Vue (slot props) pass it `{ id, describedBy, invalid }`; give the control the `id`, and Field links the rest (spread `describedBy` and `invalid` as well only for server-rendered HTML)"
   ],
   "related": [
     "form",
@@ -46,6 +55,16 @@
   "markdown": "https://lilydesignsystem.com/components/field.md",
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/field/AGENTS.md",
   "recipes": [
+    {
+      "title": "Button: a secondary action in a narrow form keeps its width",
+      "path": "recipes/button/secondary-action-in-a-narrow-form.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html"
+    },
+    {
+      "title": "Dialog: a long form that asks before it throws work away",
+      "path": "recipes/dialog/form-with-confirmation.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html"
+    },
     {
       "title": "Field: browser autocomplete",
       "path": "recipes/field/autocomplete.html",
@@ -75,6 +94,11 @@
       "title": "Field: number",
       "path": "recipes/field/number-field.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/number-field.html"
+    },
+    {
+      "title": "Field: a people picker, a select for a few people and a combobox for many",
+      "path": "recipes/field/people-picker.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html"
     },
     {
       "title": "Field: required",
@@ -120,6 +144,11 @@
       "title": "Radio group: a follow-up question shown for one answer",
       "path": "recipes/radio-group/conditional-question.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html"
+    },
+    {
+      "title": "Step list: a form in steps",
+      "path": "recipes/step-list/form-steps.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"
     }
   ]
 }

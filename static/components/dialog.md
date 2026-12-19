@@ -10,7 +10,7 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 
 - Renders a native `<dialog>` element conditionally via conditional rendering
 - Supports two-way binding on the `open` prop with the parent
-- A modal dialog (`modal`, the default) is opened with `.showModal()`, so the browser makes the page behind it inert, traps focus inside, and gives focus back to the opener when it closes; a non-modal one (`modal={false}`) is shown with the `open` attribute. Where `showModal` does not exist (jsdom) it falls back to the `open` attribute. The native `cancel` and `close` events (Escape, `<form method="dialog">`) set `open` to false
+- A modal dialog (`modal`, the default) is opened with `.showModal()`, so the browser makes the page behind it inert, traps focus inside, and gives focus back to the opener when it closes; a non-modal one (`modal={false}`) is shown with the `open` attribute. Where `showModal` does not exist (jsdom) it falls back to the `open` attribute, and the catalogs make the page behind inert themselves (Svelte P96-T22; React, Vue, Solid, Angular, Web Components, Blazor and Alpine P96-T31; HTML's drawer, sheet and slide-out-drawer not yet; Nunjucks never falls back): every element beside the path from `<body>` to an open modal gets `inert` and `aria-hidden="true"`, each element's own values are recorded once, and they come back only after the last such modal closes, whatever order the modals close in (P96-T22). The native `cancel` and `close` events (Escape, `<form method="dialog">`) set `open` to false
 - `tabindex="-1"` is set on the dialog to ensure it can receive focus and keyboard events
 - Escape key handler sets `open` to false and prevents default browser behavior
 - The `modal` prop controls whether `aria-modal` is set (defaults to true)
@@ -23,6 +23,10 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 - `open`: boolean (default: false) -- whether the dialog is visible; bindable
 - `label`: string (required) -- accessible name for the dialog
 - `modal`: boolean (default: true) -- whether the dialog behaves as a modal
+- `dismissible`: boolean (default: true) -- when false, Escape and the native `cancel` request leave it open
+- `initialFocus`: element or function returning one (optional) -- where focus goes on opening
+- `returnFocus`: element or function returning one (optional) -- where focus goes on closing, instead of the opener
+- `closeOnBackdrop`: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets `open` to false, as Escape does (not when `dismissible` is false). The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (Svelte, tasks.md P85-T16; other catalogs to follow)
 - `children`: slot (required) -- dialog body content
 
 ## Usage
@@ -140,7 +144,11 @@ The headless component includes no CSS and renders `.dialog` for targeting. A Li
 
 ## Known limitations
 
-None known.
+- **Inside a part of the page that something else has hidden.** A modal opens above an ancestor marked `inert` and works
+  there. It cannot escape `display: none`, where it is open but not drawn, nor `aria-hidden="true"`, which it inherits, so a
+  screen reader may skip it. Another library's modal manager can set either on the app's root. Render the dialog outside
+  that part, for example in the root layout, and open it through shared state. Lily offers no portal prop: the browser's top
+  layer already draws a modal above everything, wherever it is written.
 
 ## References
 

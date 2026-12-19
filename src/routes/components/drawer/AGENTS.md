@@ -40,8 +40,9 @@
 - `open`: boolean (default: false) -- whether the drawer is visible, two-way bindable via `open`
 - `label`: string (required) -- accessible name for the drawer
 - `side`: "left" | "right" | "top" | "bottom" (default: "left") -- which edge the drawer enters from
+- `closeOnBackdrop`: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets `open` to false, as Escape does. The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (Svelte, tasks.md P85-T16; other catalogs to follow)
 - `children`: slot (required) -- drawer content
-- Closing (fixed): Escape closes it and sets `open` to false; a click outside does not.
+- Closing (fixed): Escape closes it and sets `open` to false; a click outside does not, unless `closeOnBackdrop` is set.
 
 ## Modality
 
@@ -78,3 +79,9 @@ None known.
 - CSS class: .drawer in css-style-sheet-template.css
 - HTML headless: lily-design-system-html-headless/components/drawer.html
 - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+
+## Styles
+
+- Edge (tasks.md P96-T24): every reference theme draws the edge that faces the page, `border-inline-start`, 2px in
+  `--lily-border-strong`, so the panel stands out from its dimmed `::backdrop` at 3:1 in a dark theme too, where the surface
+  and the backdrop are both dark.

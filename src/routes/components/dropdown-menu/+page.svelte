@@ -91,20 +91,30 @@
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>Enter or Space (on button): toggles the menu open/closed</li>
+      <li>Enter or Space (on button): toggles the menu open/closed, opening on the checked item or the first (tasks.md P85-T8)</li>
+      <li>ArrowDown (on button): opens the menu on the checked item or the first; ArrowUp (on button): opens it on the last</li>
+      <li>A pointer opening focuses the menu itself; ArrowDown then moves to the first item, ArrowUp to the last</li>
       <li>ArrowDown: moves focus to the next menu item, wraps from last to first</li>
       <li>ArrowUp: moves focus to the previous menu item, wraps from first to last</li>
       <li>Home: moves focus to the first menu item</li>
       <li>End: moves focus to the last menu item</li>
       <li>Escape: closes the menu</li>
+      <li>Tab and Shift+Tab: close the menu, and focus goes on from the button, to the control after it or before it (APG menu button; tasks.md P87-T16)</li>
+      <li>A printable character: moves to the next item whose name starts with it, cycling (APG type-ahead)</li>
+      <li>The arrows, Home, End, type-ahead and opening skip an item that is <code>aria-disabled="true"</code>, disabled, hidden or inert, or in a nested submenu; Enter and Space never click a disabled item. With every item unavailable, opening focuses the menu itself and Escape still closes it (the Roadmaps audit, 2026-12-16; tasks.md P85-T17)</li>
       <li>Enter or Space on an item: activates it and closes the menu, and a click on an item closes it too; focus returns to what opened it (APG menu button; tasks.md P75-T2a; every catalog)</li>
-      <li>Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger; a press elsewhere leaves it where the person pressed (on <code>&lt;body&gt;</code> after plain text, and in WebKit after a control). The table is in <code>components/popover/spec/index.md</code>.</li>
+      <li>Focus on close (tasks.md P75-T2): Escape, a close control or a choice, and script return focus to the trigger (the component focuses it itself when focus is in the menu, in every catalog since tasks.md P96-T35, and leaves focus an item's action moved elsewhere: in WebKit, which never focuses a clicked button, a pointer opening then Escape left focus on the closed menu; tasks.md P96-T26); a press elsewhere leaves it where the person pressed (on <code>&lt;body&gt;</code> after plain text, and in WebKit after a control). The table is in <code>components/popover/spec/index.md</code>.</li>
     </ul>
     <h3>Props</h3>
     <ul>
       <li><code>label</code>: string (required) -- accessible name for the menu button, also displayed as button text</li>
       <li><code>subjectLabel</code>: string (optional) -- whose record or what the menu acts on, in the consumer's words ("Ada Lovelace, blood pressure 3 Nov"). Rendered as a non-interactive first part, <code>&lt;div class="dropdown-menu-subject" role="none"&gt;</code>, which names the menu through <code>aria-labelledby</code> in place of <code>label</code> (spec/lessons/zoblocks; the consequence tiers are in docs/patterns/healthcare)</li>
       <li><code>open</code>: boolean (default: false) -- whether the menu is visible; bindable</li>
+      <li><code>trigger</code>: snippet (optional) -- the trigger button's content in place of <code>label</code>'s text: an icon, a visually hidden label, or an endonym with its own <code>lang</code>; <code>label</code> still names the button (a node in React and Solid, the <code>trigger</code> slot in Vue, an element marked <code>trigger</code> in Angular, a child with <code>slot="trigger"</code> in Web Components, <code>Trigger</code> in Blazor; the button's own content in HTML, Alpine and Nunjucks; tasks.md P85-T8)</li>
+      <li><code>initialFocus</code>: "checked" | "first" (default "checked") -- where Enter, Space or ArrowDown opens the menu: the checked item or else the first, or always the first, for actions followed by a group of choices (tasks.md P85-T8)</li>
+      <li><code>triggerAttributes</code>: object (optional) -- more attributes for <code>.dropdown-menu-trigger</code> (<code>disabled</code>, <code>data-*</code>, a class, a style with <code>anchor-name</code>); its class joins the hook, its <code>onclick</code> and <code>onkeydown</code> run after the component's, and the ARIA and popover attributes stay the component's</li>
+      <li><code>popupAttributes</code>: object (optional) -- more attributes for <code>.dropdown-menu-popup</code> (a style with <code>position-anchor</code>); its class joins the hook</li>
+      <li>Anchoring: a keyboard opening passes the trigger to <code>showPopover(&#123; source &#125;)</code>, so the trigger is the popup's implicit anchor however it opens, and <code>position-area</code> places it under the button</li>
       <li><code>children</code>: slot (required) -- menu items, each should have <code>role="menuitem"</code> and <code>tabindex="-1"</code></li>
       <li>Wrapping (fixed): the arrow keys wrap from either end to the other.</li>
       <li>Closing (fixed): Escape and a click outside close it (<code>popover="auto"</code>).</li>

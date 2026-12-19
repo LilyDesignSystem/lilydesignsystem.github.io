@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"field\"><label class=\"label\" for=\"demo-field\">Field label</label><input class=\"text-input\" type=\"text\" id=\"demo-field\" /><span class=\"hint\">Hint text</span></div>";
   const svelteSource: string = "// In your Svelte component:\nimport Field from \"lily-design-system-svelte-headless/components/Field/Field.svelte\";\n\n<Field>\n  <!-- content -->\n</Field>\n";
-  const usageCode: string = "<Field\n  label=\"Name\"\n  inputId=\"name\"\n>\n  <TextInput\n    id=\"name\"\n    label=\"Name\"\n    bind:value={name}\n  />\n</Field>\n";
+  const usageCode: string = "<Field\n  label=\"Email\"\n  required\n  requiredText=\"(required)\"\n  errorPrefix=\"Error:\"\n  error=\"Enter an email address\"\n>\n  {#snippet children(f)}\n    <input\n      id={f.id}\n      type=\"email\"\n      name=\"email\"\n      required\n      aria-describedby={f.describedBy}\n      aria-invalid={f.invalid || undefined}\n    />\n  {/snippet}\n</Field>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>
@@ -84,9 +84,9 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>&lt;label for=&#123;fieldId&#125;&gt;</code> -- links the visible label to the input element</li>
-      <li><code>role="alert"</code> -- on the error paragraph, announces the error message to screen readers</li>
-      <li><code>aria-hidden="true"</code> -- on the required asterisk, prevents screen readers from reading the decorative indicator</li>
-      <li><code>data-required</code> -- data attribute on the wrapper for consumer CSS styling</li>
+      <li><code>aria-describedby</code> on the control -- the description and the error shown, set on the control by the component and merged with the consumer's ids (every web catalog, P96-T46), and passed to the children too (Svelte, React, Solid, Vue: <code>&#123; id, describedBy, invalid &#125;</code>) for server-rendered HTML</li>
+      <li><code>aria-invalid="true"</code> on the control -- while an error is shown (every web catalog sets it, P96-T46)</li>
+      <li><code>data-required</code>, <code>data-invalid</code> -- data attributes on the wrapper for consumer CSS styling</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
@@ -96,19 +96,28 @@
     <ul>
       <li><code>label</code>: string (required) -- visible label text</li>
       <li><code>description</code>: string (default: undefined) -- helper text displayed below the label</li>
-      <li><code>error</code>: string (default: undefined) -- error message displayed below the input</li>
-      <li><code>required</code>: boolean (default: false) -- whether the field is required, adds a visual asterisk</li>
+      <li><code>error</code>: string (default: undefined) -- error message, after the control unless <code>errorPosition</code> is "before"</li>
+      <li><code>errorPrefix</code>: string (default: undefined) -- words read before the error, in the consumer's language</li>
+      <li><code>errorPosition</code>: "before" | "after" (default: "after") -- where the error sits</li>
+      <li><code>describedBy</code>: string (default: undefined) -- more ids that describe the control, read after the description and the error</li>
+      <li><code>required</code>: boolean (default: false) -- whether the field is required; sets <code>data-required</code>, with no asterisk</li>
+      <li><code>requiredText</code>: string (optional) -- your words after the label of a required field, such as "(required)", in a <code>field-required</code> span, read with the label</li>
+      <li><code>optionalText</code>: string (optional) -- your words after the label of a field that is not required, such as "(optional)", in a <code>field-optional</code> span</li>
+      <li><code>as</code>: "div" | "fieldset" (default: "div") -- <code>"fieldset"</code> for a group of controls: the root is a <code>&lt;fieldset&gt;</code>, the label its <code>&lt;legend&gt;</code>, and the description and error describe the fieldset instead of each control. Not in Web Components, where the element is its own wrapper: use <code>lily-fieldset</code></li>
       <li><code>inputId</code>: string (default: undefined) -- ID of the input to link the label to; auto-generated if omitted</li>
-      <li><code>children</code>: slot (required) -- form control (input, select, text-area-input, etc.)</li>
+      <li><code>children</code>: slot (required) -- form control (input, select, text-area-input, etc.). Svelte, React, Solid (a function child) and Vue (slot props) pass it <code>&#123; id, describedBy, invalid &#125;</code>; give the control the <code>id</code>, and Field links the rest (spread <code>describedBy</code> and <code>invalid</code> as well only for server-rendered HTML)</li>
     </ul>
     <h3>Recipes</h3>
     <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html">Button: a secondary action in a narrow form keeps its width</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html">Dialog: a long form that asks before it throws work away</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html">Field: browser autocomplete</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/checkbox.html">Field: checkbox</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/combobox.html">Field: combobox</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/disabled.html">Field: disabled</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/input-group.html">Field: input group</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/number-field.html">Field: number</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html">Field: a people picker, a select for a few people and a combobox for many</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/required.html">Field: required</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/select.html">Field: select</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/slider.html">Field: slider</a></li>
@@ -118,6 +127,7 @@
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-validity.html">Field: native validity</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html">Form: a complete form</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html">Radio group: a follow-up question shown for one answer</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html">Step list: a form in steps</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

@@ -18,7 +18,7 @@
 - `aria-pressed` only rendered when `pressed` prop is provided (toggle button pattern)
 - `aria-label` provides screen reader override when button text alone is insufficient
 - Native disabled attribute prevents click events automatically
-- Do not use `disabled` for a pending (async) action: it drops focus. Keep the button enabled with `aria-busy="true"` and `aria-disabled="true"` (rest props), guard repeat activation in the handler, and announce the outcome in a separate live region (index.md, "Pending (async) actions")
+- Do not use the native `disabled` for a pending (async) action: it drops focus. Keep the button focusable with `aria-busy="true"` and `aria-disabled="true"`, and refuse repeat activation: `disabled={busy}` with `disabledFocusable` (Web Components `disabled-focusable`, Blazor `DisabledFocusable`, the Nunjucks macro's `disabledFocusable` with `widget-init.js`) and `aria-busy={busy}` does both, so the handler needs no guard of its own; in HTML and Alpine, whose button is markup only, pass `aria-disabled` and `aria-busy` and guard the handler. Announce the outcome in a separate live region (index.md, "Pending (async) actions"; the "Actions and focus" example below)
 
 ## ARIA
 
@@ -38,6 +38,7 @@
 
 - `type`: "button" | "submit" | "reset" (default: "button")
 - `disabled`: boolean (default: false)
+- `disabledFocusable`: boolean (default: false) -- how `disabled` disables (tasks.md P85-T15): with it, a disabled button stays focusable, rendering `aria-disabled="true"` instead of the native `disabled`, so a keyboard user reaches it and hears its name and description (a busy action, say); a click, Enter, Space or a form's implicit submission does nothing. Without `disabled` it changes nothing, so `disabled={busy} disabledFocusable` is an ordinary button again when `busy` ends. Svelte (P85-T15); React, Vue, Solid, Angular, Web Components (`disabled-focusable`), Blazor (`DisabledFocusable`) and Nunjucks (P96-T35); not HTML or Alpine, whose button is markup only.
 - `pressed`: boolean | undefined (default: undefined) -- toggle button state
 - `label`: string (optional) -- accessible label override
 - `onclick`: callback (optional) -- click handler
@@ -54,6 +55,53 @@ variables; set one on a button or a containing scope without replacing the compo
 | `--lily-button-background`    | `var(--lily-brand)`     |
 | `--lily-button-color`         | `var(--lily-on-brand)`  |
 | `--lily-button-border-radius` | `var(--lily-radius-md)` |
+
+Density (the Roadmaps audit, 2026-12-16): the shared button rule also reads these, unset by default, with each theme's own
+value as the fallback (2.5rem and 0.5rem 1rem in most themes), so a page, a form or a toolbar can set denser or roomier
+buttons; `bin/check-theme` rule 27 keeps them. Keep `--lily-button-min-height` at 2.75rem or more under a coarse pointer
+(WCAG 2.5.5).
+
+Staff density (tasks.md P96-T6, P96-T34): inside `data-density="high"` the themes' shared "Staff density" section sets
+these variables to a 2.5rem (40px) standard button, and a button that itself carries `data-density="high"` is a 2rem
+(32px) compact action, so the two sit side by side in a header or a bar of pending changes. `data-density="higher"` makes
+them 2rem and 1.75rem (32 and 28px), `data-density="highest"` 1.75rem and 1.5rem (28 and 24px, never below 24px).
+`data-density="compact"` is a deprecated alias of `data-density="high"` until 1.0. Only the variables are set, so the
+44px floor still applies under a coarse pointer and inside `data-target-size="enhanced"`, except inside
+`data-density="highest"`, an opt-in for a stylus or a mouse on staff tools. The roomier levels raise every button:
+`data-density="low"` to 44px, `"lower"` to 48px and `"lowest"` to 56px, with 1rem between buttons; `data-density="normal"`
+brings back the theme's own button inside another level. Recipes: `recipes/button/staff-density.html` and
+`recipes/button/density-levels.html`.
+
+| Variable                       | Fallback               |
+| ------------------------------ | ---------------------- |
+| `--lily-button-min-height`     | the theme's min-height |
+| `--lily-button-padding-block`  | the theme's padding    |
+| `--lily-button-padding-inline` | the theme's padding    |
+| `--lily-button-font-size`      | `1em`                  |
+
+## Actions and focus example
+
+The Roadmaps tracker's "Actions and focus" (tasks.md P96-T23) is a composition, not a new component:
+`lily-design-system-svelte-headless/browser-tests/ActionsAndFocusFixture.svelte` (also the "Actions and focus" story) puts a
+Button, a link styled as an action and an unstyled disclosure in standard, compact and icon-only sizes with leading and
+trailing icons. A theme tells the variants apart by these hooks, and by nothing Lily adds:
+
+| Variant                  | Hook                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Standard                 | `.button` (the themes' shared button rule)                                                                   |
+| Compact                  | a consumer scope setting the `--lily-button-*` density variables above                                       |
+| Secondary                | `data-variant="secondary"`, beside the one primary button                                                    |
+| Warning                  | `data-variant="warning"`, for an action that destroys something; its words must say so too                   |
+| Icon-only                | `.icon-button` (`IconButton`, named by `label`; the icon is `aria-hidden="true"`)                            |
+| Leading or trailing icon | the `svg`'s place among the children; the button rule's inline-flex and gap space it, in either direction    |
+| Link styled as an action | `.action-link` (an `<a>`: it goes somewhere, and has no disabled or busy state)                              |
+| Unstyled disclosure      | `Expander`'s `.expander-trigger`, which the button rule does not match: it keeps the text's weight and wraps |
+| Pending                  | `[aria-busy="true"][aria-disabled="true"]` (`disabledFocusable`), never `:disabled`                          |
+
+`browser-tests/actions-and-focus.browser.ts` checks, in Chromium, Firefox and WebKit, that the pending action keeps focus
+through a failed request and its retry and that a second Enter, Space or click while it is busy starts no second request,
+then draws each variant under every reference theme. Known gap: no reference theme styles `.expander-trigger`, so it keeps
+the browser's button font size and grey fill; the weight and wrapping are the text's, as the tracker asks.
 
 ## Acceptance Criteria
 

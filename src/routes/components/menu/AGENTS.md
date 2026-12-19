@@ -39,6 +39,7 @@
 - Home: Moves focus to the first menu item.
 - End: Moves focus to the last menu item.
 - A typed letter: moves to the next item whose name starts with it; repeating it cycles
+- An item that is hidden or inert is skipped like a disabled one (the Roadmaps audit, 2026-12-16)
 - Enter, Space: activate the item, by clicking one that is not natively a button or link
 - On an item with a submenu: Enter, Space or ArrowRight opens it on its first item
 - In a submenu: ArrowLeft or Escape closes it and returns to its parent item
@@ -82,3 +83,14 @@ None known.
 - CSS class: .menu in css-style-sheet-template.css
 - HTML headless: lily-design-system-html-headless/components/menu.html
 - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
+
+## Styles
+
+- Navigation hooks (tasks.md P96-T24): every reference theme styles a menu's items, group heading, separator, icon and
+  selected mark from the roles and states the components and their items already render, with no class of their own:
+  `[role="menuitem"]`, `[role="menuitemcheckbox"]` and `[role="menuitemradio"]` inside `[role="menu"]`;
+  `.menu-group-heading`; `[role="separator"]` or `<hr>`; an `<svg>`, `<img>` or `aria-hidden` element that is an item's
+  direct child; and a tick drawn by `::before` on `aria-checked="true"`, in a column every checkable item keeps (set
+  `--lily-menu-mark-display: none` on an item that draws its own mark). States: focus, hover, `aria-expanded="true"` (with
+  a chevron that mirrors in right-to-left), `aria-disabled="true"` (muted, full opacity) and `aria-current` (bold). Long
+  labels wrap inside their item. Tested in Svelte's `browser-tests/navigation-hooks-themed.browser.ts`.

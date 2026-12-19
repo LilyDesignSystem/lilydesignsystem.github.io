@@ -1,9 +1,13 @@
 <script lang="ts">
   import { LILY_COMPONENTS, type LilyComponent } from '#lib/components.js';
   import HomeComponentIcons from '#lib/components/HomeComponentIcons.svelte';
+  import HomeThemeIcons from '#lib/components/HomeThemeIcons.svelte';
   import HomeTiles from '#lib/components/HomeTiles.svelte';
   import { locales } from '#lib/locales.js';
   import { firstVisitThisSession, pickLocaleRoute } from '#lib/locale-redirect.js';
+  import { jsonLdScript, projectData } from '#lib/structured-data.js';
+
+  const structuredData = jsonLdScript(projectData(LILY_COMPONENTS.length));
 
   let query = $state('');
 
@@ -35,6 +39,7 @@
 
 <svelte:head>
   {@html `<script>${redirectScript}</script>`}
+  {@html structuredData}
   <title>Lily Design System&trade;</title>
   <meta
     name="description"
@@ -133,6 +138,7 @@
       </a>
     </li>
   </ul>
+  <HomeThemeIcons label="Themes" />
   <div class="button-row">
     <a class="button button-primary" href="/tutorials/">Start the tutorial</a>
     <a class="button button-secondary" href="/components/">Browse headless components</a>

@@ -93,13 +93,17 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible name applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a visible <code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code> or <code>aria-labelledby</code> names it; tasks.md P85-T24) -- accessible name applied via <code>aria-label</code></li>
       <li><code>value</code>: string (default: "") -- bindable date string in YYYY-MM-DD format</li>
       <li><code>min</code>: string (default: undefined) -- minimum allowed date in YYYY-MM-DD format</li>
       <li><code>max</code>: string (default: undefined) -- maximum allowed date in YYYY-MM-DD format</li>
       <li><code>required</code>: boolean (default: false) -- whether the input is required for form submission</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the input is disabled</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the input element</li>
+    </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html">Button: a secondary action in a narrow form keeps its width</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

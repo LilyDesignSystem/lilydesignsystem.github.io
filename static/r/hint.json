@@ -44,6 +44,16 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html"
     },
     {
+      "title": "'Checkbox group: a \"Select all\" checkbox'",
+      "path": "recipes/checkbox-group/select-all.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all.html"
+    },
+    {
+      "title": "Dialog: settle conflicts one by one",
+      "path": "recipes/dialog/resolve-conflicts.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html"
+    },
+    {
       "title": "Field: combobox",
       "path": "recipes/field/combobox.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/combobox.html"
@@ -62,6 +72,11 @@
       "title": "Field: number",
       "path": "recipes/field/number-field.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/number-field.html"
+    },
+    {
+      "title": "Field: a people picker, a select for a few people and a combobox for many",
+      "path": "recipes/field/people-picker.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html"
     },
     {
       "title": "Field: required",
@@ -94,9 +109,19 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-validity.html"
     },
     {
+      "title": "Flex stack: stack, cluster and inset",
+      "path": "recipes/flex-stack/stack-cluster-inset.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html"
+    },
+    {
       "title": "Radio group: a follow-up question shown for one answer",
       "path": "recipes/radio-group/conditional-question.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html"
+    },
+    {
+      "title": "Toast: a confirmation that goes by itself, and a warning that stays",
+      "path": "recipes/toast/dismissible-with-a-timer.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/toast/dismissible-with-a-timer.html"
     }
   ]
 }

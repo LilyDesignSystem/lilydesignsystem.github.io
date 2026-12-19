@@ -21,7 +21,9 @@ This headless component is a `<div class="editable">` that holds a native `<butt
 ## Props
 
 - `value`: string (default: "") -- current text value; bindable
-- `label`: string (required) -- accessible name for the editable control, applied via `aria-label`
+- `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible name for the editable control, applied via `aria-label` An empty label renders no `aria-label`.
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
+- `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
 - `editing`: boolean (default: false) -- whether the component is in edit mode; bindable
 - `disabled`: boolean (default: false) -- whether editing is disabled
 
@@ -86,7 +88,7 @@ In edit mode:
 - Do not use for complex forms with multiple fields -- use Form with Field components instead.
 - Do not use for multi-line editing -- use TextAreaInput instead.
 - Do not use when the field should always be in edit mode -- use TextInput instead.
-- Do not use when form submission semantics are needed -- use EditableForm instead.
+- Do not use when form submission semantics are needed -- use InlineEditForm instead.
 
 ## Headless
 
@@ -111,7 +113,7 @@ The consumer provides all CSS styling. The component renders with a `.editable` 
 
 ## Related components
 
-- `editable-form` — a form wrapper for inline editing of content
+- `inline-edit-form` — a form wrapper for inline editing of content
 - `text-input` — a single-line text input field <input type="text">
 
 ## Known limitations

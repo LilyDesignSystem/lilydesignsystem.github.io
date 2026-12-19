@@ -19,6 +19,7 @@
     "`gap`: string (default: \"1rem\") -- gap CSS value",
     "`align`: string (optional) -- align-items value",
     "`justify`: string (optional) -- justify-content value",
+    "`inlineStyle`: boolean (default: true) -- false writes no `style` attribute and exposes the layout as `data-*`",
     "`children`: slot -- laid-out content",
     "`...restProps`: any additional HTML attributes"
   ],
@@ -39,5 +40,22 @@
   },
   "docs": "https://lilydesignsystem.com/components/flex-stack/",
   "markdown": "https://lilydesignsystem.com/components/flex-stack.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/flex-stack/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/flex-stack/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Flex stack: on a list or a form",
+      "path": "recipes/flex-stack/on-a-list-or-form.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html"
+    },
+    {
+      "title": "Flex stack: stack, cluster and inset",
+      "path": "recipes/flex-stack/stack-cluster-inset.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html"
+    },
+    {
+      "title": "Grid: without a style attribute",
+      "path": "recipes/grid/without-style-attribute.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html"
+    }
+  ]
 }

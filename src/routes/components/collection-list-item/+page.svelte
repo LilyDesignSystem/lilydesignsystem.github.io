@@ -100,12 +100,19 @@
       <li><code>imageUrl</code>: string (optional) -- thumbnail image src</li>
       <li><code>imageAlt</code>: string (optional) -- thumbnail image alt</li>
       <li><code>href</code>: string (optional) -- wraps heading in &lt;a&gt;</li>
+      <li><code>wholeItemLink</code>: boolean (optional, default false) -- with <code>href</code>, the heading link carries <code>data-lily-item-link</code></li>
+    </ul>
+    <p>  (<code>whole-item-link</code> attribute in Web Components, <code>WholeItemLink</code> in Blazor; in HTML and Alpine, add the attribute to</p>
+    <p>  your own link)</p>
+    <ul>
       <li><code>label</code>: string (optional) -- aria-label override</li>
       <li><code>children</code>: slot -- additional content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
     </ul>
     <h3>Recipes</h3>
     <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/independent-actions.html">Collection list: a single-link card beside an item with its own actions</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html">Collection list: each item as one link</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html">QR code image: pair a device with a code</a></li>
     </ul>
 </section>

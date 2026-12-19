@@ -12,26 +12,27 @@ A single-select listbox, vertical by default, where the selection follows the cu
 - Centres the chosen option by scrolling the list by the distance between the two middles (`scrollTop`, or `scrollLeft` when horizontal, which also works right-to-left): only the list scrolls, never the page, and never animated
 - Forms: with `name`, a hidden input carries the value. It is disabled while the picker is, so a disabled picker is not submitted; `form` names a form elsewhere; a form reset puts the picker back to the value it was given first and reports the change. Native validation (`required`) does not apply to a hidden input: validate the value in your form code
 - The wheel look (scroll snapping, a fading edge, a 3-D tilt, momentum on touch) is the consumer's CSS. Dragging and touch inertia are plain scrolling of `.wheel-picker-list`
-- Scrolling chooses: when the user turns the wheel (a mouse wheel, a touch, the scroll bar) and it settles (`scrollend`, or 150 ms after the last `scroll`), the enabled option nearest the middle becomes the value, and `onChange` fires once, never for each option passed. A scroll with no gesture before it, such as the component's own centring, chooses nothing. `watchWheelScroll` and `wheelIndexNearest` in `shared/wheel-picker.ts`
+- Scrolling chooses: when the user turns the wheel (a mouse wheel, a touch, the scroll bar) and it settles (150 ms after its last wheel, `scroll` or `scrollend` event: Firefox fires `scrollend` after each notch and each trackpad step), the enabled option nearest the middle becomes the value, and `onChange` fires once, never for each option passed. A scroll with no gesture before it, such as the component's own centring, chooses nothing. `watchWheelScroll` and `wheelIndexNearest` in `shared/wheel-picker.ts`
 - The 63 reference themes style it as a scroll-snapping list of five rows with the chosen option filled and bold. Two rows of block padding let the first and last options rest in the centre, and the list is `position: relative` so the centring script measures from it
 - Add the class `wheel-picker-drum` to the root and the themes turn each option like a drum, on a CSS scroll-driven animation: no script, and a flat list without `animation-timeline` support or with reduced motion
 
 ## Props
 
-| Prop           | Type                                       | Default      | Description                                                                                     |
-| -------------- | ------------------------------------------ | ------------ | ----------------------------------------------------------------------------------------------- |
-| `class`        | string                                     | `""`         | Appended to the base class                                                                      |
-| `label`        | string (required)                          | —            | Accessible name                                                                                 |
-| `options`      | `{ value, label, disabled? }[]` (required) | —            | The choices                                                                                     |
-| `value`        | string                                     | `""`         | The chosen option's value. Bindable; empty or unknown chooses nothing                           |
-| `loop`         | boolean                                    | `false`      | Arrow keys wrap from the last enabled option to the first and back                              |
-| `pageSize`     | number                                     | `5`          | Enabled options PageUp / PageDown move by; a positive whole number, or it throws a `RangeError` |
-| `disabled`     | boolean                                    | `false`      | Not focusable; ignores keys and clicks; the hidden input is disabled                            |
-| `orientation`  | `"vertical"` \| `"horizontal"`             | `"vertical"` | The axis the options run along, and which arrows move                                           |
-| `name`         | string                                     | —            | Adds a hidden input carrying the value                                                          |
-| `form`         | string                                     | —            | The id of the form the hidden input belongs to                                                  |
-| `onChange`     | `(value) => void`                          | —            | Once per change                                                                                 |
-| `...restProps` | HTML attributes                            | —            | Spread onto the root `<div>`                                                                    |
+| Prop           | Type                                       | Default      | Description                                                                                                                                                                |
+| -------------- | ------------------------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `class`        | string                                     | `""`         | Appended to the base class                                                                                                                                                 |
+| `label`        | string                                     | —            | Accessible name of the listbox; an empty label renders no `aria-label`                                                                                                     |
+| `labelledBy`   | string                                     | —            | The id of a visible label, as `aria-labelledby` on the listbox (one of `label` and `labelledBy` names it; `aria-labelledby` passed through lands on the root and does not) |
+| `options`      | `{ value, label, disabled? }[]` (required) | —            | The choices                                                                                                                                                                |
+| `value`        | string                                     | `""`         | The chosen option's value. Bindable; empty or unknown chooses nothing                                                                                                      |
+| `loop`         | boolean                                    | `false`      | Arrow keys wrap from the last enabled option to the first and back                                                                                                         |
+| `pageSize`     | number                                     | `5`          | Enabled options PageUp / PageDown move by; a positive whole number, or it throws a `RangeError`                                                                            |
+| `disabled`     | boolean                                    | `false`      | Not focusable; ignores keys and clicks; the hidden input is disabled                                                                                                       |
+| `orientation`  | `"vertical"` \| `"horizontal"`             | `"vertical"` | The axis the options run along, and which arrows move                                                                                                                      |
+| `name`         | string                                     | —            | Adds a hidden input carrying the value                                                                                                                                     |
+| `form`         | string                                     | —            | The id of the form the hidden input belongs to                                                                                                                             |
+| `onChange`     | `(value) => void`                          | —            | Once per change                                                                                                                                                            |
+| `...restProps` | HTML attributes                            | —            | Spread onto the root `<div>`                                                                                                                                               |
 
 ## Usage
 
@@ -83,7 +84,7 @@ A single-select listbox, vertical by default, where the selection follows the cu
 
 ## ARIA
 
-- `role="listbox"`, `aria-label`, `aria-orientation` (`vertical` or `horizontal`), `aria-activedescendant` (the chosen option), `aria-disabled` when disabled
+- `role="listbox"`, `aria-label` or `aria-labelledby`, `aria-orientation` (`vertical` or `horizontal`), `aria-activedescendant` (the chosen option), `aria-disabled` when disabled
 - Options: `role="option"`, `aria-selected`, `aria-disabled` when disabled
 
 ## When to Use

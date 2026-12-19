@@ -19,7 +19,9 @@ This component is useful for login forms, registration forms, account settings, 
 
 ## Props
 
-- `label`: string (required) -- accessible name for the password input via `aria-label`
+- `label`: string (optional when `inputId` and a `<label for>` name it) -- accessible name for the password input via `aria-label` An empty label renders no `aria-label`.
+- `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
+- `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
 - `value`: string (default: `""`) -- current password value; bindable with two-way `value` binding
 - `showToggle`: boolean (default: `true`) -- whether to render the show/hide toggle button
 - `toggleLabel`: string (required) -- accessible label for the toggle button

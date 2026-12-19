@@ -94,7 +94,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>label</code>: string (required) -- accessible label for the checkbox group, applied via <code>aria-label</code></li>
+      <li><code>label</code>: string (optional when a <code>&lt;legend&gt;</code> written inside or <code>aria-labelledby</code> names the group; tasks.md P85-T24) -- accessible label for the checkbox group, applied via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- checkbox elements to render inside the fieldset</li>
       <li><code>disabled</code>: boolean (default: false) -- disables the entire group via the fieldset <code>disabled</code> attribute</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;fieldset&gt;</code> element</li>
@@ -102,6 +102,7 @@
     <h3>Recipes</h3>
     <ul>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html">Checkbox group: select all that apply</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all.html">&#x27;Checkbox group: a &quot;Select all&quot; checkbox&#x27;</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

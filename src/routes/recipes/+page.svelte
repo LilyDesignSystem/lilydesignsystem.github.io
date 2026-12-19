@@ -19,9 +19,119 @@
     class="section prose"
     style="margin: 0 auto; max-width: 64rem;"
 >
+    <article class="recipe" aria-labelledby="alert-error-with-retry">
+        <h2 id="alert-error-with-retry">Alert: a page error with a heading, Retry and a dismiss button</h2>
+        <p>Uses <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>. Tags: error, status, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/error-with-retry.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Alert</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Alert layout</code>, <code>Severity variants</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Alert: a page error with a heading, Retry and a dismiss button markup"><code>&lt;!-- The themes&#x27; shared &quot;Alert layout&quot; section lays out each optional part by its class, never by its element type: the
+     icon (.alert-icon, decorative, so aria-hidden), the heading (.alert-heading), the message (every other child), the
+     actions (.alert-actions) and the dismiss button (.alert-dismiss). The actions sit beside the message, and under it
+     when the alert is narrower than 30rem; leave out any part and it takes no room. Who announces it is the caller&#x27;s
+     choice: role=&quot;alert&quot; for a failure the person must hear now. Dismissing and retrying are the app&#x27;s own code. --&gt;
+&lt;div
+  class=&quot;alert&quot;
+  data-type=&quot;error&quot;
+  role=&quot;alert&quot;
+  aria-live=&quot;assertive&quot;
+  aria-atomic=&quot;true&quot;
+&gt;
+  &lt;svg
+    class=&quot;alert-icon&quot;
+    aria-hidden=&quot;true&quot;
+    focusable=&quot;false&quot;
+    viewBox=&quot;0 0 16 16&quot;
+  &gt;
+    &lt;circle
+      cx=&quot;8&quot;
+      cy=&quot;8&quot;
+      r=&quot;7&quot;
+      fill=&quot;none&quot;
+      stroke=&quot;currentColor&quot;
+      stroke-width=&quot;1.6&quot;
+    /&gt;
+    &lt;path
+      d=&quot;M8 4.5v4M8 11v.5&quot;
+      stroke=&quot;currentColor&quot;
+      stroke-width=&quot;1.6&quot;
+      stroke-linecap=&quot;round&quot;
+    /&gt;
+  &lt;/svg&gt;
+  &lt;h2 class=&quot;alert-heading&quot;&gt;The roadmap could not be saved&lt;/h2&gt;
+  &lt;p&gt;
+    The service is not available at the moment. Try again in a few minutes; your changes are kept on
+    this page.
+  &lt;/p&gt;
+  &lt;div class=&quot;alert-actions&quot;&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Try again
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;alert-dismiss&quot;
+    type=&quot;button&quot;
+    aria-label=&quot;Dismiss this message&quot;
+  &gt;
+    ×
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="alert-inline-message">
+        <h2 id="alert-inline-message">Alert: a short inline message</h2>
+        <p>Uses <a href="/components/alert/">alert</a>. Tags: status, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/inline-message.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Alert</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Alert layout</code>, <code>Severity variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Alert: a short inline message markup"><code>&lt;!-- A short message beside the thing it is about, such as &quot;Saved&quot; under a form. No heading, actions or dismiss button,
+     so the themes&#x27; &quot;Alert layout&quot; section gives the message the whole width: an omitted part leaves no gap. A polite
+     status, because nothing is wrong and the person need not stop. --&gt;
+&lt;div
+  class=&quot;alert&quot;
+  data-type=&quot;success&quot;
+  role=&quot;status&quot;
+  aria-live=&quot;polite&quot;
+  aria-atomic=&quot;true&quot;
+&gt;
+  &lt;p&gt;Your changes were saved.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="alert-restored-draft">
         <h2 id="alert-restored-draft">Alert: a draft restored from an earlier visit</h2>
         <p>Uses <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>. Tags: form, draft, status. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/alert/restored-draft.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Alert</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Alert layout</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Alert: a draft restored from an earlier visit markup"><code>&lt;!-- Say so when a form fills itself from a saved draft, rather than showing answers the person does not remember giving. A
@@ -51,9 +161,404 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="back-link-flush-above-the-heading">
+        <h2 id="back-link-flush-above-the-heading">Back link: flush above the page heading</h2>
+        <p>Uses <a href="/components/back-link/">back-link</a>. Tags: navigation, spacing, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/back-link/flush-above-the-heading.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Back link: flush above the page heading markup"><code>&lt;!-- A back link set flush at the top of the page&#x27;s content, straight above its heading (DHCW v1.9.0&#x27;s back link --flush:
+     nothing above, 24px below; tasks.md P96-T56). It is spacing, so it is your CSS on the link, not a prop:
+     margin-block: 0 1.5rem. Use it where the back link is the first thing in &lt;main&gt;, and only where it goes back one step
+     a person would expect (the previous page of a form, not the browser&#x27;s history); a page with a breadcrumb does not also
+     need a back link. Name it for where it goes when &quot;Back&quot; alone is unclear (&quot;Back to your answers&quot;). --&gt;
+&lt;a
+  class=&quot;back-link&quot;
+  href=&quot;/appointments/new/time&quot;
+  &gt;Back&lt;/a
+&gt;
+&lt;h1&gt;Check your answers&lt;/h1&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="breadcrumb-nav-flush-above-the-heading">
+        <h2 id="breadcrumb-nav-flush-above-the-heading">Breadcrumb: flush above the page heading</h2>
+        <p>Uses <a href="/components/breadcrumb-nav/">breadcrumb-nav</a>, <a href="/components/breadcrumb-list/">breadcrumb-list</a>, <a href="/components/breadcrumb-list-item/">breadcrumb-list-item</a>. Tags: navigation, spacing, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/breadcrumb-nav/flush-above-the-heading.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Breadcrumb: flush above the page heading markup"><code>&lt;!-- A breadcrumb set flush at the top of the page&#x27;s content, straight above its heading (DHCW v1.9.0&#x27;s breadcrumb --flush:
+     nothing above, 24px below; tasks.md P96-T56). It is spacing, so it is your CSS on the breadcrumb, not a prop:
+     margin-block: 0 1.5rem, with no padding-block of its own. Use it where the breadcrumb is the first thing in &lt;main&gt; or a
+     page header, so it sits on the content edge instead of floating in a band of space; keep the theme&#x27;s spacing where it
+     follows other content. The 1.5rem is DHCW&#x27;s 24px at the default text size, and grows with it. --&gt;
+&lt;nav
+  class=&quot;breadcrumb-nav&quot;
+  aria-label=&quot;Breadcrumb&quot;
+&gt;
+  &lt;ol class=&quot;breadcrumb-list&quot;&gt;
+    &lt;li class=&quot;breadcrumb-list-item&quot;&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb-list-item&quot;&gt;&lt;a href=&quot;/roadmaps&quot;&gt;Roadmaps&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb-list-item&quot;&gt;
+      &lt;a
+        href=&quot;/roadmaps/cardiac-care&quot;
+        aria-current=&quot;page&quot;
+        &gt;Cardiac care&lt;/a
+      &gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;
+&lt;h1&gt;Cardiac care&lt;/h1&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="button-density-levels">
+        <h2 id="button-density-levels">Button: seven density levels and two target sizes</h2>
+        <p>Uses <a href="/components/button/">button</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>. Tags: density, staff, accessibility, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: seven density levels and two target sizes markup"><code>&lt;!-- data-density takes seven values, densest first; read each with its attribute. data-density=&quot;highest&quot; (24px
+     targets: 28px actions and 24px compact ones) is for a stylus or a mouse on staff tools: it is the one level a
+     coarse pointer does not raise to 44px, so it gives up WCAG 2.5.5 (AAA) and never goes below 2.5.8&#x27;s 24px; never use
+     it on public pages. data-density=&quot;higher&quot; (28px) and data-density=&quot;high&quot; (32px compact actions, 40px standard ones,
+     the staff editor) share the staff type scale. data-density=&quot;normal&quot; is the theme&#x27;s own sizes, also to reset a region
+     inside another level. data-density=&quot;low&quot; (44px, a 40px checkbox), data-density=&quot;lower&quot; (48px) and
+     data-density=&quot;lowest&quot; (56px, 1rem between targets, WCAG 1.4.12 text spacing) are roomier; lowest is for people with
+     hand mobility, eye or cognitive disorders and composes with the Text Sizes picker. The nearest data-density wins.
+
+     Hit-area size is its own attribute: data-target-size=&quot;enhanced&quot; (WCAG 2.5.5, 44px) or data-target-size=&quot;minimum&quot;
+     (2.5.8, 24px), whatever the density. A dense staff editor on a touch laptop takes both.
+     Deprecated aliases until 1.0: data-density=&quot;compact&quot; for data-density=&quot;high&quot;, data-density=&quot;touch&quot; for
+     data-target-size=&quot;enhanced&quot;. --&gt;
+&lt;div data-density=&quot;highest&quot;&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Sign
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    data-density=&quot;highest&quot;
+  &gt;
+    Undo
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div
+  data-density=&quot;high&quot;
+  data-target-size=&quot;enhanced&quot;
+&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Publish changes
+  &lt;/button&gt;
+  &lt;div data-density=&quot;normal&quot;&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Preview the public page
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;form data-density=&quot;lowest&quot;&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;contact-name&quot;
+    &gt;Full name&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;text-input&quot;
+    type=&quot;text&quot;
+    id=&quot;contact-name&quot;
+    name=&quot;name&quot;
+    autocomplete=&quot;name&quot;
+  /&gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;contact-reminders&quot;
+    name=&quot;reminders&quot;
+    value=&quot;yes&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;contact-reminders&quot;
+    &gt;Send me reminders&lt;/label
+  &gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Save and continue
+  &lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="button-secondary-action-in-a-narrow-form">
+        <h2 id="button-secondary-action-in-a-narrow-form">Button: a secondary action in a narrow form keeps its width</h2>
+        <p>Uses <a href="/components/button/">button</a>, <a href="/components/form/">form</a>, <a href="/components/field/">field</a>, <a href="/components/date-input/">date-input</a>. Tags: form, narrow, secondary, full-width, welsh, theme-entries. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/secondary-action-in-a-narrow-form.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: a secondary action in a narrow form keeps its width markup"><code>&lt;!-- A form on a narrow screen (tasks.md P96-T10, from the Roadmaps tracker&#x27;s &quot;Secondary actions in narrow forms&quot;). Below
+     40rem the DHCW themes give a form button without data-variant the full width, which suits the submit button on a
+     phone. A secondary action beside a field, such as Today beside a date, opts out with data-variant=&quot;secondary&quot; and
+     stays beside the input; the label wraps. The submit button keeps the full width. With the split theme entries this
+     form needs tokens, controls and forms (a Record Editor form adds record-editor); browser-tests/theme-entries.browser.ts
+     checks the same form in a Record Editor control row at 320px in Welsh, in both DHCW themes. --&gt;
+&lt;form
+  class=&quot;form&quot;
+  lang=&quot;cy&quot;
+&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label
+      class=&quot;field-label&quot;
+      for=&quot;start-date&quot;
+      &gt;Dyddiad dechrau&#x27;r gwasanaeth digidol newydd ar gyfer cleifion&lt;/label
+    &gt;
+    &lt;input
+      class=&quot;date-input&quot;
+      id=&quot;start-date&quot;
+      type=&quot;date&quot;
+      name=&quot;start&quot;
+    /&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      data-variant=&quot;secondary&quot;
+    &gt;
+      Heddiw
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Cadw&#x27;r newidiadau
+  &lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="button-show-more-when-clipped">
+        <h2 id="button-show-more-when-clipped">Button: Show more, only when the text is clipped</h2>
+        <p>Uses <a href="/components/button/">button</a>. Tags: long text, clamp, truncation, disclosure, measure. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/show-more-when-clipped.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: Show more, only when the text is clipped markup"><code>&lt;!-- Long text clamped to a few lines, with &quot;Show more&quot; only when the clamp cuts something off (tasks.md P96-T15, from
+     the Roadmaps tracker&#x27;s &quot;Reading and editing records&quot;). The line limit is your CSS: clamp the text while it has
+     data-clamped (display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden). Your script measures
+     it (scrollHeight greater than clientHeight) and draws the button only when it is clipped. Measure again when the box
+     is resized (a ResizeObserver), when the text changes, as a language change does (a MutationObserver), and when a font
+     finishes loading (document.fonts &quot;loadingdone&quot;: a clamped box keeps its height, so a resize is not seen). While the
+     text is open, keep &quot;Show less&quot;, even if it would now fit; after it is pressed, keep the button while it has focus,
+     and remove it only once focus moves on. Stop every observer while the text is open. Name the button for its text
+     (&quot;Show more of the summary&quot;). Svelte: the ClippedText composition in the /expandable-rows example. --&gt;
+&lt;div&gt;
+  &lt;div
+    id=&quot;summary-text&quot;
+    data-clamped
+  &gt;
+    Pharmacies receive prescriptions from GP practices electronically, without paper. A person can choose a pharmacy near
+    home or work, and change it at any time.
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    aria-expanded=&quot;false&quot;
+    aria-controls=&quot;summary-text&quot;
+  &gt;
+    Show more of the summary
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="button-staff-density">
+        <h2 id="button-staff-density">Button: staff density, a 32px compact action beside a 40px standard one</h2>
+        <p>Uses <a href="/components/button/">button</a>, <a href="/components/header/">header</a>. Tags: density, staff, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/staff-density.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: staff density, a 32px compact action beside a 40px standard one markup"><code>&lt;!-- data-density=&quot;high&quot; opts a staff page or region into the themes&#x27; shared &quot;Staff density&quot; section: body text
+     1rem on 1.5 (16 on 24), the h1 2rem on 1.1875 (32 on 38), small text 0.875rem (14 on 20), and 2.5rem (40px)
+     standard buttons. A button that itself carries data-density=&quot;high&quot; is a 2rem (32px) compact action. Public
+     pages carry no data-density and keep the theme&#x27;s full sizes. Under a coarse pointer every action is still at
+     least 44px; add data-target-size=&quot;enhanced&quot; to keep 44px targets with a mouse too. data-density=&quot;compact&quot; is a
+     deprecated alias of data-density=&quot;high&quot; until 1.0. Heading level is the page&#x27;s choice; the size follows the h1, or the --lily-staff-font-size-heading
+     variable on any element. --&gt;
+&lt;div data-density=&quot;high&quot;&gt;
+  &lt;header class=&quot;header&quot;&gt;
+    &lt;a href=&quot;/&quot;&gt;Roadmaps editor&lt;/a&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      data-density=&quot;high&quot;
+      aria-label=&quot;More actions&quot;
+    &gt;
+      …
+    &lt;/button&gt;
+  &lt;/header&gt;
+  &lt;h1&gt;Digital services roadmap&lt;/h1&gt;
+  &lt;p&gt;3 changes are waiting to be published.&lt;/p&gt;
+  &lt;p&gt;&lt;small&gt;Saved 2 minutes ago&lt;/small&gt;&lt;/p&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Publish changes
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    data-density=&quot;high&quot;
+  &gt;
+    Discard
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="button-unsaved-changes">
+        <h2 id="button-unsaved-changes">Button: a bar of unsaved changes, saving, failure and retry</h2>
+        <p>Uses <a href="/components/button/">button</a>. Tags: save, publish, pending, region, status, retry. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/unsaved-changes.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/unsaved-changes.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/unsaved-changes.spec.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>a sticky position with --lily-fixed-bar-block-end set</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button: a bar of unsaved changes, saving, failure and retry markup"><code>&lt;!-- A bar of unsaved changes (tasks.md P96-T18, from the Roadmaps tracker&#x27;s &quot;UnsavedChangesBar&quot;). A labelled region
+     (section with aria-label), not ActionBar: ActionBar is a toolbar for bulk actions on a selection, one Tab stop with
+     the arrow keys between its buttons. Here Publish and Discard are each a Tab stop. Only the message is live
+     (role=&quot;status&quot;), so &quot;Publishing…&quot;, &quot;Could not publish&quot; and &quot;All changes published&quot; are each said once, and the bar is
+     not announced again. A busy button keeps focus: aria-disabled and aria-busy, never the native disabled, and a second
+     press is refused (Button&#x27;s disabled with disabledFocusable). Host provides: the count in its own words and plural
+     forms, the message and which actions are safe. Emits: the buttons&#x27; clicks. Svelte: the UnsavedChanges composition and
+     the /unsaved-changes example. --&gt;
+&lt;section aria-label=&quot;Unsaved changes&quot;&gt;
+  &lt;p role=&quot;status&quot;&gt;Could not publish. Your 3 changes are kept. Try again.&lt;/p&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Publish changes
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Discard changes
+  &lt;/button&gt;
+&lt;/section&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="button-group-joined-pressed-buttons">
+        <h2 id="button-group-joined-pressed-buttons">Button group: joined toggle buttons, beside a segment group</h2>
+        <p>Uses <a href="/components/button-group/">button-group</a>, <a href="/components/button/">button</a>, <a href="/components/segment-group/">segment-group</a>. Tags: toggle, pressed, segmented, joined, filter, view. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button-group/joined-pressed-buttons.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.22.0</code>, <code>@lilydesignsystem/themes@0.15.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ButtonGroup</code>, <code>Button</code>, <code>SegmentGroup</code>, <code>SegmentGroupItem</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Joined buttons</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/button-group-joined-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/button-group-joined-themed.browser.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>the &quot;Joined buttons&quot; theme section is in the themes after 0.15.0</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Button group: joined toggle buttons, beside a segment group markup"><code>&lt;!-- Joined choices (tasks.md P96-T66, from the Roadmaps tracker&#x27;s &quot;Joined choices&quot;). Two controls that look alike and
+     behave differently; pick by what the choice is.
+
+     Toggle buttons in a button-group: each button is pressed or not on its own (aria-pressed), each is its own Tab
+     stop, and Space or Enter toggles it. Use it for independent switches, or for a choice of one the caller enforces
+     (pressing one releases the others), where every option should be one Tab away. The themes&#x27; &quot;Joined buttons&quot;
+     section joins a button-group whose buttons carry aria-pressed: no gap, square inner corners, one outer edge, and
+     the pressed button in the primary pair with a bar inside its lower edge, so the state is not colour alone. A long
+     label wraps inside its button and a narrow set wraps onto rows; the focused button is raised so its ring is never
+     covered.
+
+     A segment group: one radio group (role=&quot;radiogroup&quot;, each item role=&quot;radio&quot; with aria-checked), one Tab stop, the
+     arrow keys move the choice. Use it for exactly one of a few options that belong together, such as a view.
+
+     Host provides: the labels in its own words, which buttons are pressed, and the rule (one or several). Emits: the
+     buttons&#x27; clicks. --&gt;
+
+&lt;div
+  class=&quot;button-group&quot;
+  role=&quot;group&quot;
+  aria-label=&quot;Show roadmap items&quot;
+&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    aria-pressed=&quot;true&quot;
+  &gt;
+    Now
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    aria-pressed=&quot;false&quot;
+  &gt;
+    Next
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    aria-pressed=&quot;true&quot;
+  &gt;
+    Later
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div
+  class=&quot;segment-group&quot;
+  role=&quot;radiogroup&quot;
+  aria-label=&quot;View&quot;
+&gt;
+  &lt;button
+    class=&quot;segment-group-item&quot;
+    type=&quot;button&quot;
+    role=&quot;radio&quot;
+    aria-checked=&quot;true&quot;
+    tabindex=&quot;0&quot;
+  &gt;
+    Cards
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;segment-group-item&quot;
+    type=&quot;button&quot;
+    role=&quot;radio&quot;
+    aria-checked=&quot;false&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    Table
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="card-whole-card-link">
         <h2 id="card-whole-card-link">Card: the whole card as one link</h2>
         <p>Uses <a href="/components/card/">card</a>, <a href="/components/button/">button</a>. Tags: card, navigation, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Card</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Whole-card link</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/whole-card-link.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/whole-card-link.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Card: the whole card as one link markup"><code>&lt;!-- One link, in the heading, carries data-lily-card-link: the theme&#x27;s shared &quot;Whole-card link&quot; section stretches
@@ -82,6 +587,16 @@
     <article class="recipe" aria-labelledby="chat-composer-scheduled-message">
         <h2 id="chat-composer-scheduled-message">Chat composer: send a message later</h2>
         <p>Uses <a href="/components/chat-composer/">chat-composer</a>, <a href="/components/date-time-local-input/">date-time-local-input</a>, <a href="/components/select/">select</a>. Tags: chat, schedule, time-zone, date. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/chat-composer/scheduled-message.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ChatComposer</code>, <code>DateTimeLocalInput</code>, <code>Select</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Native &lt;select&gt; styling</code>, <code>Focus ring</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/scheduled-message.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/scheduled-message.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Chat composer: send a message later markup"><code>&lt;!-- Schedule a message (tasks.md P82-T7, from spec/lessons/cresoedit). The time and its time zone go in the composer&#x27;s
@@ -129,9 +644,112 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/form&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="check-list-searchable-checklist">
+        <h2 id="check-list-searchable-checklist">Check list: searchable, with ticks a search cannot lose</h2>
+        <p>Uses <a href="/components/check-list/">check-list</a>, <a href="/components/fieldset/">fieldset</a>, <a href="/components/search-input/">search-input</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/button/">button</a>. Tags: search, filter, checklist, assign, counts. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/check-list/searchable-checklist.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CheckList</code>, <code>Fieldset</code>, <code>SearchInput</code>, <code>CheckboxInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Search input</code>, <code>Checkbox / radio</code>, <code>Fieldset</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/searchable-checklist.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/searchable-checklist.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Check list: searchable, with ticks a search cannot lose markup"><code>&lt;!-- A long checklist with a search (tasks.md P96-T17, from the Roadmaps tracker&#x27;s &quot;Finding and assigning records&quot;).
+     Keep the ticked ids apart from the visible results: a choice the search hides stays ticked, and with a form it is
+     still sent, here as a hidden input. An empty collection has its own words (&quot;There are no roadmaps yet.&quot;), never
+     &quot;No roadmaps match your search.&quot;, which is only for a search that hides every item. The status line&#x27;s words and
+     plural forms are yours, built from four counts: total, matches, selected and selected-but-hidden. The clear button
+     shows while the field has text and puts focus back in the field (Escape in the field does the same). A short list,
+     about seven items or fewer, needs no search: leave the field out. Svelte: the /searchable-checklist example. --&gt;
+&lt;fieldset class=&quot;fieldset&quot;&gt;
+  &lt;legend&gt;Assigned roadmaps&lt;/legend&gt;
+  &lt;div&gt;
+    &lt;label for=&quot;roadmap-search&quot;&gt;Search roadmaps&lt;/label&gt;
+    &lt;input
+      class=&quot;search-input&quot;
+      type=&quot;search&quot;
+      id=&quot;roadmap-search&quot;
+      aria-controls=&quot;roadmap-list&quot;
+      autocomplete=&quot;off&quot;
+      value=&quot;care&quot;
+    /&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Clear search
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;ol
+    class=&quot;check-list&quot;
+    role=&quot;list&quot;
+    id=&quot;roadmap-list&quot;
+  &gt;
+    &lt;li class=&quot;check-list-item&quot;&gt;
+      &lt;label for=&quot;roadmap-rm-102&quot;
+        &gt;&lt;input
+          class=&quot;checkbox-input&quot;
+          type=&quot;checkbox&quot;
+          id=&quot;roadmap-rm-102&quot;
+          name=&quot;roadmap&quot;
+          value=&quot;rm-102&quot;
+        /&gt;
+        Cardiac care&lt;/label
+      &gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;check-list-item&quot;&gt;
+      &lt;label for=&quot;roadmap-rm-105&quot;
+        &gt;&lt;input
+          class=&quot;checkbox-input&quot;
+          type=&quot;checkbox&quot;
+          id=&quot;roadmap-rm-105&quot;
+          name=&quot;roadmap&quot;
+          value=&quot;rm-105&quot;
+        /&gt;
+        Diabetes care&lt;/label
+      &gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;check-list-item&quot;&gt;
+      &lt;label for=&quot;roadmap-rm-107&quot;
+        &gt;&lt;input
+          class=&quot;checkbox-input&quot;
+          type=&quot;checkbox&quot;
+          id=&quot;roadmap-rm-107&quot;
+          name=&quot;roadmap&quot;
+          value=&quot;rm-107&quot;
+          checked
+        /&gt;
+        Eye care&lt;/label
+      &gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;input
+    type=&quot;hidden&quot;
+    name=&quot;roadmap&quot;
+    value=&quot;rm-108&quot;
+  /&gt;
+  &lt;p role=&quot;status&quot;&gt;3 of 12 roadmaps shown. 2 selected, 1 hidden by the search.&lt;/p&gt;
+&lt;/fieldset&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="checkbox-group-select-all-that-apply">
         <h2 id="checkbox-group-select-all-that-apply">Checkbox group: select all that apply</h2>
         <p>Uses <a href="/components/checkbox-group/">checkbox-group</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CheckboxGroup</code>, <code>CheckboxInput</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Checkbox group: select all that apply markup"><code>&lt;fieldset
@@ -184,9 +802,346 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="checkbox-group-select-all">
+        <h2 id="checkbox-group-select-all">&#x27;Checkbox group: a &quot;Select all&quot; checkbox&#x27;</h2>
+        <p>Uses <a href="/components/checkbox-group/">checkbox-group</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>. Tags: form, choice, select all, indeterminate. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.22.0</code>, <code>@lilydesignsystem/themes@0.15.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CheckboxGroup</code>, <code>CheckboxInput</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/CheckboxGroup/CheckboxGroup.keyboard.test.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="&#x27;Checkbox group: a &quot;Select all&quot; checkbox&#x27; markup"><code>&lt;!-- A &quot;Select all&quot; checkbox for a long list of choices that are often all wanted (tasks.md P96-T56, nhsuk-frontend v10.6.0).
+     CheckboxGroup keeps no state, so the behaviour is your script, a few lines:
+     - When &quot;Select all&quot; changes, set every enabled option&#x27;s checked to match it, and fire each option&#x27;s input and change
+       events so your form state hears them.
+     - When an option changes, set &quot;Select all&quot; checked when every enabled option is checked, and indeterminate when some
+       but not all are. The browser draws the mixed state and tells assistive technology it is &quot;mixed&quot;: never add
+       aria-checked to a native checkbox.
+     - Set it once on load, for a form that comes back filled in, and again one tick after the form&#x27;s reset event.
+     &quot;Select all&quot; has no name, so it is never submitted: the options are the answer. Put it first, before the options, and
+     name it for what it chooses (&quot;All reminders&quot;, not &quot;All&quot;). Disabled options keep their state and do not count. Do not
+     put &quot;Select all&quot; in a group with an exclusive &quot;None&quot; option: use one or the other. A short list needs neither. --&gt;
+&lt;fieldset
+  class=&quot;checkbox-group&quot;
+  aria-describedby=&quot;reminders-hint&quot;
+&gt;
+  &lt;legend&gt;Which reminders should we send?&lt;/legend&gt;
+  &lt;p
+    class=&quot;hint&quot;
+    id=&quot;reminders-hint&quot;
+  &gt;
+    Select all that apply.
+  &lt;/p&gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;reminders-all&quot;
+    aria-controls=&quot;reminders-text reminders-email reminders-letter&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;reminders-all&quot;
+    &gt;All reminders&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;reminders-text&quot;
+    name=&quot;reminders&quot;
+    value=&quot;text&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;reminders-text&quot;
+    &gt;Text message&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;reminders-email&quot;
+    name=&quot;reminders&quot;
+    value=&quot;email&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;reminders-email&quot;
+    &gt;Email&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;reminders-letter&quot;
+    name=&quot;reminders&quot;
+    value=&quot;letter&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;reminders-letter&quot;
+    &gt;Letter&lt;/label
+  &gt;
+&lt;/fieldset&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="checkbox-input-sizes">
+        <h2 id="checkbox-input-sizes">Checkbox input: standard, dense and roomy sizes</h2>
+        <p>Uses <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>, <a href="/components/table/">table</a>. Tags: form, choice, density. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CheckboxInput</code>, <code>Label</code>, <code>Table</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Checkbox sizes</code>, <code>Checkbox / radio</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/alert-checkbox-themed.browser.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Checkbox input: standard, dense and roomy sizes markup"><code>&lt;!-- The themes draw the browser&#x27;s own checkbox, so its tick shows when checked, when disabled and checked, and under
+     forced colours. Its size follows the nearest data-density: none for the theme&#x27;s own box (1.125rem in most themes),
+     where the label is part of the target; data-density=&quot;high&quot; for a 24px box in a dense row whose box is the whole
+     target; data-density=&quot;low&quot; for a 40px form choice. data-density=&quot;lower&quot; and data-density=&quot;lowest&quot; make every
+     target, the box included, at least 48px and 56px. Under a coarse pointer every box is at least 44px. data-density=&quot;compact&quot;
+     still works as a deprecated alias of data-density=&quot;high&quot; until 1.0. --&gt;
+&lt;input
+  class=&quot;checkbox-input&quot;
+  type=&quot;checkbox&quot;
+  id=&quot;reminders&quot;
+  name=&quot;reminders&quot;
+  value=&quot;yes&quot;
+/&gt;
+&lt;label
+  class=&quot;label&quot;
+  for=&quot;reminders&quot;
+  &gt;Send me reminders&lt;/label
+&gt;
+
+&lt;table
+  class=&quot;table&quot;
+  data-density=&quot;high&quot;
+&gt;
+  &lt;caption&gt;
+    Team members
+  &lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope=&quot;col&quot;&gt;Member&lt;/th&gt;
+    &lt;th scope=&quot;col&quot;&gt;Editor&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td id=&quot;member-rhian&quot;&gt;Rhian Evans&lt;/td&gt;
+    &lt;td&gt;
+      &lt;input
+        class=&quot;checkbox-input&quot;
+        type=&quot;checkbox&quot;
+        aria-labelledby=&quot;member-rhian&quot;
+        checked
+      /&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td id=&quot;member-owain&quot;&gt;Owain Price (the owner, who stays an editor)&lt;/td&gt;
+    &lt;td&gt;
+      &lt;input
+        class=&quot;checkbox-input&quot;
+        type=&quot;checkbox&quot;
+        aria-labelledby=&quot;member-owain&quot;
+        checked
+        disabled
+      /&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;fieldset data-density=&quot;low&quot;&gt;
+  &lt;legend&gt;Which teams does this roadmap belong to?&lt;/legend&gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;team-digital&quot;
+    name=&quot;teams&quot;
+    value=&quot;digital&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;team-digital&quot;
+    &gt;Digital services&lt;/label
+  &gt;
+  &lt;input
+    class=&quot;checkbox-input&quot;
+    type=&quot;checkbox&quot;
+    id=&quot;team-data&quot;
+    name=&quot;teams&quot;
+    value=&quot;data&quot;
+  /&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;team-data&quot;
+    &gt;Data and analytics&lt;/label
+  &gt;
+&lt;/fieldset&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="collection-list-independent-actions">
+        <h2 id="collection-list-independent-actions">Collection list: a single-link card beside an item with its own actions</h2>
+        <p>Uses <a href="/components/collection-list/">collection-list</a>, <a href="/components/collection-list-item/">collection-list-item</a>, <a href="/components/card/">card</a>, <a href="/components/button/">button</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: list, card, link, actions, targets. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/independent-actions.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CollectionList</code>, <code>CollectionListItem</code>, <code>Card</code>, <code>Button</code>, <code>ScreenReaderSpan</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Whole-card link</code>, <code>Icon / collection / document lists</code>, <code>Screen-reader-only</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>a whole-item link when an item has no actions</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Collection list: a single-link card beside an item with its own actions markup"><code>&lt;!-- Two kinds of list entry side by side (tasks.md P96-T25, from the Roadmaps tracker&#x27;s &quot;Lists and loading&quot;). The card
+     is one target: its heading link carries data-lily-card-link and the themes stretch it over the card. The item has
+     its own actions, so its title is an ordinary link and the rest of it is not a link: clicking its text does nothing,
+     and Edit and Move are separate Tab stops after the title, each ending with the item&#x27;s name in a screen-reader-span.
+     Host provides: the items, their links and which actions each allows. Emits: the buttons&#x27; clicks. Svelte: the
+     /lists-and-loading example. --&gt;
+&lt;ul
+  class=&quot;collection-list&quot;
+  aria-label=&quot;Roadmaps&quot;
+&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h3&gt;
+        &lt;a
+          href=&quot;/roadmaps/rm-103&quot;
+          data-lily-card-link
+          &gt;Child health&lt;/a
+        &gt;
+      &lt;/h3&gt;
+      &lt;p&gt;Health visiting and school nursing records in one place.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3 class=&quot;collection-list-item-heading&quot;&gt;&lt;a href=&quot;/roadmaps/rm-104&quot;&gt;Dental services&lt;/a&gt;&lt;/h3&gt;
+    &lt;p class=&quot;collection-list-item-description&quot;&gt;Routine check-ups booked online.&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Edit&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;Dental services&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Move&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;Dental services&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="collection-list-whole-item-link">
+        <h2 id="collection-list-whole-item-link">Collection list: each item as one link</h2>
+        <p>Uses <a href="/components/collection-list/">collection-list</a>, <a href="/components/collection-list-item/">collection-list-item</a>, <a href="/components/tag/">tag</a>. Tags: list, navigation, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/collection-list/whole-item-link.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>CollectionList</code>, <code>CollectionListItem</code>, <code>Tag</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Whole-item link</code>, <code>Icon / collection / document lists</code>, <code>Tag</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/whole-item-link.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/whole-item-link.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Collection list: each item as one link markup"><code>&lt;!-- One link per item, in its heading, carries data-lily-item-link: the theme&#x27;s shared &quot;Whole-item link&quot; section
+     stretches its target over the &lt;li&gt; and draws the focus ring round the item. The link&#x27;s text is the item&#x27;s name,
+     so a screen reader hears one short link, not the whole row read as a link. Anything else interactive in the
+     item, such as the series and location links here, stays above it and keeps its own target. The status tags are
+     text, not part of the link&#x27;s name. The chevron is decoration (the link already says where it goes), so it is
+     aria-hidden; mirror it for right-to-left in your own CSS. A list, not a stack of divs, so a screen reader says
+     how many items there are. In a framework catalog, collection-list-item&#x27;s own heading does the same with href and
+     wholeItemLink. --&gt;
+&lt;ul class=&quot;collection-list&quot;&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3&gt;
+      &lt;a
+        href=&quot;/sessions/2026-12-15-morning&quot;
+        data-lily-item-link
+        &gt;Children&#x27;s routine immunisations, morning&lt;/a
+      &gt;
+    &lt;/h3&gt;
+    &lt;p&gt;
+      8am to 5pm.
+      &lt;a href=&quot;/series/childrens-routine-immunisations&quot;&gt;Recurring session&lt;/a&gt;
+    &lt;/p&gt;
+    &lt;p&gt;Diphtheria, tetanus, pertussis, polio, Hib and hepatitis B; pneumococcal; rotavirus.&lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;/locations/four-elms&quot;&gt;Four Elms Medical Centre&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;
+      &lt;strong class=&quot;tag&quot;&gt;To do: 21 of 87&lt;/strong&gt;
+      &lt;strong class=&quot;tag&quot;&gt;Free: 11&lt;/strong&gt;
+    &lt;/p&gt;
+    &lt;svg
+      aria-hidden=&quot;true&quot;
+      focusable=&quot;false&quot;
+      viewBox=&quot;0 0 24 24&quot;
+      width=&quot;24&quot;
+      height=&quot;24&quot;
+      fill=&quot;none&quot;
+      stroke=&quot;currentColor&quot;
+      stroke-width=&quot;2&quot;
+    &gt;
+      &lt;path d=&quot;M9 6l6 6-6 6&quot;&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;collection-list-item&quot;&gt;
+    &lt;h3&gt;
+      &lt;a
+        href=&quot;/sessions/2026-12-15-afternoon&quot;
+        data-lily-item-link
+        &gt;Flu vaccinations, afternoon&lt;/a
+      &gt;
+    &lt;/h3&gt;
+    &lt;p&gt;1pm to 4pm.&lt;/p&gt;
+    &lt;p&gt;
+      &lt;strong class=&quot;tag&quot;&gt;To do: 40 of 40&lt;/strong&gt;
+    &lt;/p&gt;
+    &lt;svg
+      aria-hidden=&quot;true&quot;
+      focusable=&quot;false&quot;
+      viewBox=&quot;0 0 24 24&quot;
+      width=&quot;24&quot;
+      height=&quot;24&quot;
+      fill=&quot;none&quot;
+      stroke=&quot;currentColor&quot;
+      stroke-width=&quot;2&quot;
+    &gt;
+      &lt;path d=&quot;M9 6l6 6-6 6&quot;&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="command-scoped-search">
         <h2 id="command-scoped-search">Command palette: a prefix chooses what is searched</h2>
         <p>Uses <a href="/components/command/">command</a>. Tags: command-palette, search, scope, prefix. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/command/scoped-search.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Command</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Menu containers</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/command-scopes.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/command-scopes.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Command palette: a prefix chooses what is searched markup"><code>&lt;!-- A command palette whose first character picks the scope (tasks.md P82-T6, from spec/lessons/cresoedit). The
@@ -233,9 +1188,441 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="dialog-deferred-content">
+        <h2 id="dialog-deferred-content">Dialog: content that loads after it opens</h2>
+        <p>Uses <a href="/components/dialog/">dialog</a>, <a href="/components/loading/">loading</a>, <a href="/components/alert/">alert</a>, <a href="/components/button/">button</a>, <a href="/components/timeout-dialog/">timeout-dialog</a>. Tags: dialog, loading, error, focus, modal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/deferred-content.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Dialog</code>, <code>Loading</code>, <code>Alert</code>, <code>Button</code>, <code>TimeoutDialog</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Backdrop</code>, <code>Spinner / loading</code>, <code>Alert layout</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/dialog-parts.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/dialog-parts.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Dialog: content that loads after it opens markup"><code>&lt;!-- A dialog whose content is fetched after it opens (the Roadmaps tracker, &quot;Modal keyboard behaviour&quot;). Open the shell at
+     once, as a real modal, with its heading and Close, so Escape and Close work while the content loads; the opener is
+     the place focus returns to. While loading, the body holds one polite status and the dialog is aria-busy. If the load
+     fails, replace the status with an alert that keeps Retry and Close: Retry loads again into the same shell, and Close
+     (or Escape) gives focus back to the opener. A load that ends after the person closed the dialog is dropped by the app.
+     When the content arrives, focus its first field only if this dialog is still the top modal: in Svelte,
+     isTopModal(dialog) from the headless package&#x27;s Dialog/modal. A session warning (a TimeoutDialog) opened above it in
+     the meantime keeps focus, and closing the warning returns focus to where it was in this dialog. The strings are the
+     consumer&#x27;s. Lily wraps no Tab in script: the modal keeps the browser&#x27;s own Tab order (decided 2026-12-16). --&gt;
+&lt;dialog
+  class=&quot;dialog&quot;
+  aria-labelledby=&quot;deferred-content-heading&quot;
+  aria-modal=&quot;true&quot;
+  aria-busy=&quot;true&quot;
+&gt;
+  &lt;h2 id=&quot;deferred-content-heading&quot;&gt;Edit product details&lt;/h2&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Close
+  &lt;/button&gt;
+  &lt;div
+    class=&quot;loading&quot;
+    role=&quot;status&quot;
+    aria-live=&quot;polite&quot;
+  &gt;
+    Loading the form
+  &lt;/div&gt;
+  &lt;!-- After a failure: aria-busy comes off, the status is removed and this alert is shown. --&gt;
+  &lt;div
+    class=&quot;alert&quot;
+    data-type=&quot;error&quot;
+    role=&quot;alert&quot;
+    hidden
+  &gt;
+    &lt;p&gt;The form could not be loaded. Check your connection and try again.&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Retry
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Close
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;!-- A session warning opened above the loading dialog. It is the top modal, so the form that arrives late beneath it does
+     not take focus from Stay signed in. --&gt;
+&lt;dialog
+  class=&quot;timeout-dialog&quot;
+  role=&quot;alertdialog&quot;
+  aria-modal=&quot;true&quot;
+  aria-label=&quot;Your session is about to end&quot;
+&gt;
+  &lt;p&gt;You will be signed out in 2 minutes.&lt;/p&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Stay signed in
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Sign out
+  &lt;/button&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="dialog-form-with-confirmation">
+        <h2 id="dialog-form-with-confirmation">Dialog: a long form that asks before it throws work away</h2>
+        <p>Uses <a href="/components/dialog/">dialog</a>, <a href="/components/form/">form</a>, <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>, <a href="/components/alert-dialog/">alert-dialog</a>. Tags: dialog, form, scroll, confirmation, modal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Dialog</code>, <code>Form</code>, <code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Button</code>, <code>AlertDialog</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Alert layout</code>, <code>Button variants</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/form-with-confirmation.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/form-with-confirmation.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Dialog: a long form that asks before it throws work away markup"><code>&lt;!-- A form too long for the screen, in a modal (tasks.md P85-T18). Only the fields scroll: the heading and the buttons stay in
+     view, so a person always sees what they are filling in and how to finish. On a short screen, or at 400% zoom, a fixed
+     heading and buttons would leave no room for the fields, so there the whole dialog scrolls instead (WCAG 1.4.10).
+
+     /* Stylesheet */
+     .dialog[open]:has(&gt; .form &gt; .dialog-body) &#123; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; max-block-size: calc(100dvb - 2rem); &#125;
+     .dialog &gt; .form:has(&gt; .dialog-body) &#123; display: flex; flex-direction: column; min-block-size: 0; &#125;
+     .dialog-body &#123; flex: 0 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.25rem; scroll-padding-block: 1rem; &#125;
+     .dialog-header, .dialog-actions &#123; flex: none; &#125;
+     @media (max-height: 30rem) &#123;
+       .dialog[open]:has(&gt; .form &gt; .dialog-body) &#123; display: block; overflow-y: auto; &#125;
+       .dialog &gt; .form:has(&gt; .dialog-body) &#123; display: block; &#125;
+       .dialog-body &#123; overflow: visible; &#125;
+     &#125;
+     /* End of stylesheet */
+
+     Cancel and Escape ask first, only when something has changed. The confirmation is its own modal, written beside the
+     form&#x27;s dialog and not inside it, and it opens on the button that loses nothing. &quot;Keep editing&quot; and Escape close the
+     confirmation alone, and focus goes back to where it was in the form; what was typed, and how far the form was
+     scrolled, are kept. &quot;Discard changes&quot; closes both, and focus goes to the button that opened the form. In Svelte one
+     function binding catches every way of closing:
+
+     &lt;Dialog aria-labelledby=&quot;edit-heading&quot;
+       bind:open=&#123;() =&gt; open, (value) =&gt; (value || !changed ? (open = value) : (asking = true))&#125;&gt;…&lt;/Dialog&gt;
+     &lt;AlertDialog title=&quot;Discard your changes?&quot; bind:open=&#123;asking&#125; initialFocus=&#123;() =&gt; keepButton&#125;&gt;…&lt;/AlertDialog&gt;
+
+     Leave closeOnBackdrop off: a stray click should not raise the question. --&gt;
+&lt;dialog
+  class=&quot;dialog&quot;
+  aria-labelledby=&quot;edit-heading&quot;
+  aria-modal=&quot;true&quot;
+&gt;
+  &lt;form class=&quot;form&quot;&gt;
+    &lt;div class=&quot;dialog-header&quot;&gt;
+      &lt;h2 id=&quot;edit-heading&quot;&gt;Edit contact details&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dialog-body&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label
+          class=&quot;label&quot;
+          for=&quot;edit-name&quot;
+          &gt;Full name&lt;/label
+        &gt;
+        &lt;input
+          class=&quot;text-input&quot;
+          type=&quot;text&quot;
+          id=&quot;edit-name&quot;
+          autocomplete=&quot;name&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label
+          class=&quot;label&quot;
+          for=&quot;edit-street&quot;
+          &gt;Street&lt;/label
+        &gt;
+        &lt;input
+          class=&quot;text-input&quot;
+          type=&quot;text&quot;
+          id=&quot;edit-street&quot;
+          autocomplete=&quot;address-line1&quot;
+        /&gt;
+      &lt;/div&gt;
+      &lt;!-- More fields. --&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dialog-actions&quot;&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;submit&quot;
+      &gt;
+        Save changes
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Cancel
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;dialog
+  class=&quot;alert-dialog&quot;
+  role=&quot;alertdialog&quot;
+  aria-modal=&quot;true&quot;
+  aria-labelledby=&quot;discard-title&quot;
+  aria-describedby=&quot;discard-description&quot;
+&gt;
+  &lt;div class=&quot;alert-dialog-content&quot;&gt;
+    &lt;h3
+      class=&quot;alert-dialog-title&quot;
+      id=&quot;discard-title&quot;
+    &gt;
+      Discard your changes?
+    &lt;/h3&gt;
+    &lt;p
+      class=&quot;alert-dialog-description&quot;
+      id=&quot;discard-description&quot;
+    &gt;
+      What you typed has not been saved.
+    &lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep editing
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Discard changes
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="dialog-resolve-conflicts">
+        <h2 id="dialog-resolve-conflicts">Dialog: settle conflicts one by one</h2>
+        <p>Uses <a href="/components/dialog/">dialog</a>, <a href="/components/fieldset/">fieldset</a>, <a href="/components/button/">button</a>, <a href="/components/hint/">hint</a>. Tags: dialog, conflict, focus, status, modal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/resolve-conflicts.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Dialog</code>, <code>Fieldset</code>, <code>Button</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Button variants</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/resolve-conflicts.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/resolve-conflicts.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Dialog: settle conflicts one by one markup"><code>&lt;!-- Someone else saved while you were editing: choose which value to keep for each field, then save (tasks.md P85-T18). Each
+     decision leaves the list once it is made, and takes the button that had focus with it, so the app says where focus goes
+     next, in the same update:
+
+     - to the decision that took its place, or, after the last in the list, to the one before it;
+     - when none is left, to the line that says so, with Save after it.
+
+     Focus goes to the fieldset or that line (tabindex=&quot;-1&quot;), never to a button: a double press, or a held Enter, would
+     decide the next field too. A screen reader reads the fieldset&#x27;s legend and how many are left. Nothing else is
+     announced, because moving focus already says it.
+
+     Nothing is saved until Save: closing the dialog keeps every conflict as it was. Show each value whole, in the words of
+     the person who wrote it, with its lang; buttons wrap, so long labels and Welsh fit at 320px. To compare whole records
+     and choose per field without removing anything, use diff/record-comparison. --&gt;
+&lt;dialog
+  class=&quot;dialog&quot;
+  aria-labelledby=&quot;conflicts-heading&quot;
+  aria-modal=&quot;true&quot;
+&gt;
+  &lt;h2 id=&quot;conflicts-heading&quot;&gt;Choose which changes to keep&lt;/h2&gt;
+  &lt;fieldset
+    class=&quot;fieldset&quot;
+    tabindex=&quot;-1&quot;
+    aria-describedby=&quot;conflicts-left&quot;
+  &gt;
+    &lt;legend&gt;Phone number&lt;/legend&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep yours: 01632 960001
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep Ana&#x27;s: 01632 960002
+    &lt;/button&gt;
+  &lt;/fieldset&gt;
+  &lt;fieldset
+    class=&quot;fieldset&quot;
+    tabindex=&quot;-1&quot;
+    aria-describedby=&quot;conflicts-left&quot;
+  &gt;
+    &lt;legend&gt;Ward&lt;/legend&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep yours: Ward 4
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Keep Ana&#x27;s: Ward 7
+    &lt;/button&gt;
+  &lt;/fieldset&gt;
+  &lt;!-- When none is left: &quot;Every change is settled. Nothing is saved yet.&quot; --&gt;
+  &lt;p
+    class=&quot;hint&quot;
+    id=&quot;conflicts-left&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    2 changes left to settle.
+  &lt;/p&gt;
+  &lt;!-- Shown when none is left. --&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    hidden
+  &gt;
+    Save
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Close without saving
+  &lt;/button&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="diff-record-comparison">
+        <h2 id="diff-record-comparison">Diff: compare two versions of a record and choose a value</h2>
+        <p>Uses <a href="/components/diff/">diff</a>. Tags: review, conflict, compare, choice, welsh. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/diff/record-comparison.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Diff</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Diff</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/record-comparison.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/record-comparison.spec.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>a choose-all-from-one-source button</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Diff: compare two versions of a record and choose a value markup"><code>&lt;!-- Two versions of a record, one Diff per field (tasks.md P96-T18, from the Roadmaps tracker&#x27;s &quot;RecordComparison&quot;).
+     Each side is a dl: its source, then its value, so when the consumer&#x27;s CSS stacks the sides in a narrow container
+     each value stays under its source&#x27;s name, and the reading order is label, value, label, value. The field&#x27;s heading
+     names its Diff. Each radio is named by its source and the field (aria-labelledby, so no words are joined) and
+     described by its value; the two radios share a name, so Tab reaches the field and the arrow keys choose. An empty
+     value says so in your words. Welsh text keeps lang=&quot;cy&quot;. A resize changes only CSS, so a choice and focus survive it.
+     Host provides: the fields, both values, the source names, the empty words and the stored choices. Emits: a change
+     event from the radio; version checks and merge rules stay in the app. Svelte: the RecordComparison composition and
+     the /record-comparison example. --&gt;
+&lt;h3 id=&quot;field-title-name&quot;&gt;Title&lt;/h3&gt;
+&lt;div
+  class=&quot;diff&quot;
+  role=&quot;group&quot;
+  aria-labelledby=&quot;field-title-name&quot;
+&gt;
+  &lt;dl class=&quot;diff-side&quot;&gt;
+    &lt;dt class=&quot;diff-side-label&quot;&gt;
+      &lt;label
+        &gt;&lt;input
+          type=&quot;radio&quot;
+          name=&quot;field-title&quot;
+          value=&quot;mine&quot;
+          aria-labelledby=&quot;field-title-mine field-title-name&quot;
+          aria-describedby=&quot;field-title-mine-value&quot;
+        /&gt;
+        &lt;span id=&quot;field-title-mine&quot;&gt;Your version&lt;/span&gt;&lt;/label
+      &gt;
+    &lt;/dt&gt;
+    &lt;dd
+      class=&quot;diff-side-value&quot;
+      id=&quot;field-title-mine-value&quot;
+    &gt;
+      Online repeat prescriptions
+    &lt;/dd&gt;
+  &lt;/dl&gt;
+  &lt;dl class=&quot;diff-side&quot;&gt;
+    &lt;dt class=&quot;diff-side-label&quot;&gt;
+      &lt;label
+        &gt;&lt;input
+          type=&quot;radio&quot;
+          name=&quot;field-title&quot;
+          value=&quot;theirs&quot;
+          aria-labelledby=&quot;field-title-theirs field-title-name&quot;
+          aria-describedby=&quot;field-title-theirs-value&quot;
+        /&gt;
+        &lt;span id=&quot;field-title-theirs&quot;&gt;Published version&lt;/span&gt;&lt;/label
+      &gt;
+    &lt;/dt&gt;
+    &lt;dd
+      class=&quot;diff-side-value&quot;
+      id=&quot;field-title-theirs-value&quot;
+    &gt;
+      Repeat prescriptions online
+    &lt;/dd&gt;
+  &lt;/dl&gt;
+&lt;/div&gt;
+&lt;h3 id=&quot;field-summary-name&quot;&gt;Summary in Welsh&lt;/h3&gt;
+&lt;div
+  class=&quot;diff&quot;
+  role=&quot;group&quot;
+  aria-labelledby=&quot;field-summary-name&quot;
+&gt;
+  &lt;dl class=&quot;diff-side&quot;&gt;
+    &lt;dt class=&quot;diff-side-label&quot;&gt;Your version&lt;/dt&gt;
+    &lt;dd
+      class=&quot;diff-side-value&quot;
+      lang=&quot;cy&quot;
+    &gt;
+      Bydd cleifion yn gallu archebu presgripsiynau amlroddadwy drwy Ap GIG Cymru.
+    &lt;/dd&gt;
+  &lt;/dl&gt;
+  &lt;dl class=&quot;diff-side&quot;&gt;
+    &lt;dt class=&quot;diff-side-label&quot;&gt;Published version&lt;/dt&gt;
+    &lt;dd
+      class=&quot;diff-side-value&quot;
+      data-empty
+    &gt;
+      &lt;i&gt;No value&lt;/i&gt;
+    &lt;/dd&gt;
+  &lt;/dl&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="document-list-changed-files">
         <h2 id="document-list-changed-files">Document list: the files an agent reply changed</h2>
         <p>Uses <a href="/components/document-list/">document-list</a>, <a href="/components/document-list-item/">document-list-item</a>, <a href="/components/button/">button</a>. Tags: ai, agent, files, diff, undo. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/document-list/changed-files.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>DocumentList</code>, <code>DocumentListItem</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Icon / collection / document lists</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/changed-files.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/changed-files.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Document list: the files an agent reply changed markup"><code>&lt;!-- The files one agent reply changed (tasks.md P82-T5, from spec/lessons/cresoedit). Each file links to its change,
@@ -295,9 +1682,149 @@ Happy birthday!&lt;/textarea&gt;
 &lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="drawer-scroll-lock">
+        <h2 id="drawer-scroll-lock">Drawer: the page behind does not scroll</h2>
+        <p>Uses <a href="/components/drawer/">drawer</a>, <a href="/components/button/">button</a>. Tags: drawer, scroll, modal, motion. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/drawer/scroll-lock.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Drawer</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Backdrop</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/drawer-scroll-lock.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/drawer-scroll-lock.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Drawer: the page behind does not scroll markup"><code>&lt;!-- A modal makes the page behind it inert, but a wheel or a finger can still scroll that page. These two rules stop it, for
+     every modal (drawer, sheet, dialog) and with no script (tasks.md P85-T18):
+
+     /* Stylesheet */
+     :root &#123; scrollbar-gutter: stable; &#125;
+     :root:has(dialog:modal) &#123; overflow: hidden; &#125;
+     /* End of stylesheet */
+
+     The page keeps its place: overflow: hidden moves nothing, so there is no scroll position to save and restore. The gutter
+     keeps the width of a scrollbar that takes up room, so the page does not jump sideways as the drawer opens. The lock ends
+     with the last open modal, whatever order they close in, and a page with no modal open is never locked. :modal matches
+     only a dialog opened by showModal(), so a Dialog with modal=&#123;false&#125; leaves the page free to scroll.
+
+     Where the document is not what scrolls, such as an app shell whose main column does, lock that element instead:
+     :root:has(dialog:modal) main. Give the drawer overscroll-behavior: contain if it scrolls.
+
+     To slide the drawer out, see &quot;A dialog that leaves with motion&quot; in docs/patterns/motion: it stays open, and so modal and
+     locked, until the motion has ended. --&gt;
+&lt;button
+  class=&quot;button&quot;
+  type=&quot;button&quot;
+&gt;
+  Filters
+&lt;/button&gt;
+&lt;dialog
+  class=&quot;drawer&quot;
+  aria-label=&quot;Filters&quot;
+  aria-modal=&quot;true&quot;
+&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Close
+  &lt;/button&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="expander-expandable-rows">
+        <h2 id="expander-expandable-rows">Expander: rows that open, with their own actions</h2>
+        <p>Uses <a href="/components/collection-list/">collection-list</a>, <a href="/components/expander/">expander</a>, <a href="/components/button/">button</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: list, disclosure, rows, actions, roadmap. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/expander/expandable-rows.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Expander: rows that open, with their own actions markup"><code>&lt;!-- A native list whose rows open one at a time (tasks.md P96-T15, from the Roadmaps tracker&#x27;s &quot;Reading and editing
+     records&quot;). Each row&#x27;s disclosure is one button holding its summary, with aria-expanded and, while open,
+     aria-controls; a pointer press anywhere on the summary and Enter or Space both open it. The row&#x27;s own actions sit
+     beside the button in .expander-actions, never inside it: each keeps its own target and tab stop, and pressing one
+     never opens or closes the row. Name each action for its row (&quot;Move up Shared care record&quot;), with screen-reader
+     text if the visible word is short. Keep the open rows by id, so a moved or filtered row stays open. An open row&#x27;s
+     details are part of the list, not a landmark of their own (no role=&quot;region&quot;). Your CSS may stretch the button across
+     the summary line, with the actions above it. Svelte: the /expandable-rows example. --&gt;
+&lt;ul
+  class=&quot;collection-list&quot;
+  aria-label=&quot;Roadmap items&quot;
+&gt;
+  &lt;li&gt;
+    &lt;div class=&quot;expander&quot;&gt;
+      &lt;button
+        class=&quot;expander-trigger&quot;
+        type=&quot;button&quot;
+        aria-expanded=&quot;false&quot;
+      &gt;
+        Electronic prescriptions in community pharmacies
+      &lt;/button&gt;
+      &lt;div class=&quot;expander-actions&quot;&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Move down &lt;span class=&quot;screen-reader-span&quot;&gt;Electronic prescriptions in community pharmacies&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Edit &lt;span class=&quot;screen-reader-span&quot;&gt;Electronic prescriptions in community pharmacies&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;div class=&quot;expander&quot;&gt;
+      &lt;button
+        class=&quot;expander-trigger&quot;
+        type=&quot;button&quot;
+        aria-expanded=&quot;true&quot;
+        aria-controls=&quot;row-urgent-care&quot;
+      &gt;
+        Shared care record for urgent care
+      &lt;/button&gt;
+      &lt;div class=&quot;expander-actions&quot;&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Move up &lt;span class=&quot;screen-reader-span&quot;&gt;Shared care record for urgent care&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Edit &lt;span class=&quot;screen-reader-span&quot;&gt;Shared care record for urgent care&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div
+        class=&quot;expander-content&quot;
+        id=&quot;row-urgent-care&quot;
+      &gt;
+        &lt;p&gt;Clinicians in urgent care see the medicines and allergies a GP practice has recorded.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="field-autocomplete">
         <h2 id="field-autocomplete">Field: browser autocomplete</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>. Tags: form, autocomplete. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/autocomplete.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/field-examples.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/field-examples.browser.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: browser autocomplete markup"><code>&lt;!-- The autocomplete tokens let the browser fill known details (WCAG 1.3.5, Identify Input Purpose). --&gt;
@@ -334,6 +1861,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-checkbox">
         <h2 id="field-checkbox">Field: checkbox</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/checkbox-input/">checkbox-input</a>, <a href="/components/label/">label</a>. Tags: form, consent. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/checkbox.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>CheckboxInput</code>, <code>Label</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Checkbox / radio</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/CheckboxInput/CheckboxInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: checkbox markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -355,6 +1892,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-combobox">
         <h2 id="field-combobox">Field: combobox</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/combobox/">combobox</a>, <a href="/components/hint/">hint</a>. Tags: form, search. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/combobox.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Combobox</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Combobox / listbox / autosuggest</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Combobox/combobox-keys.test.ts"><code>lily-design-system-svelte-headless/components/Combobox/combobox-keys.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: combobox markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -407,6 +1954,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-disabled">
         <h2 id="field-disabled">Field: disabled</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>. Tags: form, disabled. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/disabled.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code>, <code>Disabled / aria-disabled</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: disabled markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -436,6 +1993,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-input-group">
         <h2 id="field-input-group">Field: input group</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/input-group/">input-group</a>, <a href="/components/number-input/">number-input</a>, <a href="/components/hint/">hint</a>. Tags: form, currency. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/input-group.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>InputGroup</code>, <code>NumberInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Input group</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: input group markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -474,6 +2041,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-number-field">
         <h2 id="field-number-field">Field: number</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/number-input/">number-input</a>, <a href="/components/hint/">hint</a>. Tags: form, number. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/number-field.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>NumberInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/NumberInput/NumberInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: number markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -502,9 +2079,147 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="field-people-picker">
+        <h2 id="field-people-picker">Field: a people picker, a select for a few people and a combobox for many</h2>
+        <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>, <a href="/components/error-message/">error-message</a>, <a href="/components/select/">select</a>, <a href="/components/combobox/">combobox</a>. Tags: form, select, combobox, people, assign, search. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Select</code>, <code>Combobox</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Native &lt;select&gt; styling</code>, <code>Combobox / listbox / autosuggest</code>, <code>Error message</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/people-picker.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/people-picker.spec.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>a busy state on the form&#x27;s submit button while the assignment is saved</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Field: a people picker, a select for a few people and a combobox for many markup"><code>&lt;!-- A people picker (tasks.md P96-T30, from the Roadmaps tracker&#x27;s &quot;Finding and assigning records&quot;). A short list is a
+     native select; a long one, about twelve people or more, is a combobox to type in. Either way the value is the
+     person&#x27;s opaque id, never the name, so two people with one name are two values, and each choice carries the text
+     that tells them apart (&quot;Sam Jones, Cardiff&quot; and &quot;Sam Jones, Swansea&quot;), in your words and punctuation. A failed
+     assignment keeps the value as it was and shows your message: the error is linked from aria-describedby only while
+     it is shown, and aria-invalid goes on the control itself, never on the wrapper. The combobox writes the chosen
+     option&#x27;s data-value (the id) into a hidden input inside it for the form (Svelte: Combobox&#x27;s name, P96-T45), and shows the person&#x27;s words in the field; filtering
+     the options as the person types is yours. Who may be chosen, asking for confirmation, permissions and what happens
+     when people remove themselves stay with your app. Svelte: the PeoplePicker composition and the /people-picker
+     example. --&gt;
+&lt;div
+  class=&quot;field&quot;
+  data-invalid=&quot;true&quot;
+&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;lead-short&quot;
+    &gt;Roadmap lead&lt;/label
+  &gt;
+  &lt;p
+    class=&quot;hint&quot;
+    id=&quot;lead-short-hint&quot;
+  &gt;
+    The lead approves changes before they are published.
+  &lt;/p&gt;
+  &lt;p
+    class=&quot;error-message&quot;
+    id=&quot;lead-short-error&quot;
+  &gt;
+    Error: Could not assign Sam Jones, Swansea. Try again.
+  &lt;/p&gt;
+  &lt;select
+    class=&quot;select&quot;
+    id=&quot;lead-short&quot;
+    name=&quot;lead&quot;
+    aria-describedby=&quot;lead-short-hint lead-short-error&quot;
+    aria-invalid=&quot;true&quot;
+  &gt;
+    &lt;option value=&quot;&quot;&gt;Choose a person&lt;/option&gt;
+    &lt;option
+      value=&quot;person-17&quot;
+      selected
+    &gt;
+      Sam Jones, Cardiff
+    &lt;/option&gt;
+    &lt;option value=&quot;person-42&quot;&gt;Sam Jones, Swansea&lt;/option&gt;
+    &lt;option value=&quot;person-58&quot;&gt;Rhian Evans, Bangor&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;field&quot;&gt;
+  &lt;label
+    class=&quot;label&quot;
+    for=&quot;lead-long&quot;
+    id=&quot;lead-long-label&quot;
+    &gt;Clinical lead&lt;/label
+  &gt;
+  &lt;p
+    class=&quot;hint&quot;
+    id=&quot;lead-long-hint&quot;
+  &gt;
+    Type part of a name, then choose from the list.
+  &lt;/p&gt;
+  &lt;div class=&quot;combobox&quot;&gt;
+    &lt;input
+      type=&quot;text&quot;
+      role=&quot;combobox&quot;
+      id=&quot;lead-long&quot;
+      aria-expanded=&quot;false&quot;
+      aria-controls=&quot;lead-long-list&quot;
+      aria-autocomplete=&quot;list&quot;
+      aria-describedby=&quot;lead-long-hint&quot;
+      autocomplete=&quot;off&quot;
+      value=&quot;Sam Jones, Swansea&quot;
+    /&gt;
+    &lt;div
+      role=&quot;listbox&quot;
+      id=&quot;lead-long-list&quot;
+      aria-labelledby=&quot;lead-long-label&quot;
+      popover=&quot;manual&quot;
+    &gt;
+      &lt;div
+        role=&quot;option&quot;
+        data-value=&quot;person-17&quot;
+        aria-selected=&quot;false&quot;
+      &gt;
+        Sam Jones, Cardiff
+      &lt;/div&gt;
+      &lt;div
+        role=&quot;option&quot;
+        data-value=&quot;person-42&quot;
+        aria-selected=&quot;true&quot;
+      &gt;
+        Sam Jones, Swansea
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p
+      class=&quot;combobox-status&quot;
+      role=&quot;status&quot;
+    &gt;
+      2 people match.
+    &lt;/p&gt;
+    &lt;input
+      type=&quot;hidden&quot;
+      name=&quot;clinical-lead&quot;
+      value=&quot;person-42&quot;
+    /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="field-required">
         <h2 id="field-required">Field: required</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>. Tags: form, required. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/required.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code>, <code>Invalid input</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/TextInput/TextInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: required markup"><code>&lt;div
@@ -537,6 +2252,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-select">
         <h2 id="field-select">Field: select</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/select/">select</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/select.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Select</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Native &lt;select&gt; styling</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Select/Select.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/Select/Select.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: select markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -561,6 +2286,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-slider">
         <h2 id="field-slider">Field: slider</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/range-input/">range-input</a>, <a href="/components/hint/">hint</a>. Tags: form, range. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/slider.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/nunjucks-headless@0.15.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>RangeInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Range / angle slider</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-nunjucks-eleventy-examples/e2e/native-keys.spec.ts"><code>lily-design-system-nunjucks-eleventy-examples/e2e/native-keys.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: slider markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -592,6 +2327,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-switch">
         <h2 id="field-switch">Field: switch</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/switch-button/">switch-button</a>, <a href="/components/hint/">hint</a>. Tags: form, setting. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/switch.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>SwitchButton</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Switch button</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/SwitchButton/SwitchButton.test.ts"><code>lily-design-system-svelte-headless/components/SwitchButton/SwitchButton.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: switch markup"><code>&lt;!-- A switch acts at once; inside a form that submits later, use checkbox instead. --&gt;
@@ -621,6 +2366,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-textarea">
         <h2 id="field-textarea">Field: text area</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-area-input/">text-area-input</a>, <a href="/components/hint/">hint</a>. Tags: form, text. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/textarea.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextAreaInput</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Textarea variants</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/TextAreaInput/TextAreaInput.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: text area markup"><code>&lt;div class=&quot;field&quot;&gt;
@@ -648,6 +2403,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-with-error">
         <h2 id="field-with-error">Field: with an error</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>, <a href="/components/error-message/">error-message</a>. Tags: form, validation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-error.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Hint</code>, <code>ErrorMessage</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code>, <code>Error message</code>, <code>Invalid input</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: with an error markup"><code>&lt;div
@@ -688,6 +2453,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="field-with-validity">
         <h2 id="field-with-validity">Field: native validity</h2>
         <p>Uses <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/hint/">hint</a>, <a href="/components/error-message/">error-message</a>. Tags: form, validation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-validity.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>Hint</code>, <code>ErrorMessage</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Field</code>, <code>Label</code>, <code>Hint</code>, <code>Error message</code>, <code>Invalid input</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/user-invalid.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Field: native validity markup"><code>&lt;!-- The browser checks the pattern; a theme styles :user-invalid, which matches only after the user has edited and left
@@ -728,9 +2503,299 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="flex-stack-on-a-list-or-form">
+        <h2 id="flex-stack-on-a-list-or-form">Flex stack: on a list or a form</h2>
+        <p>Uses <a href="/components/flex-stack/">flex-stack</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: layout, spacing, list, form. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>FlexStack</code>, <code>Label</code>, <code>TextInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Label</code>, <code>Button variants</code>, <code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Flex stack: on a list or a form markup"><code>&lt;!-- The flex-stack class and its data-* on the element that is already there, not on a wrapper: a &lt;form&gt; is the stack of
+     its fields, and a &lt;ul&gt; is the stack of its rows, so the list keeps its items as direct children and a screen reader
+     still announces how many there are (role=&quot;list&quot; keeps WebKit doing so after list-style: none). Each row is a cluster
+     whose action wraps under the name at a narrow width.
+
+     It uses the stylesheet of recipes/flex-stack/stack-cluster-inset.html, unchanged: .flex-stack:is(ul, ol) removes
+     the list&#x27;s bullets and indent, and .flex-stack &gt; * the margins of its children. --&gt;
+&lt;form
+  class=&quot;flex-stack&quot;
+  data-direction=&quot;column&quot;
+  data-gap=&quot;md&quot;
+  action=&quot;/members&quot;
+  method=&quot;post&quot;
+&gt;
+  &lt;ul
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;sm&quot;
+    role=&quot;list&quot;
+  &gt;
+    &lt;li
+      class=&quot;flex-stack&quot;
+      data-direction=&quot;row&quot;
+      data-gap=&quot;sm&quot;
+    &gt;
+      &lt;span&gt;Siân Hughes, editor&lt;/span&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;submit&quot;
+        name=&quot;remove&quot;
+        value=&quot;sian-hughes&quot;
+      &gt;
+        Remove Siân Hughes
+      &lt;/button&gt;
+    &lt;/li&gt;
+    &lt;li
+      class=&quot;flex-stack&quot;
+      data-direction=&quot;row&quot;
+      data-gap=&quot;sm&quot;
+    &gt;
+      &lt;span&gt;Rhys Morgan, viewer&lt;/span&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;submit&quot;
+        name=&quot;remove&quot;
+        value=&quot;rhys-morgan&quot;
+      &gt;
+        Remove Rhys Morgan
+      &lt;/button&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;xs&quot;
+  &gt;
+    &lt;label
+      class=&quot;label&quot;
+      for=&quot;member-email&quot;
+      &gt;Add a member by email address&lt;/label
+    &gt;
+    &lt;input
+      class=&quot;text-input&quot;
+      type=&quot;email&quot;
+      id=&quot;member-email&quot;
+      name=&quot;email&quot;
+      autocomplete=&quot;email&quot;
+    /&gt;
+  &lt;/div&gt;
+  &lt;div
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;row&quot;
+    data-gap=&quot;sm&quot;
+    data-justify=&quot;end&quot;
+  &gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;submit&quot;
+      name=&quot;add&quot;
+    &gt;
+      Add member
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="flex-stack-stack-cluster-inset">
+        <h2 id="flex-stack-stack-cluster-inset">Flex stack: stack, cluster and inset</h2>
+        <p>Uses <a href="/components/flex-stack/">flex-stack</a>, <a href="/components/container/">container</a>, <a href="/components/label/">label</a>, <a href="/components/hint/">hint</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: layout, spacing, actions. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>FlexStack</code>, <code>Container</code>, <code>Label</code>, <code>Hint</code>, <code>TextInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Label</code>, <code>Hint</code>, <code>Button variants</code>, <code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Flex stack: stack, cluster and inset markup"><code>&lt;!-- Three layouts from one class hook and named spacing choices, with no style attribute (FlexStack with
+     inlineStyle=&#123;false&#125;, Container with a data-inset of the consumer&#x27;s choosing):
+
+     - a stack: a label, its hint and its control, kept close (data-gap=&quot;xs&quot;);
+     - a cluster: a row of actions that wraps onto the next line in source order, read and tabbed in the order written;
+     - an inset: a panel with the same space on every side (data-inset=&quot;md&quot;).
+
+     The spacing names map to the theme&#x27;s tokens (--lily-space-xs to --lily-space-lg), so a theme changes them all at
+     once; the fallbacks apply where no theme is loaded. Each name is opt-in: nothing adds space to every child, which
+     would push an error message away from its field or a compact toolbar onto a second line. Use these in place of a
+     family of one-purpose classes that differ only in their gap (a .stack, .stack-medium and .stack-tight). A gap the
+     theme has no step for, such as 0.75rem, is the app&#x27;s own name in its own stylesheet.
+
+     When an action is not offered, leave it out of the markup. Never hide it with visibility, nor keep an empty element
+     or a spacer to hold its place: with one action left no gap is drawn and it sits at the inline end, and with none the
+     row is not drawn (a stack with no element left in it has display: none). No flex-direction: row-reverse and no order, so what is seen, read and tabbed agree
+     (WCAG 1.3.2, 2.4.3). The cluster wraps rather than overflowing, so it reflows at 320px (WCAG 1.4.10).
+
+     /* Stylesheet */
+     .flex-stack &#123; display: flex; flex-direction: column; margin: 0; padding: 0; &#125;
+     .flex-stack &gt; * &#123; margin-block: 0; &#125;
+     .flex-stack:is(ul, ol) &#123; list-style: none; &#125;
+     .flex-stack[data-direction=&quot;row&quot;] &#123; flex-direction: row; flex-wrap: wrap; align-items: center; &#125;
+     .flex-stack[data-justify=&quot;end&quot;] &#123; justify-content: flex-end; &#125;
+     .flex-stack:not(:has(&gt; *)) &#123; display: none; &#125;
+     .flex-stack[data-gap=&quot;2xs&quot;] &#123; gap: calc(var(--lily-space-xs, 0.25rem) / 2); &#125;
+     .flex-stack[data-gap=&quot;xs&quot;] &#123; gap: var(--lily-space-xs, 0.25rem); &#125;
+     .flex-stack[data-gap=&quot;sm&quot;] &#123; gap: var(--lily-space-sm, 0.5rem); &#125;
+     .flex-stack[data-gap=&quot;md&quot;] &#123; gap: var(--lily-space-md, 1rem); &#125;
+     .flex-stack[data-gap=&quot;lg&quot;] &#123; gap: var(--lily-space-lg, 1.5rem); &#125;
+     .container[data-inset=&quot;sm&quot;] &#123; padding: var(--lily-space-sm, 0.5rem); &#125;
+     .container[data-inset=&quot;md&quot;] &#123; padding: var(--lily-space-md, 1rem); &#125;
+     .container[data-inset=&quot;lg&quot;] &#123; padding: var(--lily-space-lg, 1.5rem); &#125;
+     /* End of stylesheet */
+
+     In Svelte: &lt;Container data-inset=&quot;md&quot;&gt;, &lt;FlexStack inlineStyle=&#123;false&#125; gap=&quot;xs&quot;&gt; and
+     &lt;FlexStack inlineStyle=&#123;false&#125; direction=&quot;row&quot; gap=&quot;sm&quot; justify=&quot;end&quot;&gt; render the same attributes on a &lt;div&gt;. --&gt;
+&lt;div
+  class=&quot;container&quot;
+  data-inset=&quot;md&quot;
+&gt;
+  &lt;div
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;md&quot;
+  &gt;
+    &lt;div
+      class=&quot;flex-stack&quot;
+      data-direction=&quot;column&quot;
+      data-gap=&quot;xs&quot;
+    &gt;
+      &lt;label
+        class=&quot;label&quot;
+        for=&quot;invite-email&quot;
+        &gt;Email address&lt;/label
+      &gt;
+      &lt;p
+        class=&quot;hint&quot;
+        id=&quot;invite-email-hint&quot;
+      &gt;
+        We send the invitation to this address.
+      &lt;/p&gt;
+      &lt;input
+        class=&quot;text-input&quot;
+        type=&quot;email&quot;
+        id=&quot;invite-email&quot;
+        name=&quot;email&quot;
+        autocomplete=&quot;email&quot;
+        aria-describedby=&quot;invite-email-hint&quot;
+      /&gt;
+    &lt;/div&gt;
+    &lt;div
+      class=&quot;flex-stack&quot;
+      data-direction=&quot;row&quot;
+      data-gap=&quot;sm&quot;
+      data-justify=&quot;end&quot;
+    &gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Cancel
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Save as draft
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Send invitation
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="footer-sticky-footer">
+        <h2 id="footer-sticky-footer">Footer: a sticky footer with notices and a form&#x27;s actions</h2>
+        <p>Uses <a href="/components/footer/">footer</a>, <a href="/components/button/">button</a>. Tags: layout, form, actions, sticky, focus-not-obscured, administration. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/footer/sticky-footer.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Footer</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Focus not obscured</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Footer: a sticky footer with notices and a form&#x27;s actions markup"><code>&lt;!-- A footer pinned to the bottom of the viewport with a form&#x27;s actions and notices about the form (tasks.md P96-T13,
+     from the Roadmaps tracker&#x27;s &quot;Layouts for administration screens&quot;). Inside the form, so it is not the contentinfo
+     landmark.
+     - The app pins it (data-pinned) only on a screen tall enough, about 31.25rem; on a short screen, or one zoomed
+       until it is short, it stays in the page flow, where a fixed bar would cover most of the page.
+     - The app measures it and sets --lily-fixed-bar-block-end on the root to its height (0 when it is in the flow or
+       empty), so the themes&#x27; scroll-padding keeps the last focused field clear of it (WCAG 2.2 SC 2.4.11); the page&#x27;s
+       end gets the same padding, so the last field can scroll above it.
+     - Pinned, it is capped at half the viewport and the notices scroll; once they do, the notices become a labelled
+       region with tabindex=&quot;0&quot; so a keyboard can scroll them. The actions stay in view.
+     - With no notices and no actions it is not drawn at all (display: none), and measures 0.
+     Svelte: the StickyFooter composition, /page-header-and-sticky-footer and /app-shell. --&gt;
+&lt;form&gt;
+  &lt;label for=&quot;roadmap-notes&quot;&gt;Notes for the team&lt;/label&gt;
+  &lt;textarea
+    id=&quot;roadmap-notes&quot;
+    rows=&quot;4&quot;
+  &gt;&lt;/textarea&gt;
+  &lt;footer
+    class=&quot;footer sticky-footer&quot;
+    data-pinned=&quot;true&quot;
+  &gt;
+    &lt;div
+      class=&quot;footer-notices&quot;
+      role=&quot;region&quot;
+      aria-label=&quot;Notices&quot;
+      tabindex=&quot;0&quot;
+    &gt;
+      &lt;p&gt;This roadmap is not published. People outside your team cannot see it.&lt;/p&gt;
+      &lt;p&gt;Two items on this roadmap have no owner yet.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;footer-actions&quot;&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;submit&quot;
+      &gt;
+        Save changes
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;reset&quot;
+      &gt;
+        Cancel
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="form-complete-form">
         <h2 id="form-complete-form">Form: a complete form</h2>
         <p>Uses <a href="/components/form/">form</a>, <a href="/components/error-summary/">error-summary</a>, <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/error-message/">error-message</a>, <a href="/components/radio-group/">radio-group</a>, <a href="/components/radio-input/">radio-input</a>, <a href="/components/button/">button</a>. Tags: form, validation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Form</code>, <code>ErrorSummary</code>, <code>Field</code>, <code>Label</code>, <code>TextInput</code>, <code>ErrorMessage</code>, <code>RadioGroup</code>, <code>RadioInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Error summary</code>, <code>Error message</code>, <code>Field</code>, <code>Label</code>, <code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/form-validation.spec.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/ErrorSummary/ErrorSummary.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/ErrorSummary/ErrorSummary.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Form: a complete form markup"><code>&lt;!-- On submit with errors: show the summary, link each item to its field, and move focus to the summary. --&gt;
@@ -819,9 +2884,300 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/form&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="grid-columns-by-container-width">
+        <h2 id="grid-columns-by-container-width">Grid: columns by container width</h2>
+        <p>Uses <a href="/components/grid/">grid</a>, <a href="/components/container/">container</a>, <a href="/components/card/">card</a>. Tags: layout, responsive, container-query. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/columns-by-container-width.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Grid</code>, <code>Container</code>, <code>Card</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Grid: columns by container width markup"><code>&lt;!-- One column, two from 36rem of the space the grid is given, three from 64rem: a container query, not a viewport
+     one, so a sidebar dragged wider makes the grid narrower and it drops a column while the window stays the same size.
+     The grid&#x27;s parent is the query container, whatever it is: a Container, a fixed- or fluid-width container, a &lt;main&gt;
+     or a split&#x27;s pane (recipes/splitter/static-and-resizable-split.html).
+
+     - data-max-columns=&quot;2&quot; (or &quot;1&quot;) is the column limit: a grid of wide panels never goes to three.
+     - data-equal-rows makes every row as tall as the tallest, once there are two columns; in one column each item keeps
+       its own height.
+     - Every track is minmax(0, 1fr) and long words break (overflow-wrap: break-word), so a long Welsh heading wraps in
+       its card at 320px instead of widening the page (WCAG 1.4.10). lang=&quot;cy&quot; names its language, for the screen
+       reader&#x27;s voice and the theme&#x27;s writing-system fonts.
+
+     The same rules style the component&#x27;s &lt;div&gt; and this semantic &lt;ul&gt;, which a screen reader announces with its item
+     count; role=&quot;list&quot; keeps WebKit doing so after list-style: none.
+
+     /* Stylesheet */
+     :has(&gt; .grid[data-columns=&quot;by-width&quot;]) &#123; container-type: inline-size; &#125;
+     .grid[data-columns=&quot;by-width&quot;] &#123; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; &#125;
+     .grid[data-columns=&quot;by-width&quot;] &gt; * &#123; min-inline-size: 0; overflow-wrap: break-word; &#125;
+     .grid[data-gap=&quot;sm&quot;] &#123; gap: var(--lily-space-sm, 0.5rem); &#125;
+     .grid[data-gap=&quot;md&quot;] &#123; gap: var(--lily-space-md, 1rem); &#125;
+     .grid[data-gap=&quot;lg&quot;] &#123; gap: var(--lily-space-lg, 1.5rem); &#125;
+     @container (width &gt;= 36rem) &#123;
+       .grid[data-columns=&quot;by-width&quot;]:not([data-max-columns=&quot;1&quot;]) &#123; grid-template-columns: repeat(2, minmax(0, 1fr)); &#125;
+       .grid[data-columns=&quot;by-width&quot;][data-equal-rows] &#123; grid-auto-rows: 1fr; &#125;
+     &#125;
+     @container (width &gt;= 64rem) &#123;
+       .grid[data-columns=&quot;by-width&quot;]:not([data-max-columns=&quot;1&quot;], [data-max-columns=&quot;2&quot;]) &#123; grid-template-columns: repeat(3, minmax(0, 1fr)); &#125;
+     &#125;
+     /* End of stylesheet */
+
+     In Svelte: &lt;Grid inlineStyle=&#123;false&#125; columns=&quot;by-width&quot; gap=&quot;md&quot; data-max-columns=&quot;2&quot; data-equal-rows&gt; renders the
+     same attributes on a &lt;div&gt;. --&gt;
+&lt;div class=&quot;container&quot;&gt;
+  &lt;ul
+    class=&quot;grid&quot;
+    data-columns=&quot;by-width&quot;
+    data-gap=&quot;md&quot;
+    data-equal-rows
+    role=&quot;list&quot;
+  &gt;
+    &lt;li class=&quot;card&quot;&gt;
+      &lt;h3&gt;Online booking&lt;/h3&gt;
+      &lt;p&gt;Now: patients book and change appointments online.&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;card&quot;&gt;
+      &lt;h3 lang=&quot;cy&quot;&gt;Clinig brechu Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch&lt;/h3&gt;
+      &lt;p lang=&quot;cy&quot;&gt;Nesaf: apwyntiadau brechu yn y clinig newydd, ar agor bob dydd Iau.&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;card&quot;&gt;
+      &lt;h3&gt;Test results&lt;/h3&gt;
+      &lt;p&gt;Later: results shown with what they mean and what happens next.&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="grid-without-style-attribute">
+        <h2 id="grid-without-style-attribute">Grid: without a style attribute</h2>
+        <p>Uses <a href="/components/grid/">grid</a>, <a href="/components/flex-stack/">flex-stack</a>. Tags: layout, list, content-security-policy. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Grid</code>, <code>FlexStack</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-without-style.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-without-style.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Grid: without a style attribute markup"><code>&lt;!-- Grid and FlexStack with inlineStyle=&#123;false&#125; write no style attribute, so the page runs under a Content Security
+     Policy whose style-src has no &#x27;unsafe-inline&#x27;. They write the class hook and the chosen layout as data-*, and the
+     consumer&#x27;s own stylesheet, served from &#x27;self&#x27;, lays them out. &quot;cards&quot; is the consumer&#x27;s name for a layout that
+     minColumnWidth alone cannot say: one column, two from 40rem of container width, never more than three. No
+     !important: nothing inline is left to override. The same rules style the component&#x27;s &lt;div&gt; and this semantic
+     &lt;ul&gt;, which a screen reader announces with its item count; role=&quot;list&quot; keeps WebKit doing so after list-style: none.
+
+     :has(&gt; .grid[data-columns=&quot;cards&quot;]) &#123; container-type: inline-size; &#125;
+     .grid[data-columns=&quot;cards&quot;] &#123; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; &#125;
+     @container (min-width: 40rem) &#123; .grid[data-columns=&quot;cards&quot;] &#123; grid-template-columns: repeat(2, minmax(0, 1fr)); &#125; &#125;
+     @container (min-width: 64rem) &#123; .grid[data-columns=&quot;cards&quot;] &#123; grid-template-columns: repeat(3, minmax(0, 1fr)); &#125; &#125;
+     .grid[data-gap=&quot;md&quot;] &#123; gap: var(--theme-space-md); &#125;
+     .flex-stack &#123; display: flex; flex-direction: column; &#125;
+     .flex-stack[data-gap=&quot;sm&quot;] &#123; gap: var(--theme-space-sm); &#125;
+
+     In Svelte: &lt;Grid inlineStyle=&#123;false&#125; columns=&quot;cards&quot; gap=&quot;md&quot;&gt; renders the same attributes on a &lt;div&gt;. --&gt;
+&lt;ul
+  class=&quot;grid&quot;
+  data-columns=&quot;cards&quot;
+  data-gap=&quot;md&quot;
+  role=&quot;list&quot;
+&gt;
+  &lt;li
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;sm&quot;
+  &gt;
+    &lt;h3&gt;Online booking&lt;/h3&gt;
+    &lt;p&gt;Now: patients book and change appointments online.&lt;/p&gt;
+  &lt;/li&gt;
+  &lt;li
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;sm&quot;
+  &gt;
+    &lt;h3&gt;Repeat prescriptions&lt;/h3&gt;
+    &lt;p&gt;Next: requests go straight to the practice pharmacist.&lt;/p&gt;
+  &lt;/li&gt;
+  &lt;li
+    class=&quot;flex-stack&quot;
+    data-direction=&quot;column&quot;
+    data-gap=&quot;sm&quot;
+  &gt;
+    &lt;h3&gt;Test results&lt;/h3&gt;
+    &lt;p&gt;Later: results shown with what they mean and what happens next.&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="header-page-header">
+        <h2 id="header-page-header">Header: a page header with actions and a notice</h2>
+        <p>Uses <a href="/components/header/">header</a>, <a href="/components/button/">button</a>. Tags: layout, heading, actions, administration. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/header/page-header.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Header</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Header colours</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/page-header-and-sticky-footer.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Header: a page header with actions and a notice markup"><code>&lt;!-- A page header for an administration screen (tasks.md P96-T13, from the Roadmaps tracker&#x27;s &quot;Layouts for
+     administration screens&quot;): a native heading, a summary, one primary action, the secondary actions and a notice, in
+     that source order. The heading is yours: an h1 for the page, or section-heading (levels 2 to 6) for a part of it.
+     The consumer&#x27;s CSS arranges the parts with a container query on the header: narrow, they stack and the actions
+     stretch; wider, the actions sit beside the heading and wrap. Never render an action twice (once for narrow, once
+     for wide) or move it with script: each action is one tab stop, and the page has one heading, at every width.
+     Inside main, a header is not the banner landmark. Svelte: the PageHeader composition, /page-header-and-sticky-footer. --&gt;
+&lt;header class=&quot;header page-header&quot;&gt;
+  &lt;div class=&quot;header-layout&quot;&gt;
+    &lt;div class=&quot;header-text&quot;&gt;
+      &lt;h1&gt;Edit the cardiac care roadmap&lt;/h1&gt;
+      &lt;p class=&quot;header-summary&quot;&gt;
+        Owned by the cardiac network team. Last changed on 14 December 2026.
+      &lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;header-actions&quot;&gt;
+      &lt;div class=&quot;header-primary&quot;&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Publish
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;header-secondary&quot;&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Preview
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Share
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;header-notices&quot;&gt;
+      &lt;p&gt;Draft: changes are seen only by your team until you publish.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="inline-edit-form-inline-create">
+        <h2 id="inline-edit-form-inline-create">Inline edit form: add in place, with a full editor beside it</h2>
+        <p>Uses <a href="/components/inline-edit-form/">inline-edit-form</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>, <a href="/components/dialog/">dialog</a>. Tags: create, quick add, draft, focus return, dialog. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Inline edit form: add in place, with a full editor beside it markup"><code>&lt;!-- Inline creation (tasks.md P96-T16, from the Roadmaps tracker&#x27;s &quot;InlineCreateForm&quot;). An &quot;Add an item&quot; button opens an
+     inline-edit-form whose submit does not close it (closeOnSubmit false in Svelte): your code validates the title,
+     shows its error (linked with aria-describedby only while shown), and clears the draft when the addition succeeds,
+     so a fresh draft starts in the same field with focus kept there. A refused title stays as typed. &quot;Add more details&quot;
+     opens your full editor in a modal dialog with the title so far; cancelling it returns focus to the inline field
+     with the title as it was (the dialog&#x27;s return focus is the field, not the button that opened it), and an addition
+     from it clears the draft and returns focus to the field. Escape or Cancel closes the inline form and returns focus to
+     &quot;Add an item&quot;. The same flow adds an entry to a directory. Svelte: the /inline-create example. --&gt;
+&lt;form
+  class=&quot;inline-edit-form&quot;
+  aria-label=&quot;Add an item&quot;
+  tabindex=&quot;-1&quot;
+&gt;
+  &lt;label for=&quot;new-item-title&quot;&gt;Item title&lt;/label&gt;
+  &lt;p id=&quot;new-item-title-error&quot;&gt;The title must be 80 characters or fewer&lt;/p&gt;
+  &lt;input
+    class=&quot;text-input&quot;
+    type=&quot;text&quot;
+    id=&quot;new-item-title&quot;
+    autocomplete=&quot;off&quot;
+    aria-invalid=&quot;true&quot;
+    aria-describedby=&quot;new-item-title-error&quot;
+  /&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Add
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Add more details
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Cancel
+  &lt;/button&gt;
+&lt;/form&gt;
+&lt;dialog
+  class=&quot;dialog&quot;
+  aria-label=&quot;New roadmap item&quot;
+  aria-modal=&quot;true&quot;
+&gt;
+  &lt;h2&gt;New roadmap item&lt;/h2&gt;
+  &lt;form&gt;
+    &lt;label for=&quot;new-item-editor-title&quot;&gt;Title&lt;/label&gt;
+    &lt;input
+      class=&quot;text-input&quot;
+      type=&quot;text&quot;
+      id=&quot;new-item-editor-title&quot;
+      name=&quot;title&quot;
+    /&gt;
+    &lt;label for=&quot;new-item-editor-details&quot;&gt;Details&lt;/label&gt;
+    &lt;input
+      class=&quot;text-input&quot;
+      type=&quot;text&quot;
+      id=&quot;new-item-editor-details&quot;
+      name=&quot;details&quot;
+    /&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;submit&quot;
+    &gt;
+      Add item
+    &lt;/button&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Cancel
+    &lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="line-chart-points-on-the-table">
         <h2 id="line-chart-points-on-the-table">Line chart: step through the points on the table</h2>
         <p>Uses <a href="/components/line-chart/">line-chart</a>, <a href="/components/table/">table</a>. Tags: chart, keyboard, table. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>LineChart</code>, <code>Table</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Header cells</code>, <code>Body cells</code>, <code>Focus ring</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/chart-points.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/chart-points.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Line chart: step through the points on the table markup"><code>&lt;!-- The graphic is role=&quot;img&quot; with nothing focusable in it; the data table beside it is where a keyboard user steps
@@ -898,6 +3254,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="qr-code-image-pairing-code">
         <h2 id="qr-code-image-pairing-code">QR code image: pair a device with a code</h2>
         <p>Uses <a href="/components/qr-code-image/">qr-code-image</a>, <a href="/components/timer/">timer</a>, <a href="/components/collection-list/">collection-list</a>, <a href="/components/collection-list-item/">collection-list-item</a>, <a href="/components/button/">button</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: pairing, device, sign-in, qr-code, expiry. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/qr-code-image/pairing-code.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>QrCodeImage</code>, <code>Timer</code>, <code>CollectionList</code>, <code>CollectionListItem</code>, <code>Button</code>, <code>ScreenReaderSpan</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>QR / barcode / signature</code>, <code>Timer</code>, <code>Icon / collection / document lists</code>, <code>Button variants</code>, <code>Screen-reader-only</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/device-pairing.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/device-pairing.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="QR code image: pair a device with a code markup"><code>&lt;!-- Pair a new device (tasks.md P82-T7, from spec/lessons/cresoedit). The QR code and the same code as text sit side by
@@ -941,7 +3307,7 @@ Happy birthday!&lt;/textarea&gt;
       class=&quot;button&quot;
       type=&quot;button&quot;
     &gt;
-      Revoke&lt;span class=&quot;screen-reader-span&quot;&gt; Pixel 8&lt;/span&gt;
+      Revoke&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;Pixel 8&lt;/span&gt;
     &lt;/button&gt;
   &lt;/li&gt;
   &lt;li class=&quot;collection-list-item&quot;&gt;
@@ -951,7 +3317,7 @@ Happy birthday!&lt;/textarea&gt;
       class=&quot;button&quot;
       type=&quot;button&quot;
     &gt;
-      Revoke&lt;span class=&quot;screen-reader-span&quot;&gt; Kitchen tablet&lt;/span&gt;
+      Revoke&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;Kitchen tablet&lt;/span&gt;
     &lt;/button&gt;
   &lt;/li&gt;
 &lt;/ul&gt;
@@ -960,6 +3326,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="radio-group-conditional-question">
         <h2 id="radio-group-conditional-question">Radio group: a follow-up question shown for one answer</h2>
         <p>Uses <a href="/components/radio-group/">radio-group</a>, <a href="/components/radio-input/">radio-input</a>, <a href="/components/label/">label</a>, <a href="/components/field/">field</a>, <a href="/components/hint/">hint</a>, <a href="/components/text-input/">text-input</a>. Tags: form, choice, conditional. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>RadioGroup</code>, <code>RadioInput</code>, <code>Label</code>, <code>Field</code>, <code>Hint</code>, <code>TextInput</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Field</code>, <code>Label</code>, <code>Hint</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/book-an-appointment.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Radio group: a follow-up question shown for one answer markup"><code>&lt;!-- A conditional question: the follow-up is asked only when &quot;Yes&quot; is chosen. It sits straight after the &quot;Yes&quot; label, inside the
@@ -1036,6 +3412,16 @@ Happy birthday!&lt;/textarea&gt;
     <article class="recipe" aria-labelledby="radio-group-one-choice">
         <h2 id="radio-group-one-choice">Radio group: one choice</h2>
         <p>Uses <a href="/components/radio-group/">radio-group</a>, <a href="/components/radio-input/">radio-input</a>, <a href="/components/label/">label</a>. Tags: form, choice. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/one-choice.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>RadioGroup</code>, <code>RadioInput</code>, <code>Label</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Group fieldsets</code>, <code>Checkbox / radio</code>, <code>Label</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts"><code>lily-design-system-svelte-headless/components/RadioGroup/RadioGroup.keyboard.test.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Radio group: one choice markup"><code>&lt;fieldset
@@ -1083,9 +3469,376 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/fieldset&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="rail-nav-scrolling-sidebar">
+        <h2 id="rail-nav-scrolling-sidebar">Rail nav: icon labels in a sidebar that scrolls</h2>
+        <p>Uses <a href="/components/rail-nav/">rail-nav</a>, <a href="/components/rail-link/">rail-link</a>, <a href="/components/tooltip/">tooltip</a>. Tags: navigation, sidebar, tooltip, scroll, language. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/rail-nav/scrolling-sidebar.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>RailNav</code>, <code>RailLink</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Rail navigation</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/rail-scrolling-sidebar.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/rail-scrolling-sidebar.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Rail nav: icon labels in a sidebar that scrolls markup"><code>&lt;!-- A folded navigation rail with more links than fit (tasks.md P85-T12). A folded link shows its icon only; its name
+     appears beside it on hover and on keyboard focus. Write no tooltip code of your own: RailLink brings the label, and it
+     is drawn in the browser&#x27;s top layer, so the scrolling sidebar cannot cut it off.
+
+     /* Stylesheet */
+     .rail-nav &#123; box-sizing: border-box; max-block-size: 100dvb; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 0.5rem; &#125;
+     /* End of stylesheet */
+
+     - The pointer can cross from the icon onto the label, which stays open (WCAG 1.4.13). Escape hides it and leaves focus
+       where it was.
+     - A link in another language: put lang on the list item, not on the link. The label sits beside the link, not inside it,
+       so a lang on the link alone does not reach it, and the label could be drawn with the wrong letter shapes.
+     - Do not add a title attribute: the browser would show a second label.
+
+     Host provides: the icons, the links and whether the rail is folded. --&gt;
+&lt;nav
+  class=&quot;rail-nav&quot;
+  aria-label=&quot;Main&quot;
+  data-state=&quot;compact&quot;
+&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;a
+        class=&quot;rail-link&quot;
+        href=&quot;/roadmaps&quot;
+        aria-current=&quot;page&quot;
+      &gt;
+        &lt;span
+          class=&quot;rail-link-icon&quot;
+          aria-hidden=&quot;true&quot;
+          &gt;R&lt;/span
+        &gt;
+        &lt;span class=&quot;rail-link-label&quot;&gt;Roadmaps&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;div
+        class=&quot;tooltip rail-link-tooltip&quot;
+        popover=&quot;manual&quot;
+        aria-hidden=&quot;true&quot;
+      &gt;
+        Roadmaps
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li lang=&quot;cy&quot;&gt;
+      &lt;a
+        class=&quot;rail-link&quot;
+        href=&quot;/cymraeg&quot;
+      &gt;
+        &lt;span
+          class=&quot;rail-link-icon&quot;
+          aria-hidden=&quot;true&quot;
+          &gt;G&lt;/span
+        &gt;
+        &lt;span class=&quot;rail-link-label&quot;&gt;Gwasanaethau canser&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;div
+        class=&quot;tooltip rail-link-tooltip&quot;
+        popover=&quot;manual&quot;
+        aria-hidden=&quot;true&quot;
+      &gt;
+        Gwasanaethau canser
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;!-- More links. --&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="screen-reader-span-speech-separators">
+        <h2 id="screen-reader-span-speech-separators">Screen reader span: speech separators</h2>
+        <p>Uses <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: accessibility, screen-reader, internationalization, link, heading. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/screen-reader-span/speech-separators.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Screen reader span: speech separators markup"><code>&lt;!-- Keep a separator between visible text and visually hidden text that a screen reader reads with it. Orca, reading the text
+     Chromium exposes, joined a link to its hidden new-tab hint (&quot;Riverside Health app(opens in a new tab)&quot;) and a caption
+     to the heading after it. A plain space, inside the hidden span or before it, is collapsible: layout drops it at the
+     edge of the clipped box, and the exposed text loses it too. A no-break space (&amp;nbsp;) is not collapsible, so it stays.
+     Put it first inside the hint, and last inside the caption&#x27;s hidden separator. The words, the punctuation and their
+     order are the application&#x27;s, per language. Here the caption is the first span in each heading; the consumer&#x27;s CSS may
+     show it as a block above the title. In Welsh, a title that has no Welsh version keeps lang=&quot;en&quot; inside the heading.
+     Checked by e2e/speech-separators.spec.ts in the SvelteKit examples app (/speech-separators). --&gt;
+&lt;section lang=&quot;en&quot;&gt;
+  &lt;h2&gt;
+    &lt;span&gt;Medicines &amp;amp; Diagnostics&lt;span class=&quot;screen-reader-span&quot;&gt;:&amp;nbsp;&lt;/span&gt;&lt;/span
+    &gt;Product B roadmap
+  &lt;/h2&gt;
+  &lt;p&gt;
+    Also from Riverside Health:
+    &lt;a
+      href=&quot;https://example.org/riverside-health-app&quot;
+      target=&quot;_blank&quot;
+      rel=&quot;noopener noreferrer&quot;
+      &gt;Riverside Health app&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;(opens in a new tab)&lt;/span&gt;&lt;/a
+    &gt;
+  &lt;/p&gt;
+&lt;/section&gt;
+&lt;section lang=&quot;cy&quot;&gt;
+  &lt;h2&gt;
+    &lt;span&gt;Gwasanaethau Digidol Cyhoeddus&lt;span class=&quot;screen-reader-span&quot;&gt;:&amp;nbsp;&lt;/span&gt;&lt;/span
+    &gt;&lt;span lang=&quot;en&quot;&gt;Product A roadmap&lt;/span&gt;
+  &lt;/h2&gt;
+  &lt;p&gt;
+    Hefyd gan Iechyd Glan yr Afon:
+    &lt;a
+      href=&quot;https://example.org/riverside-health-app&quot;
+      target=&quot;_blank&quot;
+      rel=&quot;noopener noreferrer&quot;
+      &gt;Ap Iechyd Glan yr Afon&lt;span class=&quot;screen-reader-span&quot;
+        &gt;&amp;nbsp;(yn agor mewn tab newydd)&lt;/span
+      &gt;&lt;/a
+    &gt;
+  &lt;/p&gt;
+&lt;/section&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="sidebar-app-shell">
+        <h2 id="sidebar-app-shell">Sidebar: an app shell with navigation, a drawer and complementary content</h2>
+        <p>Uses <a href="/components/sidebar/">sidebar</a>, <a href="/components/skip-link/">skip-link</a>, <a href="/components/header/">header</a>, <a href="/components/navigation-menu/">navigation-menu</a>, <a href="/components/drawer/">drawer</a>, <a href="/components/footer/">footer</a>, <a href="/components/button/">button</a>. Tags: layout, navigation, drawer, landmarks, administration. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sidebar/app-shell.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Sidebar</code>, <code>SkipLink</code>, <code>Header</code>, <code>NavigationMenu</code>, <code>Drawer</code>, <code>Footer</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Skip-link</code>, <code>Sidebar</code>, <code>Drawers</code>, <code>Header colours</code>, <code>Focus not obscured</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Sidebar: an app shell with navigation, a drawer and complementary content markup"><code>&lt;!-- An application shell (tasks.md P96-T14, from the Roadmaps tracker&#x27;s &quot;Layouts for administration screens&quot;), shown
+     on a wide screen. The skip link is the first Tab stop and moves focus to main. The navigation is a labelled
+     navigation landmark (navigation-menu), in a column the person can fold and resize; the sidebar holds only
+     complementary content. On a narrow screen the column is not rendered: the header&#x27;s Menu button opens the same
+     navigation in a drawer (a modal dialog), and the shell keeps focus across the change: a focused link in the
+     column hands focus to the Menu button, and a focused link in the drawer to the same link in the column.
+     The app supplies the sizes, never the shell: the saved navigation width (here 256px, from the person&#x27;s last
+     visit), and the measured header and pinned-footer heights, which it sets as --lily-fixed-bar-block-start and
+     --lily-fixed-bar-block-end on the root for the themes&#x27; scroll-padding (WCAG 2.2 SC 2.4.11). Where to keep the width
+     and which links and actions each person sees are the app&#x27;s decisions. Svelte: the AppShell composition, /app-shell. --&gt;
+&lt;a
+  class=&quot;skip-link&quot;
+  href=&quot;#main-content&quot;
+  &gt;Skip to main content&lt;/a
+&gt;
+&lt;div
+  data-navigation=&quot;open&quot;
+  style=&quot;--app-shell-navigation-inline-size: 256px&quot;
+&gt;
+  &lt;header
+    class=&quot;header&quot;
+    aria-label=&quot;Roadmaps service&quot;
+  &gt;
+    &lt;a href=&quot;/&quot;&gt;Roadmaps&lt;/a&gt;
+    &lt;span&gt;Signed in as Alex Rivera&lt;/span&gt;
+  &lt;/header&gt;
+  &lt;div&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      aria-expanded=&quot;true&quot;
+      aria-controls=&quot;app-navigation&quot;
+    &gt;
+      Navigation panel
+    &lt;/button&gt;
+    &lt;nav
+      class=&quot;navigation-menu&quot;
+      id=&quot;app-navigation&quot;
+      aria-label=&quot;Roadmaps&quot;
+    &gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;#roadmap-details&quot;&gt;Roadmap details&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#roadmap-people&quot;&gt;People&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;main
+    id=&quot;main-content&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    &lt;h1&gt;Edit the cardiac care roadmap&lt;/h1&gt;
+    &lt;h2 id=&quot;roadmap-details&quot;&gt;Roadmap details&lt;/h2&gt;
+    &lt;h2 id=&quot;roadmap-people&quot;&gt;People&lt;/h2&gt;
+  &lt;/main&gt;
+  &lt;aside
+    class=&quot;sidebar&quot;
+    aria-label=&quot;Layout preferences&quot;
+  &gt;
+    &lt;h2&gt;Layout preferences&lt;/h2&gt;
+    &lt;p&gt;The width and the fold are kept on this device.&lt;/p&gt;
+  &lt;/aside&gt;
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;p&gt;Roadmaps is an example service.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/div&gt;
+&lt;!-- On a narrow screen, instead of the column: a Menu button in the header (aria-haspopup=&quot;dialog&quot;,
+     aria-expanded) opens this drawer with showModal(); Escape closes it and focus returns to the button. --&gt;
+&lt;dialog
+  class=&quot;drawer&quot;
+  aria-label=&quot;Roadmaps&quot;
+  data-side=&quot;left&quot;
+&gt;
+  &lt;nav
+    class=&quot;navigation-menu&quot;
+    aria-label=&quot;Roadmaps&quot;
+  &gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href=&quot;#roadmap-details&quot;&gt;Roadmap details&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#roadmap-people&quot;&gt;People&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/dialog&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="skeleton-loading-list">
+        <h2 id="skeleton-loading-list">Skeleton: a loading list with one status message, then cards or an empty state</h2>
+        <p>Uses <a href="/components/skeleton/">skeleton</a>, <a href="/components/empty-state/">empty-state</a>, <a href="/components/card/">card</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>, <a href="/components/button/">button</a>. Tags: loading, list, empty, status, cards, grid. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skeleton/loading-list.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Skeleton</code>, <code>EmptyState</code>, <code>Card</code>, <code>ScreenReaderSpan</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Skeleton</code>, <code>Screen-reader-only</code>, <code>Whole-card link</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>a retry state with its own words</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Skeleton: a loading list with one status message, then cards or an empty state markup"><code>&lt;!-- A list while it loads (tasks.md P96-T25, from the Roadmaps tracker&#x27;s &quot;Lists and loading&quot;). One live region for the
+     whole list, kept in the DOM in every state, says &quot;Loading roadmaps.&quot;, then &quot;3 roadmaps loaded.&quot; or &quot;There are no
+     roadmaps yet.&quot; once each. The placeholders are aria-hidden, so a screen reader hears the status, not a list of
+     blanks. No aria-busy round the status: some screen readers hold back a live region inside a busy one. The number of
+     placeholders, the column count (data-columns, for your CSS) and the empty state&#x27;s heading, text and action are yours;
+     the loaded cards use the same grid. Host provides: the loading flag, the items, the counts&#x27; words. Emits: the empty
+     state&#x27;s action. Svelte: the LoadingList composition and the /lists-and-loading example. --&gt;
+&lt;div
+  data-state=&quot;loading&quot;
+  data-columns=&quot;3&quot;
+&gt;
+  &lt;span
+    class=&quot;screen-reader-span&quot;
+    role=&quot;status&quot;
+    &gt;Loading roadmaps.&lt;/span
+  &gt;
+  &lt;ul aria-hidden=&quot;true&quot;&gt;
+    &lt;li&gt;
+      &lt;div
+        class=&quot;skeleton&quot;
+        aria-hidden=&quot;true&quot;
+        aria-busy=&quot;true&quot;
+        data-shape=&quot;title&quot;
+      &gt;&lt;/div&gt;
+      &lt;div
+        class=&quot;skeleton&quot;
+        aria-hidden=&quot;true&quot;
+        aria-busy=&quot;true&quot;
+        data-shape=&quot;line&quot;
+      &gt;&lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;div
+        class=&quot;skeleton&quot;
+        aria-hidden=&quot;true&quot;
+        aria-busy=&quot;true&quot;
+        data-shape=&quot;title&quot;
+      &gt;&lt;/div&gt;
+      &lt;div
+        class=&quot;skeleton&quot;
+        aria-hidden=&quot;true&quot;
+        aria-busy=&quot;true&quot;
+        data-shape=&quot;line&quot;
+      &gt;&lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;!-- Once loaded: the same status line says &quot;3 roadmaps loaded.&quot;, and each item is a single-link card. --&gt;
+&lt;ul aria-label=&quot;Roadmaps&quot;&gt;
+  &lt;li&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h3&gt;
+        &lt;a
+          href=&quot;/roadmaps/rm-101&quot;
+          data-lily-card-link
+          &gt;Cancer services&lt;/a
+        &gt;
+      &lt;/h3&gt;
+      &lt;p&gt;Faster diagnosis and treatment pathways.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- Or, with no items: the status line says &quot;There are no roadmaps yet.&quot; and the empty state is not live. --&gt;
+&lt;div class=&quot;empty-state&quot;&gt;
+  &lt;h3&gt;There are no roadmaps yet&lt;/h3&gt;
+  &lt;p&gt;Roadmaps you create or are invited to appear here.&lt;/p&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+  &gt;
+    Create a roadmap
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="skip-link-to-main-content">
+        <h2 id="skip-link-to-main-content">Skip link: to the main content</h2>
+        <p>Uses <a href="/components/skip-link/">skip-link</a>. Tags: navigation, keyboard, bypass-blocks. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/skip-link/to-main-content.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>SkipLink</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Skip-link</code>, <code>Focus ring</code>, <code>Forced colours and contrast preference</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/skip-link-themed.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/skip-link-themed.browser.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/app-shell.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Skip link: to the main content markup"><code>&lt;!-- The first thing in &lt;body&gt;, so it is the first Tab stop (WCAG 2.4.1). A plain link to the main region&#x27;s id: it works
+     with no script, before any script has loaded, and in a page whose script failed. &lt;main&gt; has tabindex=&quot;-1&quot; so the
+     browser moves focus there, not just the scroll position, and the next Tab continues from the main content. The
+     themes keep the link off screen until it is focused, then show it at the inline start (the right in right-to-left),
+     with the usual focus ring, which forced colours draw in the system&#x27;s Highlight colour. The link&#x27;s text is visible
+     text in the page&#x27;s language, not an aria-label. --&gt;
+&lt;a
+  class=&quot;skip-link&quot;
+  href=&quot;#main-content&quot;
+  &gt;Skip to main content&lt;/a
+&gt;
+&lt;header&gt;
+  &lt;a href=&quot;/&quot;&gt;Example Organisation&lt;/a&gt;
+&lt;/header&gt;
+&lt;main
+  id=&quot;main-content&quot;
+  tabindex=&quot;-1&quot;
+&gt;
+  &lt;h1&gt;Page title&lt;/h1&gt;
+&lt;/main&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="sortable-list-drag">
         <h2 id="sortable-list-drag">Sortable list: drag as well as the buttons</h2>
         <p>Uses <a href="/components/sortable-list/">sortable-list</a>, <a href="/components/sortable-list-item/">sortable-list-item</a>. Tags: sortable, drag, pointer, keyboard. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/sortable-list/drag.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>SortableList</code>, <code>SortableListItem</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Sortable list</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/sortable-priorities.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/sortable-priorities.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Sortable list: drag as well as the buttons markup"><code>&lt;!-- Dragging is an extra, never the only way to move an item (WCAG 2.5.7): the move buttons stay on every item, keep
@@ -1190,9 +3943,630 @@ Happy birthday!&lt;/textarea&gt;
 &gt;&lt;/p&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="splitter-static-and-resizable-split">
+        <h2 id="splitter-static-and-resizable-split">Splitter: a static split and a resizable one</h2>
+        <p>Uses <a href="/components/splitter/">splitter</a>, <a href="/components/grid/">grid</a>, <a href="/components/container/">container</a>. Tags: layout, responsive, container-query, resize. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/splitter/static-and-resizable-split.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Splitter</code>, <code>Grid</code>, <code>Container</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Split-view + splitter</code>, <code>Spacing scale</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/layout-recipes.browser.ts</code></a>, <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/Splitter/Splitter.test.ts"><code>lily-design-system-svelte-headless/components/Splitter/Splitter.test.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Splitter: a static split and a resizable one markup"><code>&lt;!-- Two arrangements of a navigation pane beside the content, each one column below 40rem of the space it is given.
+
+     - A static split (data-columns=&quot;split&quot;): one third and two thirds, nothing to drag. Reach for this first.
+     - A resizable split (data-columns=&quot;resizable-split&quot;): a Splitter between the panes, which a person drags or moves
+       with the arrow keys, Home and End (the WAI-ARIA window splitter). The app copies its value to --split-start on
+       the layout through the CSSOM, which a strict style-src policy allows, and saves it where it likes:
+
+         layout.addEventListener(&quot;splitter-change&quot;, (event) =&gt;
+           layout.style.setProperty(&quot;--split-start&quot;, event.detail.value + &quot;px&quot;));
+
+       In Svelte: &lt;Splitter unitSize=&#123;1&#125; min=&#123;208&#125; max=&#123;480&#125; bind:value=&#123;width&#125; /&gt;, and an $effect that sets the same
+       property. The pane never takes more than half the layout, whatever the value. Below 40rem the panes stack and the
+       splitter is not shown, so it leaves the tab order too.
+
+     The content pane is itself a query container, so the card grid inside it (recipes/grid/columns-by-container-width.html,
+     whose stylesheet it also uses) drops from three columns to two, then one, as the pane is dragged wider. Its long
+     Welsh heading wraps inside the narrowest card.
+
+     /* Stylesheet */
+     :has(&gt; .grid[data-columns=&quot;split&quot;]), :has(&gt; .grid[data-columns=&quot;resizable-split&quot;]) &#123; container-type: inline-size; &#125;
+     .grid:is([data-columns=&quot;split&quot;], [data-columns=&quot;resizable-split&quot;]) &#123; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lily-space-md, 1rem); &#125;
+     .grid[data-columns=&quot;resizable-split&quot;] &gt; .splitter &#123; display: none; &#125;
+     @container (width &gt;= 40rem) &#123;
+       .grid[data-columns=&quot;split&quot;] &#123; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); &#125;
+       .grid[data-columns=&quot;resizable-split&quot;] &#123; grid-template-columns: min(var(--split-start, 16rem), 50%) auto minmax(0, 1fr); gap: 0; &#125;
+       .grid[data-columns=&quot;resizable-split&quot;] &gt; .splitter &#123; display: block; inline-size: var(--lily-space-sm, 0.5rem); cursor: col-resize; touch-action: none; &#125;
+     &#125;
+     /* End of stylesheet */ --&gt;
+&lt;div class=&quot;container&quot;&gt;
+  &lt;div
+    class=&quot;grid&quot;
+    data-columns=&quot;split&quot;
+    data-gap=&quot;md&quot;
+  &gt;
+    &lt;nav aria-label=&quot;Roadmap sections&quot;&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;/roadmaps/now&quot;&gt;Now&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/roadmaps/next&quot;&gt;Next&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/roadmaps/later&quot;&gt;Later&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;section aria-labelledby=&quot;static-split-heading&quot;&gt;
+      &lt;h2 id=&quot;static-split-heading&quot;&gt;Now&lt;/h2&gt;
+      &lt;p&gt;Work under way this quarter.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;container&quot;&gt;
+  &lt;div
+    class=&quot;grid&quot;
+    data-columns=&quot;resizable-split&quot;
+  &gt;
+    &lt;nav
+      id=&quot;resizable-split-nav&quot;
+      aria-label=&quot;Roadmap sections, resizable&quot;
+    &gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;/roadmaps/now&quot;&gt;Now&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/roadmaps/next&quot;&gt;Next&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/roadmaps/later&quot;&gt;Later&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;div
+      class=&quot;splitter&quot;
+      role=&quot;separator&quot;
+      aria-label=&quot;Resize the roadmap sections&quot;
+      aria-orientation=&quot;vertical&quot;
+      aria-controls=&quot;resizable-split-nav&quot;
+      aria-valuenow=&quot;256&quot;
+      aria-valuemin=&quot;208&quot;
+      aria-valuemax=&quot;480&quot;
+      tabindex=&quot;0&quot;
+    &gt;&lt;/div&gt;
+    &lt;section aria-labelledby=&quot;resizable-split-heading&quot;&gt;
+      &lt;h2
+        id=&quot;resizable-split-heading&quot;
+        lang=&quot;cy&quot;
+      &gt;
+        Nawr: gwaith ar y gweill y chwarter hwn
+      &lt;/h2&gt;
+      &lt;ul
+        class=&quot;grid&quot;
+        data-columns=&quot;by-width&quot;
+        data-gap=&quot;md&quot;
+        role=&quot;list&quot;
+      &gt;
+        &lt;li&gt;Online booking&lt;/li&gt;
+        &lt;li&gt;Repeat prescriptions&lt;/li&gt;
+        &lt;li&gt;Test results&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="step-list-form-steps">
+        <h2 id="step-list-form-steps">Step list: a form in steps</h2>
+        <p>Uses <a href="/components/step-list/">step-list</a>, <a href="/components/step-list-item/">step-list-item</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>, <a href="/components/form/">form</a>, <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: wizard, form, steps, progress, multi-step. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Step list: a form in steps markup"><code>&lt;!-- A form asked one step at a time (a wizard; tasks.md P96-T56), composed from a step list and one form per step.
+     The step list is progress, not navigation: plain text, no links. data-status and data-current are for CSS, so say the
+     state too: aria-current=&quot;step&quot; on the current step&#x27;s name, and &quot;(completed)&quot; in a screen-reader-span that starts with a
+     no-break space after a finished one. The themes draw a finished step&#x27;s number as a tick and the current one bold, so
+     neither rests on colour. Give each step its own address where you can, so the browser&#x27;s back button works; in a
+     single page, move focus to the new step&#x27;s heading (tabindex=&quot;-1&quot;) on every change. Check one step&#x27;s answers before
+     the next, with an error summary that takes focus. Keep every answer when the person goes back, and end with &quot;Check
+     your answers&quot; before the real submit. Worked example: docs/patterns/book-an-appointment.md. --&gt;
+&lt;ol
+  class=&quot;step-list&quot;
+  aria-label=&quot;Booking progress&quot;
+&gt;
+  &lt;li
+    class=&quot;step-list-item&quot;
+    data-status=&quot;finished&quot;
+  &gt;
+    &lt;span&gt;Reason&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;(completed)&lt;/span&gt;&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li
+    class=&quot;step-list-item&quot;
+    data-status=&quot;in-progress&quot;
+    data-current
+  &gt;
+    &lt;span aria-current=&quot;step&quot;&gt;Your details&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li
+    class=&quot;step-list-item&quot;
+    data-status=&quot;waiting&quot;
+  &gt;
+    &lt;span&gt;Check your answers&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2
+  id=&quot;step-heading&quot;
+  tabindex=&quot;-1&quot;
+&gt;
+  Your details
+&lt;/h2&gt;
+&lt;form
+  class=&quot;form&quot;
+  aria-labelledby=&quot;step-heading&quot;
+  novalidate
+&gt;
+  &lt;div class=&quot;field&quot;&gt;
+    &lt;label
+      class=&quot;label&quot;
+      for=&quot;full-name&quot;
+      &gt;Full name&lt;/label
+    &gt;
+    &lt;input
+      class=&quot;text-input&quot;
+      id=&quot;full-name&quot;
+      name=&quot;full-name&quot;
+      type=&quot;text&quot;
+      autocomplete=&quot;name&quot;
+      required
+    /&gt;
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Continue
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;button&quot;
+    data-variant=&quot;secondary&quot;
+  &gt;
+    Back
+  &lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="summary-list-change-summary">
+        <h2 id="summary-list-change-summary">Summary list: terms with actions, and a summary of named changes</h2>
+        <p>Uses <a href="/components/summary-list/">summary-list</a>, <a href="/components/summary-list-item/">summary-list-item</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: review, publish, changes, summary, actions, address. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/summary-list/change-summary.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>SummaryList</code>, <code>SummaryListItem</code>, <code>ScreenReaderSpan</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Summary list</code>, <code>Screen-reader-only</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/change-summary.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/change-summary.spec.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>an undo action per change</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Summary list: terms with actions, and a summary of named changes markup"><code>&lt;!-- A summary list and a change summary (tasks.md P96-T18, from the Roadmaps tracker&#x27;s &quot;SummaryList and ChangeSummary&quot;).
+     A summary list is for terms and values that belong together; each action sits in its own row&#x27;s third cell and ends
+     with what it changes, in a screen-reader-span. A long address keeps its lines (br). The change summary is an ordered
+     list in the page&#x27;s order: each line names the thing, then says what happened to it in words, so an addition, a
+     removal and a reorder never rest on colour (data-change is for decoration). Both share one set of label, value and
+     action styles. Host provides: the order, the translated names and what each change means. Emits: nothing; the
+     actions are links. Svelte: the ChangeSummary composition and the /change-summary example. --&gt;
+&lt;dl
+  class=&quot;summary-list&quot;
+  aria-label=&quot;Your invitation&quot;
+&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Address&lt;/dt&gt;
+    &lt;dd&gt;
+      &lt;address&gt;
+        Tŷ Glan-yr-Afon, 21 Cowbridge Road East&lt;br /&gt;Caerdydd / Cardiff&lt;br /&gt;CF11 9AD
+      &lt;/address&gt;
+    &lt;/dd&gt;
+    &lt;dd class=&quot;summary-list-item-actions&quot;&gt;
+      &lt;a href=&quot;/invitation/address&quot;&gt;Change&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;address&lt;/span&gt;&lt;/a&gt;
+    &lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Role&lt;/dt&gt;
+    &lt;dd&gt;Editor: can change and publish roadmaps&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;
+&lt;ol aria-label=&quot;What changes when you publish&quot;&gt;
+  &lt;li data-change=&quot;moved&quot;&gt;
+    &lt;span&gt;Now&lt;/span&gt; &lt;span&gt;Order changed: Eye care moved from 3rd to 1st&lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li data-change=&quot;removed&quot;&gt;
+    &lt;span&gt;Dental services&lt;/span&gt; &lt;span&gt;Removed&lt;/span&gt;
+    &lt;a href=&quot;/review/rm-104&quot;&gt;Review&lt;span class=&quot;screen-reader-span&quot;&gt;&amp;nbsp;Dental services&lt;/span&gt;&lt;/a&gt;
+  &lt;/li&gt;
+  &lt;li data-change=&quot;added&quot;&gt;&lt;span&gt;Community pharmacy prescribing&lt;/span&gt; &lt;span&gt;Added&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="table-narrow-cards">
+        <h2 id="table-narrow-cards">Table: a row on a wide screen, a card on a narrow one</h2>
+        <p>Uses <a href="/components/table/">table</a>, <a href="/components/table-head/">table-head</a>, <a href="/components/table-body/">table-body</a>, <a href="/components/table-row/">table-row</a>, <a href="/components/table-th/">table-th</a>, <a href="/components/table-td/">table-td</a>. Tags: table, responsive, cards, container-query, list. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Table</code>, <code>TableHead</code>, <code>TableBody</code>, <code>TableRow</code>, <code>TableTH</code>, <code>TableTD</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Header cells</code>, <code>Body cells</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/lists-and-loading.spec.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>a sort control in the column headers</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Table: a row on a wide screen, a card on a narrow one markup"><code>&lt;!-- A table row and its narrow card (tasks.md P96-T25, from the Roadmaps tracker&#x27;s &quot;Lists and loading&quot;). Both forms are
+     shown here, one after the other; render one, never both, so a page without your stylesheet, a reader mode or a
+     search engine meets each record once. Choose by the space the list is given (a ResizeObserver on its wrapper, the
+     table from about 40rem), or let the caller choose, and keep the focused control focused across the change. Row buttons go
+     after the values, in a last column and at the end of the card, one set only. A row that opens shows its details in the next
+     table row, in one cell across every column, or at the end of the card; keep the open rows by id, so they stay open.
+     Restyling one table with display: block loses its table semantics in some browsers, so the table stays a table. The first column is each row&#x27;s header (th scope=&quot;row&quot;) and each card&#x27;s heading, with the same link; in a card
+     each value keeps its column&#x27;s name (a dl). Host provides: the columns, their order and words, and the rows. Emits:
+     nothing; the first cell is a link. Svelte: the RecordTable composition and the /lists-and-loading example. --&gt;
+&lt;div&gt;
+  &lt;table
+    class=&quot;table&quot;
+    aria-label=&quot;Roadmap leads&quot;
+  &gt;
+    &lt;thead class=&quot;table-head&quot;&gt;
+      &lt;tr class=&quot;table-row&quot;&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;col&quot;
+        &gt;
+          Roadmap
+        &lt;/th&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;col&quot;
+        &gt;
+          Lead
+        &lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody class=&quot;table-body&quot;&gt;
+      &lt;tr class=&quot;table-row&quot;&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;row&quot;
+        &gt;
+          &lt;a href=&quot;/roadmaps/rm-101&quot;&gt;Cancer services&lt;/a&gt;
+        &lt;/th&gt;
+        &lt;td class=&quot;table-td&quot;&gt;Alys Morgan&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+  &lt;ul aria-label=&quot;Roadmap leads&quot;&gt;
+    &lt;li&gt;
+      &lt;h3&gt;&lt;a href=&quot;/roadmaps/rm-101&quot;&gt;Cancer services&lt;/a&gt;&lt;/h3&gt;
+      &lt;dl&gt;
+        &lt;div&gt;
+          &lt;dt&gt;Lead&lt;/dt&gt;
+          &lt;dd&gt;Alys Morgan&lt;/dd&gt;
+        &lt;/div&gt;
+      &lt;/dl&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="tag-input-div-controlled-tags">
+        <h2 id="tag-input-div-controlled-tags">Tag input: controlled, with rename, removal and tags in use</h2>
+        <p>Uses <a href="/components/tag-input-div/">tag-input-div</a>, <a href="/components/tag-group/">tag-group</a>, <a href="/components/tag/">tag</a>, <a href="/components/inline-edit-form/">inline-edit-form</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: tags, draft, rename, rejection, focus. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Tag input: controlled, with rename, removal and tags in use markup"><code>&lt;!-- A controlled tag input (tasks.md P96-T16, from the Roadmaps tracker&#x27;s &quot;Tag input&quot;). The committed tags (a tag-group)
+     are kept apart from the draft (the tag-input-div&#x27;s field). Each change is a request your code accepts or refuses:
+     you decide the separators, duplicates, lengths and translations. A refused tag stays in the field as typed (in
+     Svelte, onadd returns false), with your error linked. Rename opens an inline-edit-form on the tag: a refused name
+     stays with its error and focus in the field; Cancel or Escape puts the old name back and focus on that tag&#x27;s Rename
+     button. Removing a tag moves focus to the next tag&#x27;s Remove button, else the previous one, else the field. Tags
+     already in use are buttons under the field; a long one wraps inside its button. Svelte: the /tag-editor example. --&gt;
+&lt;div
+  class=&quot;tag-group&quot;
+  role=&quot;group&quot;
+  aria-label=&quot;Current tags&quot;
+&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;span class=&quot;tag&quot;&gt;Cardiology&lt;/span&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Rename Cardiology
+      &lt;/button&gt;
+      &lt;button
+        class=&quot;button&quot;
+        type=&quot;button&quot;
+      &gt;
+        Remove Cardiology
+      &lt;/button&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;form
+        class=&quot;inline-edit-form&quot;
+        aria-label=&quot;New name for Pharmacy&quot;
+        tabindex=&quot;-1&quot;
+      &gt;
+        &lt;label for=&quot;rename-pharmacy&quot;&gt;New name for Pharmacy&lt;/label&gt;
+        &lt;p id=&quot;rename-pharmacy-error&quot;&gt;Maternity is already a tag&lt;/p&gt;
+        &lt;input
+          class=&quot;text-input&quot;
+          type=&quot;text&quot;
+          id=&quot;rename-pharmacy&quot;
+          value=&quot;Maternity&quot;
+          aria-invalid=&quot;true&quot;
+          aria-describedby=&quot;rename-pharmacy-error&quot;
+        /&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;submit&quot;
+        &gt;
+          Save
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Cancel
+        &lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;label
+  id=&quot;add-tag-label&quot;
+  for=&quot;add-tag&quot;
+  &gt;Add a tag&lt;/label
+&gt;
+&lt;div
+  class=&quot;tag-input-div&quot;
+  role=&quot;group&quot;
+  aria-labelledby=&quot;add-tag-label&quot;
+&gt;
+  &lt;input
+    class=&quot;tag-input-div-field&quot;
+    type=&quot;text&quot;
+    id=&quot;add-tag&quot;
+    autocomplete=&quot;off&quot;
+  /&gt;
+&lt;/div&gt;
+&lt;ul aria-label=&quot;Tags in use&quot;&gt;
+  &lt;li&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+    &gt;
+      Add Digital front door
+    &lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+&lt;p role=&quot;status&quot;&gt;Removed Cardiology.&lt;/p&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="text-area-input-outline-editor">
+        <h2 id="text-area-input-outline-editor">Text area: an outline editor whose caller decides</h2>
+        <p>Uses <a href="/components/text-area-input/">text-area-input</a>, <a href="/components/button/">button</a>. Tags: outline, hierarchy, indent, move, undo, trial. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/text-area-input/outline-editor.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Text area: an outline editor whose caller decides markup"><code>&lt;!-- An outline editor trial (tasks.md P96-T16, from the Roadmaps tracker&#x27;s &quot;OutlineEditor&quot;). Rows are yours: a stable
+     id, a depth and text; render them as nested native lists so the hierarchy is heard. Every press and keystroke is a
+     request your code accepts (by changing the rows) or refuses with a reason: no line above to indent under, a depth
+     limit, already at the top or the end, the only line. A refused button stays focusable with aria-disabled=&quot;true&quot;;
+     pressing it says the reason in the status line, and focus stays. Move a line with the lines under it. After an
+     accepted move, follow the row by its id: put focus on the same button of the same row, wherever it now is. After a
+     removal, focus the line now in its place and offer Undo, which puts the branch back and focuses it. Keep each
+     line&#x27;s field while it stays at its level, so typing never moves the caret; let it grow with its text
+     (field-sizing: content). Your application owns the depth limit, the valid relationships and how the outline is
+     saved. Svelte: the /outline-editor example, in English and Welsh. --&gt;
+&lt;div
+  role=&quot;group&quot;
+  aria-label=&quot;Details&quot;
+&gt;
+  &lt;ul&gt;
+    &lt;li data-row-id=&quot;d1&quot;&gt;
+      &lt;label for=&quot;detail-d1&quot;&gt;Detail 1, level 1&lt;/label&gt;
+      &lt;textarea
+        class=&quot;text-area-input&quot;
+        id=&quot;detail-d1&quot;
+        rows=&quot;1&quot;
+      &gt;
+Pharmacies receive prescriptions electronically&lt;/textarea
+      &gt;
+      &lt;div&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+          aria-disabled=&quot;true&quot;
+        &gt;
+          Indent detail 1
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+          aria-disabled=&quot;true&quot;
+        &gt;
+          Outdent detail 1
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Move detail 1 down
+        &lt;/button&gt;
+        &lt;button
+          class=&quot;button&quot;
+          type=&quot;button&quot;
+        &gt;
+          Remove detail 1
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;ul&gt;
+        &lt;li data-row-id=&quot;d2&quot;&gt;
+          &lt;label for=&quot;detail-d2&quot;&gt;Detail 2, level 2&lt;/label&gt;
+          &lt;textarea
+            class=&quot;text-area-input&quot;
+            id=&quot;detail-d2&quot;
+            rows=&quot;1&quot;
+          &gt;
+From GP practices&lt;/textarea
+          &gt;
+          &lt;div&gt;
+            &lt;button
+              class=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              Outdent detail 2
+            &lt;/button&gt;
+            &lt;button
+              class=&quot;button&quot;
+              type=&quot;button&quot;
+            &gt;
+              Remove detail 2
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p role=&quot;status&quot;&gt;This detail cannot be indented: there is no detail above it at its level to go under.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="toast-dismissible-with-a-timer">
+        <h2 id="toast-dismissible-with-a-timer">Toast: a confirmation that goes by itself, and a warning that stays</h2>
+        <p>Uses <a href="/components/toast/">toast</a>, <a href="/components/sonner/">sonner</a>, <a href="/components/button/">button</a>, <a href="/components/hint/">hint</a>. Tags: toast, timer, dismiss, live-region, feedback. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/toast/dismissible-with-a-timer.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.23.0</code>, <code>@lilydesignsystem/themes@0.16.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Toast</code>, <code>Sonner</code>, <code>Button</code>, <code>Hint</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/browser-tests/dismissible-with-a-timer.browser.ts"><code>lily-design-system-svelte-headless/browser-tests/dismissible-with-a-timer.browser.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Toast: a confirmation that goes by itself, and a warning that stays markup"><code>&lt;!-- Feedback after an action (tasks.md P85-T12). Lily&#x27;s Toast has no timer on purpose: a message that goes before it is
+     read fails WCAG 2.2.1. Only use one where losing the message loses nothing:
+
+     - A confirmation may go by itself, if the page also shows the result for good, as &quot;Last saved at 14:32&quot; does here. That
+       line is plain text, not a live region, so it is not read out twice.
+     - A warning or an error never goes by itself. Give it no timer.
+     - Offer a setting that keeps every message until it is dismissed. Holding the timer is not enough on its own: a person
+       using a screen reader or a magnifier may be reading with neither the pointer nor the focus on the message.
+
+     The time is held while the pointer is on the message, while focus is inside it, and while the page is in a hidden tab.
+     It then starts again from the beginning. Your own script:
+
+     /* Script */
+     /** Calls dismiss after ms, unless the message is being used. Returns a function that stops the timer. */
+     export function dismissAfter(message, ms, dismiss) &#123;
+       const controller = new AbortController();
+       const &#123; signal &#125; = controller;
+       let timer;
+       let hovered = message.matches(&quot;:hover&quot;);
+       const update = () =&gt; &#123;
+         clearTimeout(timer);
+         if (hovered || message.contains(document.activeElement) || document.hidden) return;
+         timer = setTimeout(dismiss, ms);
+       &#125;;
+       const hover = (value) =&gt; () =&gt; &#123;
+         hovered = value;
+         update();
+       &#125;;
+       message.addEventListener(&quot;pointerenter&quot;, hover(true), &#123; signal &#125;);
+       message.addEventListener(&quot;pointerleave&quot;, hover(false), &#123; signal &#125;);
+       message.addEventListener(&quot;focusin&quot;, update, &#123; signal &#125;);
+       message.addEventListener(&quot;focusout&quot;, update, &#123; signal &#125;);
+       document.addEventListener(&quot;visibilitychange&quot;, update, &#123; signal &#125;);
+       update();
+       return () =&gt; &#123;
+         clearTimeout(timer);
+         controller.abort();
+       &#125;;
+     &#125;
+     /* End of script */
+
+     In Svelte, an attachment starts it with the message and stops it when the message leaves:
+
+     &lt;Toast &#123;@attach (node) =&gt; (ms ? dismissAfter(node, ms, remove) : undefined)&#125;&gt;…&lt;/Toast&gt;
+
+     The sonner is the live region. Keep it on the page while it is empty, because a region added together with its first
+     message is often not read out. The toasts inside it have no role or aria-live of their own, so each is read once
+     (Svelte: role=&#123;undefined&#125; live=&#123;null&#125;). The themes draw a sonner as a box; this makes it a plain stack:
+
+     /* Stylesheet */
+     .sonner &#123; flex-direction: column; align-items: stretch; padding: 0; border: 0; background: none; box-shadow: none; &#125;
+     .toast &#123; justify-content: space-between; &#125;
+     .toast &gt; p &#123; margin: 0; &#125;
+     /* End of stylesheet */
+
+     &quot;Dismiss&quot; is described by its message, so two of them can be told apart. A message dismissed from inside takes focus with
+     it: move focus to the next message&#x27;s button, or the one before it, or the control that caused the message. --&gt;
+&lt;button
+  class=&quot;button&quot;
+  type=&quot;button&quot;
+&gt;
+  Save
+&lt;/button&gt;
+&lt;p class=&quot;hint&quot;&gt;Last saved at &lt;time datetime=&quot;14:32&quot;&gt;14:32&lt;/time&gt;&lt;/p&gt;
+
+&lt;div
+  class=&quot;sonner&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Messages&quot;
+  aria-live=&quot;polite&quot;
+&gt;
+  &lt;div class=&quot;toast&quot;&gt;
+    &lt;p id=&quot;message-1&quot;&gt;Your changes are saved.&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      aria-describedby=&quot;message-1&quot;
+    &gt;
+      Dismiss
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;toast&quot;&gt;
+    &lt;p id=&quot;message-2&quot;&gt;Two people could not be told. Try again later.&lt;/p&gt;
+    &lt;button
+      class=&quot;button&quot;
+      type=&quot;button&quot;
+      aria-describedby=&quot;message-2&quot;
+    &gt;
+      Dismiss
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="tool-call-permission-request">
         <h2 id="tool-call-permission-request">Tool call: ask before acting</h2>
         <p>Uses <a href="/components/tool-call/">tool-call</a>, <a href="/components/tool-call-name/">tool-call-name</a>, <a href="/components/tool-call-status/">tool-call-status</a>, <a href="/components/tool-call-input/">tool-call-input</a>, <a href="/components/button-group/">button-group</a>, <a href="/components/button/">button</a>. Tags: ai, agent, permission, confirmation. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-call/permission-request.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.21.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ToolCall</code>, <code>ToolCallName</code>, <code>ToolCallStatus</code>, <code>ToolCallInput</code>, <code>ButtonGroup</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Button group</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/e2e/tool-permission.spec.ts"><code>lily-design-system-svelte-sveltekit-examples/e2e/tool-permission.spec.ts</code></a></dd>
+        </dl>
         <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="Tool call: ask before acting markup"><code>&lt;!-- An agent asks before it acts (tasks.md P82-T4, from spec/lessons/cresoedit). The question names the action and its

@@ -41,9 +41,29 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/label/AGENTS.md",
   "recipes": [
     {
+      "title": "Button: seven density levels and two target sizes",
+      "path": "recipes/button/density-levels.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/button/density-levels.html"
+    },
+    {
       "title": "Checkbox group: select all that apply",
       "path": "recipes/checkbox-group/select-all-that-apply.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all-that-apply.html"
+    },
+    {
+      "title": "'Checkbox group: a \"Select all\" checkbox'",
+      "path": "recipes/checkbox-group/select-all.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-group/select-all.html"
+    },
+    {
+      "title": "Checkbox input: standard, dense and roomy sizes",
+      "path": "recipes/checkbox-input/sizes.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html"
+    },
+    {
+      "title": "Dialog: a long form that asks before it throws work away",
+      "path": "recipes/dialog/form-with-confirmation.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/dialog/form-with-confirmation.html"
     },
     {
       "title": "Field: browser autocomplete",
@@ -74,6 +94,11 @@
       "title": "Field: number",
       "path": "recipes/field/number-field.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/number-field.html"
+    },
+    {
+      "title": "Field: a people picker, a select for a few people and a combobox for many",
+      "path": "recipes/field/people-picker.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html"
     },
     {
       "title": "Field: required",
@@ -111,6 +136,16 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/with-validity.html"
     },
     {
+      "title": "Flex stack: on a list or a form",
+      "path": "recipes/flex-stack/on-a-list-or-form.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html"
+    },
+    {
+      "title": "Flex stack: stack, cluster and inset",
+      "path": "recipes/flex-stack/stack-cluster-inset.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html"
+    },
+    {
       "title": "Form: a complete form",
       "path": "recipes/form/complete-form.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
@@ -124,6 +159,11 @@
       "title": "Radio group: one choice",
       "path": "recipes/radio-group/one-choice.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/one-choice.html"
+    },
+    {
+      "title": "Step list: a form in steps",
+      "path": "recipes/step-list/form-steps.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"
     }
   ]
 }

@@ -95,8 +95,19 @@
       <li><code>gap</code>: string (default: "1rem") -- gap CSS value</li>
       <li><code>align</code>: string (optional) -- align-items value</li>
       <li><code>justify</code>: string (optional) -- justify-content value</li>
+      <li><code>inlineStyle</code>: boolean (default: true) -- false writes no <code>style</code> attribute and exposes the layout as <code>data-*</code></li>
+    </ul>
+    <p>  (<code>inline-style</code> in Web Components, <code>InlineStyle</code> in Blazor, the <code>inlineStyle</code> param in Nunjucks; in HTML and Alpine,</p>
+    <p>  write the element without <code>style</code>)</p>
+    <ul>
       <li><code>children</code>: slot -- laid-out content</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
+    </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/on-a-list-or-form.html">Flex stack: on a list or a form</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/flex-stack/stack-cluster-inset.html">Flex stack: stack, cluster and inset</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/grid/without-style-attribute.html">Grid: without a style attribute</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->
