@@ -1930,6 +1930,7 @@
       "description": "A chat input form with a text area that grows with its content, sends on Enter, and turns its send button into a stop button while a reply is in progress.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/composer-enter-utils",
         "@lily/form-reset-utils"
       ],
       "categories": [
@@ -2569,6 +2570,20 @@
           "path": "lily-design-system-react-headless/components/ComposedChart.tsx",
           "type": "registry:component",
           "target": "@components/lily/ComposedChart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composer-enter-utils",
+      "type": "registry:lib",
+      "title": "composer-enter.ts",
+      "description": "Shared helper module composer-enter.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/composer-enter.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/composer-enter.ts"
         }
       ]
     },
@@ -10388,6 +10403,20 @@
       ]
     },
     {
+      "name": "search-action-utils",
+      "type": "registry:lib",
+      "title": "search-action.ts",
+      "description": "Shared helper module search-action.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/search-action.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/search-action.ts"
+        }
+      ]
+    },
+    {
       "name": "search-input",
       "type": "registry:component",
       "title": "SearchInput",
@@ -12035,7 +12064,8 @@
       "description": "A single-line text input field <input type=\"text\"> with search capability.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
-        "@lily/dev-warning-utils"
+        "@lily/dev-warning-utils",
+        "@lily/search-action-utils"
       ],
       "categories": [
         "content"
