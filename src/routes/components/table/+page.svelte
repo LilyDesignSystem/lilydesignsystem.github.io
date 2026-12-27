@@ -99,9 +99,11 @@
     </ul>
     <h3>Recipes</h3>
     <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/bar-chart/about-the-data.html">Bar chart: about the data</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html">Checkbox input: standard, dense and roomy sizes</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Line chart: step through the points on the table</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html">Table: a row on a wide screen, a card on a narrow one</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/row-details.html">Table: a row that opens its details beneath it</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

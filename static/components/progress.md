@@ -25,37 +25,37 @@ The component supports both determinate progress (with a known value and maximum
 
 File upload with real-time percentage:
 
-```html
-<progress
+```svelte
+<Progress
   label="Uploading report.pdf"
-  value="{73}"
-  max="{100}"
+  value={73}
+  max={100}
 />
 ```
 
 Multi-step onboarding wizard:
 
-```html
-<progress
+```svelte
+<Progress
   label="Onboarding progress"
-  value="{2}"
-  max="{5}"
+  value={2}
+  max={5}
 />
 ```
 
 Indeterminate loading while fetching data:
 
-```html
-<progress label="Loading patient records" />
+```svelte
+<Progress label="Loading patient records" />
 ```
 
 Download progress with byte-based maximum:
 
-```html
-<progress
+```svelte
+<Progress
   label="Downloading update"
-  value="{450}"
-  max="{1024}"
+  value={450}
+  max={1024}
 />
 ```
 
@@ -66,7 +66,7 @@ None -- this component is a passive display element that does not accept user in
 ## ARIA
 
 - `aria-label={label}` -- provides an accessible name describing what process the progress bar represents
-- The `<progress>` element implicitly has `role="Progress"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser
+- The `<progress>` element implicitly has `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser
 
 ## When to Use
 
@@ -95,7 +95,7 @@ The consumer provides all CSS styling. The component renders with a `.progress` 
 
 - Verify the component renders a `<progress>` element with class `progress`
 - Verify aria-label={label}` -- provides an accessible name describing what process the progress bar represents
-- Verify The `<progress>` element implicitly has `role="Progress"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser
+- Verify The `<progress>` element implicitly has `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes managed by the browser
 - Verify pass-through attributes are applied
 
 ## Advice

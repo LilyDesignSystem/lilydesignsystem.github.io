@@ -161,6 +161,67 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="article-layout-accessibility-statement">
+        <h2 id="article-layout-accessibility-statement">Accessibility statement page</h2>
+        <p>Uses <a href="/components/article-layout/">article-layout</a>. Tags: page, accessibility, statement, public-sector, legal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/article-layout/accessibility-statement.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Accessibility statement page markup"><code>&lt;!-- An accessibility statement (tasks.md P95-T5) with the headings of the European Union&#x27;s model statement, the annex to
+     Commission Implementing Decision (EU) 2018/1523, for the Web Accessibility Directive. The model is the EU&#x27;s own: check
+     the current text on EUR-Lex and your country&#x27;s rules. Elsewhere, keep what your law asks for; the W3C&#x27;s &quot;Developing
+     an Accessibility Statement&quot; is not tied to a region. Every sentence here is a placeholder: the adopter states what is
+     true of their own service, after testing it. Using Lily does not make a site compliant.
+     Keep one compliance sentence (fully, partially or not compliant) and delete empty lists. Link to this page from every
+     page, for example in the footer. --&gt;
+&lt;article
+  class=&quot;article-layout&quot;
+  aria-labelledby=&quot;statement-title&quot;
+&gt;
+  &lt;h1 id=&quot;statement-title&quot;&gt;Accessibility statement&lt;/h1&gt;
+  &lt;p&gt;Example Health Board wants as many people as possible to be able to use this website.&lt;/p&gt;
+  &lt;p&gt;This statement applies to the website at example.org.&lt;/p&gt;
+
+  &lt;h2&gt;Compliance status&lt;/h2&gt;
+  &lt;p&gt;This website is partially compliant with EN 301 549, because of the content listed below.&lt;/p&gt;
+
+  &lt;h2&gt;Content that is not accessible&lt;/h2&gt;
+  &lt;h3&gt;Non-compliance with the accessibility requirements&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Some appointment letters are PDF files that a screen reader cannot read in order.&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h3&gt;Disproportionate burden&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Scanned minutes older than five years have no text version. We send one on request.&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h3&gt;Content outside the scope of the law&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Maps from another provider. Each place on a map is also listed as text.&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Preparation of this accessibility statement&lt;/h2&gt;
+  &lt;p&gt;This statement was prepared on &lt;time datetime=&quot;2026-03-02&quot;&gt;2 March 2026&lt;/time&gt;.&lt;/p&gt;
+  &lt;p&gt;Our own staff tested a sample of pages by hand and with automated tools.&lt;/p&gt;
+  &lt;p&gt;It was last reviewed on &lt;time datetime=&quot;2026-11-16&quot;&gt;16 November 2026&lt;/time&gt;.&lt;/p&gt;
+
+  &lt;h2&gt;Feedback and contact information&lt;/h2&gt;
+  &lt;p&gt;
+    Tell us about a problem, or ask for content in another form, with our
+    &lt;a href=&quot;/accessibility/feedback&quot;&gt;accessibility feedback form&lt;/a&gt;.
+  &lt;/p&gt;
+  &lt;address&gt;
+    Accessibility team, Example Health Board&lt;br /&gt;
+    &lt;a href=&quot;mailto:accessibility@example.org&quot;&gt;accessibility@example.org&lt;/a&gt;
+  &lt;/address&gt;
+
+  &lt;h2&gt;Enforcement procedure&lt;/h2&gt;
+  &lt;p&gt;
+    If you are not satisfied with our answer, you can use the
+    &lt;a href=&quot;https://example.org/enforcement&quot;&gt;enforcement procedure&lt;/a&gt;.
+  &lt;/p&gt;
+  &lt;address&gt;Example Enforcement Body, 1 Example Street, Example City&lt;/address&gt;
+&lt;/article&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="back-link-flush-above-the-heading">
         <h2 id="back-link-flush-above-the-heading">Back link: flush above the page heading</h2>
         <p>Uses <a href="/components/back-link/">back-link</a>. Tags: navigation, spacing, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/back-link/flush-above-the-heading.html">Source</a>.</p>
@@ -177,6 +238,90 @@
   &gt;Back&lt;/a
 &gt;
 &lt;h1&gt;Check your answers&lt;/h1&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="bar-chart-about-the-data">
+        <h2 id="bar-chart-about-the-data">Bar chart: about the data</h2>
+        <p>Uses <a href="/components/bar-chart/">bar-chart</a>, <a href="/components/table/">table</a>, <a href="/components/summary-list/">summary-list</a>, <a href="/components/summary-list-item/">summary-list-item</a>. Tags: chart, data, source, dashboard, health. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/bar-chart/about-the-data.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Bar chart: about the data markup"><code>&lt;!-- Under every chart, say where the numbers came from (tasks.md P95-T6, after Canada&#x27;s Guidelines for health data and
+     dashboards): a plain-language summary above it, the data table beside the graphic, then the source, the period, the
+     date it was last updated, a link to the methods and a note on suppression. A suppressed value is words in the table,
+     never a blank, a dash or a zero, and the graphic draws no bar for it. Dates are &lt;time&gt; with the machine value. Host
+     provides: every word and number. Emits: nothing. --&gt;
+&lt;h2&gt;Clinic visits by age group&lt;/h2&gt;
+&lt;p&gt;Adults aged 65 and over made the most visits from April to June 2026.&lt;/p&gt;
+&lt;figure class=&quot;bar-chart&quot;&gt;
+  &lt;div
+    class=&quot;bar-chart-graphic&quot;
+    role=&quot;img&quot;
+    aria-label=&quot;Visits by age group: 240 for 18 to 64 and 310 for 65 and over; under 18 is suppressed. The table below has each group&quot;
+  &gt;
+    &lt;svg
+      viewBox=&quot;0 0 120 60&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;
+      &lt;rect x=&quot;50&quot; y=&quot;23&quot; width=&quot;20&quot; height=&quot;37&quot; fill=&quot;currentColor&quot; /&gt;
+      &lt;rect x=&quot;90&quot; y=&quot;12&quot; width=&quot;20&quot; height=&quot;48&quot; fill=&quot;currentColor&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;bar-chart-data-table&quot;&gt;
+    &lt;table class=&quot;table&quot;&gt;
+      &lt;caption&gt;
+        Clinic visits by age group, April to June 2026
+      &lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot;&gt;Age group&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Visits&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;Under 18&lt;/th&gt;
+          &lt;td&gt;Suppressed&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;18 to 64&lt;/th&gt;
+          &lt;td&gt;240&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;65 and over&lt;/th&gt;
+          &lt;td&gt;310&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;
+&lt;h3 id=&quot;about-the-data-heading&quot;&gt;About the data&lt;/h3&gt;
+&lt;dl
+  class=&quot;summary-list&quot;
+  aria-labelledby=&quot;about-the-data-heading&quot;
+&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Source&lt;/dt&gt;
+    &lt;dd&gt;Example Health Board, appointment records&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Period&lt;/dt&gt;
+    &lt;dd&gt;
+      &lt;time datetime=&quot;2026-04-01&quot;&gt;1 April&lt;/time&gt; to &lt;time datetime=&quot;2026-06-30&quot;&gt;30 June 2026&lt;/time&gt;
+    &lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Last updated&lt;/dt&gt;
+    &lt;dd&gt;&lt;time datetime=&quot;2026-07-14&quot;&gt;14 July 2026&lt;/time&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Methods&lt;/dt&gt;
+    &lt;dd&gt;&lt;a href=&quot;/methods/clinic-visits&quot;&gt;How clinic visits are counted&lt;/a&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Suppressed values&lt;/dt&gt;
+    &lt;dd&gt;Counts under 5 are not shown, to protect privacy. A suppressed count is not zero.&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;
 </code></pre>
     </article>
     <article class="recipe" aria-labelledby="breadcrumb-nav-flush-above-the-heading">
@@ -543,6 +688,74 @@
   &gt;
     Table
   &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="card-download-card">
+        <h2 id="card-download-card">Card: a document to download</h2>
+        <p>Uses <a href="/components/card/">card</a>. Tags: card, download, document, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/download-card.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Card: a document to download markup"><code>&lt;!-- A document offered as one card (tasks.md P95-T11). The link&#x27;s text is the document&#x27;s title, and it goes straight to
+     the file. Its type, size, length and language are words the consumer writes, linked to the link with
+     aria-describedby, so a screen reader hears them with the title and nobody opens a large file by surprise. One link
+     carries data-lily-card-link, so the theme stretches it over the card; the Welsh version stays above it and keeps its
+     own target, named in Welsh with lang and hreflang. Add the download attribute only if saving the file, not opening
+     it, is what the person expects. --&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h3&gt;
+    &lt;a
+      href=&quot;/documents/annual-report-2025-26.pdf&quot;
+      type=&quot;application/pdf&quot;
+      aria-describedby=&quot;annual-report-file&quot;
+      data-lily-card-link
+      &gt;Annual report 2025 to 2026&lt;/a
+    &gt;
+  &lt;/h3&gt;
+  &lt;p id=&quot;annual-report-file&quot;&gt;PDF, 2.3 MB, 48 pages, English&lt;/p&gt;
+  &lt;p&gt;What the health board did, what it spent and what it plans next.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;a
+      href=&quot;/documents/annual-report-2025-26-cy.pdf&quot;
+      type=&quot;application/pdf&quot;
+      hreflang=&quot;cy&quot;
+      lang=&quot;cy&quot;
+      &gt;Adroddiad blynyddol 2025 i 2026 (PDF, 2.4 MB)&lt;/a
+    &gt;
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="card-publication-card">
+        <h2 id="card-publication-card">Card: a publication</h2>
+        <p>Uses <a href="/components/card/">card</a>. Tags: card, publication, document, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/publication-card.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Card: a publication markup"><code>&lt;!-- A publication as one card (tasks.md P95-T11). The link&#x27;s text is the title and leads to the page you can read; what
+     kind of publication it is and its dates are words, each date in a &lt;time&gt;, linked to the link with aria-describedby.
+     The other format is its own link, above the card&#x27;s link, and says which publication it is, its type and its size, so
+     it still makes sense when a screen reader lists the links. Every word, date format and unit is the consumer&#x27;s. --&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h3&gt;
+    &lt;a
+      href=&quot;/publications/winter-vaccination-guidance&quot;
+      aria-describedby=&quot;winter-guidance-details&quot;
+      data-lily-card-link
+      &gt;Winter vaccination guidance for care homes&lt;/a
+    &gt;
+  &lt;/h3&gt;
+  &lt;p id=&quot;winter-guidance-details&quot;&gt;
+    Guidance, published &lt;time datetime=&quot;2026-11-03&quot;&gt;3 November 2026&lt;/time&gt;, updated
+    &lt;time datetime=&quot;2026-12-01&quot;&gt;1 December 2026&lt;/time&gt;
+  &lt;/p&gt;
+  &lt;p&gt;Who is offered which vaccine, when to book, and how to record consent.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;a
+      href=&quot;/publications/winter-vaccination-guidance.pdf&quot;
+      type=&quot;application/pdf&quot;
+      &gt;Winter vaccination guidance as a PDF, 640 KB&lt;/a
+    &gt;
+  &lt;/p&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
@@ -4261,6 +4474,131 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="table-row-details">
+        <h2 id="table-row-details">Table: a row that opens its details beneath it</h2>
+        <p>Uses <a href="/components/table/">table</a>, <a href="/components/table-head/">table-head</a>, <a href="/components/table-body/">table-body</a>, <a href="/components/table-row/">table-row</a>, <a href="/components/table-th/">table-th</a>, <a href="/components/table-td/">table-td</a>, <a href="/components/button/">button</a>, <a href="/components/horizontal-scroller/">horizontal-scroller</a>. Tags: table, disclosure, details, expandable. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/row-details.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.18.0</code>, <code>@lilydesignsystem/themes@0.14.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Table</code>, <code>TableHead</code>, <code>TableBody</code>, <code>TableRow</code>, <code>TableTH</code>, <code>TableTD</code>, <code>Button</code>, <code>HorizontalScroller</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Header cells</code>, <code>Body cells</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/table-row-details.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/table-row-details.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Table: a row that opens its details beneath it markup"><code>&lt;!-- A row with a button that opens a second row straight after it (tasks.md P100-T10). The button&#x27;s aria-expanded says
+     whether it is open, and its name starts with its visible word and ends with the row it belongs to, so a list of
+     buttons is not &quot;Details, Details&quot;. The second row holds one cell across every column: colspan is the number of
+     columns, so change it when a column is added or hidden. A closed row is hidden, never only clipped, so nobody tabs
+     into it. Opening moves no focus: the details are the next thing read. This is a plain table, so Tab goes from button
+     to button and there are no arrow keys; in a role=&quot;grid&quot; table a cell across every column breaks the grid&#x27;s column
+     count. Keep which rows are open by record id, so sorting or a refresh does not open another record. The table is in
+     a horizontal-scroller, so on a narrow screen it scrolls and the page does not. Host provides: the rows, their words
+     and which are open. Emits: a click on the button, by pointer, Enter or Space. --&gt;
+&lt;div
+  class=&quot;horizontal-scroller&quot;
+  role=&quot;region&quot;
+  aria-label=&quot;Appointments&quot;
+  tabindex=&quot;0&quot;
+&gt;
+  &lt;table
+    class=&quot;table&quot;
+    aria-label=&quot;Appointments&quot;
+  &gt;
+    &lt;thead class=&quot;table-head&quot;&gt;
+      &lt;tr class=&quot;table-row&quot;&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;col&quot;
+        &gt;
+          Appointment
+        &lt;/th&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;col&quot;
+        &gt;
+          Date
+        &lt;/th&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;col&quot;
+        &gt;
+          More
+        &lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody class=&quot;table-body&quot;&gt;
+      &lt;tr class=&quot;table-row&quot;&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;row&quot;
+        &gt;
+          Physiotherapy
+        &lt;/th&gt;
+        &lt;td class=&quot;table-td&quot;&gt;&lt;time datetime=&quot;2027-01-12&quot;&gt;12 January&lt;/time&gt;&lt;/td&gt;
+        &lt;td class=&quot;table-td&quot;&gt;
+          &lt;button
+            class=&quot;button&quot;
+            type=&quot;button&quot;
+            aria-expanded=&quot;true&quot;
+            aria-label=&quot;Details of Physiotherapy&quot;
+            aria-controls=&quot;appointment-1-details&quot;
+          &gt;
+            Details
+          &lt;/button&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr
+        class=&quot;table-row&quot;
+        id=&quot;appointment-1-details&quot;
+      &gt;
+        &lt;td
+          class=&quot;table-td&quot;
+          colspan=&quot;3&quot;
+        &gt;
+          With Sam Okoro at Riverside Health Centre. Wear loose clothes.
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr class=&quot;table-row&quot;&gt;
+        &lt;th
+          class=&quot;table-th&quot;
+          scope=&quot;row&quot;
+        &gt;
+          Eye test
+        &lt;/th&gt;
+        &lt;td class=&quot;table-td&quot;&gt;&lt;time datetime=&quot;2027-01-20&quot;&gt;20 January&lt;/time&gt;&lt;/td&gt;
+        &lt;td class=&quot;table-td&quot;&gt;
+          &lt;button
+            class=&quot;button&quot;
+            type=&quot;button&quot;
+            aria-expanded=&quot;false&quot;
+            aria-label=&quot;Details of Eye test&quot;
+            aria-controls=&quot;appointment-2-details&quot;
+          &gt;
+            Details
+          &lt;/button&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr
+        class=&quot;table-row&quot;
+        id=&quot;appointment-2-details&quot;
+        hidden
+      &gt;
+        &lt;td
+          class=&quot;table-td&quot;
+          colspan=&quot;3&quot;
+        &gt;
+          With Mei Tanaka at Four Elms Medical Centre. Bring your glasses.
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="tag-input-div-controlled-tags">
         <h2 id="tag-input-div-controlled-tags">Tag input: controlled, with rename, removal and tags in use</h2>
         <p>Uses <a href="/components/tag-input-div/">tag-input-div</a>, <a href="/components/tag-group/">tag-group</a>, <a href="/components/tag/">tag</a>, <a href="/components/inline-edit-form/">inline-edit-form</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: tags, draft, rename, rejection, focus. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html">Source</a>.</p>
@@ -4551,6 +4889,106 @@ From GP practices&lt;/textarea
       Dismiss
     &lt;/button&gt;
   &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="tool-bar-hides-on-scroll">
+        <h2 id="tool-bar-hides-on-scroll">Toolbar: hides on scroll, never from the keyboard</h2>
+        <p>Uses <a href="/components/tool-bar/">tool-bar</a>, <a href="/components/tool-bar-button/">tool-bar-button</a>. Tags: toolbar, scroll, fixed-bar, focus-not-obscured, motion. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tool-bar/hides-on-scroll.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/html-headless@0.19.0</code>, <code>@lilydesignsystem/themes@0.17.0</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ToolBar</code>, <code>ToolBarButton</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Bars of buttons (action / menu / tab / task / tool)</code>, <code>Focus not obscured</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-html-css-js-examples/e2e/hiding-tool-bar.spec.ts"><code>lily-design-system-html-css-js-examples/e2e/hiding-tool-bar.spec.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Toolbar: hides on scroll, never from the keyboard markup"><code>&lt;!-- A toolbar fixed to the bottom of a long page, which goes as the reader scrolls down and comes back as they scroll up
+     (tasks.md P92-T4). A person who cannot scroll back for it, or cannot see it go, must not lose it, so:
+     - It stays shown while the focus is inside it (:focus-within). Tab into it and it comes back at once.
+     - It is moved, never display: none, visibility: hidden or inert, so it keeps its tab stop and a screen reader still
+       finds it. No page can tell that a screen reader is running, so do not try to.
+     - Under reduced motion, the system&#x27;s or the motion-picker&#x27;s, it never hides.
+     - Do not hide a toolbar that holds the only copy of an action. Give each action a second place in the page, as the
+       example page does at its end, or leave the bar shown.
+     - Its height is in --lily-fixed-bar-block-end on the root, hidden or not, so a focused control in the page is never
+       behind it (WCAG 2.2 SC 2.4.11).
+
+     The stylesheet:
+
+       .hiding-tool-bar &#123;
+         position: fixed;
+         inset-inline: 0;
+         inset-block-end: 0;
+         z-index: 1;
+       &#125;
+
+       /* The end of the page can scroll clear of the bar. */
+       body &#123;
+         padding-block-end: var(--lily-fixed-bar-block-end, 0px);
+       &#125;
+
+       /* Moved, not removed: it stays in the tab order and the accessibility tree. Under reduced motion it never moves. */
+       @media (prefers-reduced-motion: no-preference) &#123;
+         :root:not([data-motion=&quot;reduce&quot;]) .hiding-tool-bar &#123;
+           transition: translate 0.2s;
+         &#125;
+
+         :root:not([data-motion=&quot;reduce&quot;]) .hiding-tool-bar[data-away]:not(:focus-within, :hover) &#123;
+           translate: 0 100%;
+         &#125;
+       &#125;
+
+     The script, which only says which way the page moves:
+
+       const bar = document.querySelector(&quot;.hiding-tool-bar&quot;);
+       let last = window.scrollY;
+       new ResizeObserver(() =&gt; &#123;
+         document.documentElement.style.setProperty(&quot;--lily-fixed-bar-block-end&quot;, bar.offsetHeight + &quot;px&quot;);
+       &#125;).observe(bar);
+       window.addEventListener(
+         &quot;scroll&quot;,
+         () =&gt; &#123;
+           const now = Math.max(0, window.scrollY); // Safari goes below 0 as it bounces
+           if (Math.abs(now - last) &lt; 8) return;
+           bar.toggleAttribute(&quot;data-away&quot;, now &gt; last);
+           last = now;
+         &#125;,
+         &#123; passive: true &#125;,
+       );
+
+     The arrow keys, Home and End are tool-bar&#x27;s own; plain HTML takes them from html-headless&#x27;s tool-bar.html.
+     Example: /hiding-tool-bar.html in the HTML examples app. --&gt;
+&lt;div
+  class=&quot;tool-bar hiding-tool-bar&quot;
+  role=&quot;toolbar&quot;
+  aria-label=&quot;Page actions&quot;
+&gt;
+  &lt;button
+    class=&quot;tool-bar-button&quot;
+    type=&quot;button&quot;
+    tabindex=&quot;0&quot;
+  &gt;
+    Print
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;tool-bar-button&quot;
+    type=&quot;button&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    Save for later
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;tool-bar-button&quot;
+    type=&quot;button&quot;
+    tabindex=&quot;-1&quot;
+  &gt;
+    Share
+  &lt;/button&gt;
 &lt;/div&gt;
 </code></pre>
     </article>

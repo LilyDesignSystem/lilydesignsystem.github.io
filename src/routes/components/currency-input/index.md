@@ -4,7 +4,7 @@ CurrencyInput is a headless text input for a money amount in a currency the cons
 
 **Status:** beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows.
 
-Use CurrencyInput for payment forms, price fields, budget inputs, and any form field that accepts monetary values. The component uses `inputmode="decimal"` for appropriate mobile keyboards and formats the display value while maintaining a clean numeric value for form submission.
+Use CurrencyInput for payment forms, price fields, budget inputs, and any form field that accepts monetary values. The component uses `inputmode="decimal"` for appropriate mobile keyboards and keeps the displayed text in native form submissions. Use the parsed value when your application needs a number.
 
 ## Implementation Notes
 
@@ -18,6 +18,8 @@ Use CurrencyInput for payment forms, price fields, budget inputs, and any form f
 - Formatting is handled by the consumer or by using the Intl.NumberFormat API
 - With `locale`, the typed text is read with that locale's separators ("12,50" in fr-FR is 12.5, "1 234,5" is 1234.5) and no more decimals than the currency has (none for JPY); without it, as a plain number ("12.50"). Shared logic: `shared/amount-text.ts` (`readCurrencyText`), `AmountText` in Blazor (tasks.md P54-T2)
 - Text that cannot be read gives no value (`undefined`, `null` in Blazor), stays on screen as typed, and sets `data-amount-invalid` to `not-a-number` or `decimals`, so the consumer can show its own error words beside it; it never passes for an empty field. A value set from outside replaces the text
+- In Svelte, React, Solid, Vue, Angular, Web Components and Blazor, changing the currency checks the typed digits again without converting the amount. With `locale="en-GB"`, switching from EUR to JPY flags `2.50` as `decimals`. Switching back restores the number 2.5 and keeps both decimal places on screen.
+- A locale change rewrites a readable amount using the new separators. Unreadable text keeps its original locale for parsing and range checks until the next edit or a successful conversion. For example, French `1,234` has too many decimal places for EUR. Switching to English and then KWD gives `1.234`, preserving the original decimal comma’s meaning.
 - A grouping separator is read only where the locale puts one, so another locale's decimal mark is refused, not removed. The locale's own digits and direction marks are read (tasks.md P65-T1, T6)
 - A value set from outside is written with the locale's decimal mark and digits, without grouping (`formatAmountText`; `AmountText.Format` in Blazor). In Web Components the `value` attribute is a number written as HTML writes one (`12.5`). Angular's `value` is the text, so the consumer writes it
 - Angular keeps `value` as the text and gives the read number as the bindable `amount`; Blazor reads on change (blur), the others on input
@@ -41,32 +43,32 @@ Use CurrencyInput for payment forms, price fields, budget inputs, and any form f
 
 Price input (the consumer states the currency):
 
-```html
+```svelte
 <CurrencyInput
   label="Price"
-  value="{amount}"
+  value={amount}
   currencyCode="USD"
 />
 ```
 
 EUR budget input with min/max constraints:
 
-```html
+```svelte
 <CurrencyInput
   label="Annual budget"
-  value="{budget}"
+  value={budget}
   currencyCode="EUR"
-  min="{0}"
-  max="{10000}"
+  min={0}
+  max={10000}
 />
 ```
 
 JPY total input (no decimal places):
 
-```html
+```svelte
 <CurrencyInput
   label="Total"
-  value="{total}"
+  value={total}
   currencyCode="JPY"
   required
 />
@@ -74,10 +76,10 @@ JPY total input (no decimal places):
 
 Currency input in a payment form:
 
-```html
-<form
+```svelte
+<Form
   label="Payment details"
-  onsubmit="{handlePayment}"
+  onsubmit={handlePayment}
 >
   <Field
     label="Payment amount"
@@ -85,22 +87,22 @@ Currency input in a payment form:
   >
     <CurrencyInput
       label="Payment amount"
-      value="{paymentAmount}"
+      value={paymentAmount}
       currencyCode="GBP"
-      min="{1}"
+      min={1}
       required
     />
   </Field>
   <Field label="Tip (optional)">
     <CurrencyInput
       label="Tip amount"
-      value="{tipAmount}"
+      value={tipAmount}
       currencyCode="GBP"
-      min="{0}"
+      min={0}
     />
   </Field>
-  <button type="submit">Pay now</button>
-</form>
+  <Button type="submit">Pay now</Button>
+</Form>
 ```
 
 ## Keyboard Interactions
