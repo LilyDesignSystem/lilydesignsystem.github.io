@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: Claude Skills 30 zinampa Claude Code mahali pa kuingilia palipochaguliwa na panapoweza kupakiwa katika Lily Design System — dhana za jumla, skili za mwavuli kwa kila mfumo wa kazi, na skili za kina kwa kila mradi mdogo kwa maktaba isiyo na mwonekano na visaidizi vya *-picker.
+Description: Claude Skills 38 zinampa Claude Code mahali pa kuingilia palipochaguliwa na panapoweza kupakiwa katika Lily Design System — dhana za jumla, skili za mwavuli kwa kila mfumo wa kazi, na skili za kina kwa kila mradi mdogo kwa maktaba isiyo na mwonekano na visaidizi vya *-picker.
 
 # Skili kwenye mawakala wa AI hurahisisha Lily zaidi
 
@@ -13,10 +13,10 @@ Lily inakuja na skili zilizolenga — za jumla, kwa kila mfumo wa kazi, na kwa k
 Kila ngazi hujibu swali tofauti. Pakia skili ya jumla ikiwa bado huifahamu Lily. Pakia skili ya mfumo wa kazi ikiwa unaujua mfumo wako lakini si mradi mdogo unaouhitaji. Pakia headless-skill au helpers-skill moja kwa moja ikiwa tayari unajua hasa unachofanyia kazi.
 
 - **Jumla / mtunzaji** — “Lily ni nini?” / “Hifadhi hii kuu imeundwaje?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Mwavuli wa mfumo wa kazi** — “Nini kinapatikana kwa {framework}, na ni sehemu gani ninayohitaji?” — 8, `{framework}-skill` moja kwa kila mfumo
-- **Bila mwonekano / visaidizi** — “Ninatumiaje hasa vipengele vya {framework} / visaidizi vya *-picker?” — 16, `{framework}-headless-skill` moja na `{framework}-helpers-skill` moja kwa kila mfumo
+- **Mwavuli wa mfumo wa kazi** — “Nini kinapatikana kwa {framework}, na ni sehemu gani ninayohitaji?” — 9, `{framework}-skill` moja kwa kila mfumo
+- **Bila mwonekano / visaidizi** — “Ninatumiaje hasa vipengele vya {framework} / visaidizi vya *-picker?” — 18, `{framework}-headless-skill` moja na `{framework}-helpers-skill` moja kwa kila mfumo
 
-## Mifumo minane ya kazi
+## Mifumo 9 ya kazi
 
 Kila mfumo wa kazi hupata mpangilio uleule wa ngazi tatu. Skili ya mwavuli huonyesha miradi midogo yote halisi ya mfumo huo — pamoja na programu ya mifano, ambayo skili zake mbili ndugu hazishughulikii — na huelekeza chini kwao badala ya kurudia mikataba yao.
 
@@ -34,13 +34,31 @@ Kila mfumo wa kazi hupata mpangilio uleule wa ngazi tatu. Skili ya mwavuli huony
 
 Web Components ndiyo ubaguzi pekee kwa pande zote mbili: orodha yake isiyo na mwonekano ni wigo wa makusudi wa 639 kati ya 674 (vipengele maalum asilia, bila mazingira ya utekelezaji ya mfumo wa kazi; vipengele 35 vilivyobaki vimeachwa nje kabisa), na bado hakuna programu ya mifano ya Web Components — skili yake ya mwavuli inasema hivyo badala ya kudokeza kuwa ipo.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Skili moja inahusu vipengele, visaidizi na programu ya mfano.
+
+## Programu asilia
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Kazi
+
+- [Sakinisha Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Ongeza kipengele kwenye Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Unda mandhari](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Hama kutoka Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Unda safari ya mtumiaji yenye hatua kadhaa](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Ongeza skili moja
 
-Kila skili ni faili la [`SKILL.md`](https://code.claude.com/docs/en/skills) — pamoja na faili saidizi, bila hatua ya ujenzi. Nakili ile unayohitaji mahali popote ambapo usanidi wako wa Claude Code hupakia skili (tazama nyaraka rasmi zilizounganishwa hapo juu kwa saraka ya skili ya mradi au akaunti yako):
+Nakili hazina ya [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) ili upate skili zote 38. Mfano huu unafungua folda ya skili ya Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Unafanya kazi kwenye mifumo kadhaa ya kazi, au kwenye hifadhi kuu yenyewe? Nakili [hifadhi kuu rasmi](https://github.com/LilyDesignSystem/lily-design-system) badala yake — kila moja ya skili 30 tayari iko kwenye mzizi wake, pamoja na maktaba zisizo na mwonekano, orodha za visaidizi, na programu za mifano zinazoeleza.
+Nakili folda nzima iliyo na [`SKILL.md`](https://code.claude.com/docs/en/skills) kwenye saraka ya skili za wakala wako.

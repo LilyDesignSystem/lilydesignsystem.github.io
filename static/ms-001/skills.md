@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Kemahiran Claude memberi Claude Code pintu masuk terkurasi dan boleh dimuatkan ke Lily Design System — konsep umum, payung bagi setiap rangka kerja, dan penyelaman mendalam bagi setiap subprojek untuk perpustakaan tanpa kepala dan pembantu *-picker.
+Description: 38 Kemahiran Claude memberi Claude Code pintu masuk terkurasi dan boleh dimuatkan ke Lily Design System — konsep umum, payung bagi setiap rangka kerja, dan penyelaman mendalam bagi setiap subprojek untuk perpustakaan tanpa kepala dan pembantu *-picker.
 
 # Kemahiran pada ejen AI menjadikan Lily lebih mudah
 
@@ -13,10 +13,10 @@ Lily menghantar kemahiran yang fokus — umum, bagi setiap rangka kerja, dan bag
 Setiap peringkat menjawab soalan berbeza. Muatkan kemahiran umum apabila anda belum mengenali Lily. Muatkan kemahiran rangka kerja apabila anda mengenali rangka kerja anda tetapi tidak tahu subprojek mana yang diperlukan. Muatkan headless-skill atau helpers-skill terus apabila anda sudah tahu dengan tepat apa yang anda usahakan.
 
 - **Umum / penyelenggara** — “Apa itu Lily?” / “Bagaimana monorepo ini disusun?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Payung rangka kerja** — “Apa yang tersedia untuk {framework}, dan bahagian mana yang saya perlukan?” — 8, satu `{framework}-skill` setiap satu
-- **Tanpa kepala / pembantu** — “Bagaimana tepatnya saya menggunakan komponen / pembantu *-picker {framework}?” — 16, satu `{framework}-headless-skill` dan satu `{framework}-helpers-skill` setiap satu
+- **Payung rangka kerja** — “Apa yang tersedia untuk {framework}, dan bahagian mana yang saya perlukan?” — 9, satu `{framework}-skill` setiap satu
+- **Tanpa kepala / pembantu** — “Bagaimana tepatnya saya menggunakan komponen / pembantu *-picker {framework}?” — 18, satu `{framework}-headless-skill` dan satu `{framework}-helpers-skill` setiap satu
 
-## Lapan rangka kerja
+## 9 rangka kerja
 
 Setiap rangka kerja mendapat tindanan tiga lapisan yang sama. Kemahiran payung memetakan semua subprojek sebenar rangka kerja itu — termasuk aplikasi contoh, yang tidak diliputi oleh kedua-dua kemahiran saudaranya — dan menunjuk ke bawah kepadanya dan bukannya mengulangi kontraknya.
 
@@ -34,13 +34,31 @@ Setiap rangka kerja mendapat tindanan tiga lapisan yang sama. Kemahiran payung m
 
 Web Components ialah satu-satunya pengecualian dalam kedua-dua arah: katalog tanpa kepalanya ialah skop 639 daripada 674 yang disengajakan (elemen tersuai natif, tiada runtime rangka kerja; 35 komponen lain dikecualikan secara kekal), dan belum ada aplikasi contoh Web Components — kemahiran payungnya menyatakan demikian dan bukannya membayangkan ia wujud.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Satu kemahiran merangkumi komponen, pembantu dan aplikasi contoh.
+
+## Aplikasi natif
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tugas
+
+- [Pasang Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Tambah komponen pada Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Cipta tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Berpindah daripada Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Bina perjalanan pengguna berbilang langkah](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Tambah satu kemahiran
 
-Setiap kemahiran ialah fail [`SKILL.md`](https://code.claude.com/docs/en/skills) — ditambah fail sokongan, tanpa langkah binaan. Klon yang anda perlukan ke mana-mana persediaan Claude Code anda memuatkan kemahiran (lihat dokumen rasmi yang dipautkan di atas untuk direktori kemahiran projek atau akaun anda):
+Klon repositori [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) untuk mendapatkan kesemua 38 kemahiran. Contoh ini membuka folder kemahiran Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Bekerja merentas beberapa rangka kerja, atau pada monorepo itu sendiri? Klon [monorepo kanonik](https://github.com/LilyDesignSystem/lily-design-system) sebaliknya — kesemua 30 kemahiran sudah berada pada akarnya, bersama perpustakaan tanpa kepala, katalog pembantu dan aplikasi contoh yang diperihalkannya.
+Salin seluruh folder yang mengandungi [`SKILL.md`](https://code.claude.com/docs/en/skills) ke direktori kemahiran ejen anda.

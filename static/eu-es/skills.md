@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skill-ek sarrera-puntu zaindu eta kargagarri bat ematen diote Claude Code-ri Lily Design System-era — kontzeptu orokorrak, framework bakoitzaren sakabanatzaileak eta azpiproiektu bakoitzaren sakoneko trebetasunak liburutegi buru gaberako eta *-picker laguntzaileetarako.
+Description: 38 Claude Skill-ek sarrera-puntu zaindu eta kargagarri bat ematen diote Claude Code-ri Lily Design System-era — kontzeptu orokorrak, framework bakoitzaren sakabanatzaileak eta azpiproiektu bakoitzaren sakoneko trebetasunak liburutegi buru gaberako eta *-picker laguntzaileetarako.
 
 # IA agenteetako trebetasunek Lily are errazago egiten dute
 
@@ -13,10 +13,10 @@ Lilyk trebetasun fokatuak bidaltzen ditu — orokorrak, framework bakoitzekoak e
 Maila bakoitzak galdera desberdin bati erantzuten dio. Kargatu trebetasun orokorra Lily oraindik ezagutzen ez duzunean. Kargatu framework-trebetasun bat zure framework-a ezagutzen duzunean baina ez dakizunean zein azpiproiektu behar duzun. Kargatu headless-skill edo helpers-skill zuzenean zehazki zertan ari zaren badakizunean.
 
 - **Orokorra / mantentzailea** — “Zer da Lily?” / “Nola dago monorepo hau antolatuta?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework-sakabanatzailea** — “Zer dago eskuragarri {framework}-erako, eta zein pieza behar dut?” — 8, `{framework}-skill` bana
-- **Buru gabea / laguntzaileak** — “Nola erabili zehazki {framework}-en osagaiak / *-picker laguntzaileak?” — 16, `{framework}-headless-skill` bat eta `{framework}-helpers-skill` bat bakoitzeko
+- **Framework-sakabanatzailea** — “Zer dago eskuragarri {framework}-erako, eta zein pieza behar dut?” — 9, `{framework}-skill` bana
+- **Buru gabea / laguntzaileak** — “Nola erabili zehazki {framework}-en osagaiak / *-picker laguntzaileak?” — 18, `{framework}-headless-skill` bat eta `{framework}-helpers-skill` bat bakoitzeko
 
-## Zortzi framework-ak
+## 9 framework
 
 Framework bakoitzak hiru mailako stack bera du. Sakabanatzaile-trebetasunak framework horren azpiproiektu errealak mapatzen ditu — adibide-aplikazioa barne, bere bi trebetasun-ahizpek estaltzen ez dutena — eta beheranzko seinalatzen ditu, haien kontratuak errepikatu beharrean.
 
@@ -32,15 +32,33 @@ Framework bakoitzak hiru mailako stack bera du. Sakabanatzaile-trebetasunak fram
 | Vue | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
 | Web Components | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components bi norabideetan salbuespena da: bere katalogo buru gabea nahita 581etik 546ko irismena da (elementu pertsonalizatu natiboak, framework-exekuziorik gabe; beste 35 osagaiak betiko baztertuta daude), eta oraindik ez dago Web Components adibide-aplikaziorik — bere sakabanatzaile-trebetasunak hala dio, bat badagoela ziurtatu beharrean.
+Web Components bi norabideetan salbuespena da: bere katalogo buru gabea nahita 674etik 639ko irismena da (elementu pertsonalizatu natiboak, framework-exekuziorik gabe; beste 35 osagaiak betiko baztertuta daude), eta oraindik ez dago Web Components adibide-aplikaziorik — bere sakabanatzaile-trebetasunak hala dio, bat badagoela ziurtatu beharrean.
+
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Trebetasun bakar batek osagaiak, laguntzaileak eta adibideko aplikazioa hartzen ditu barne.
+
+## Aplikazio natiboak
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Zereginak
+
+- [Instalatu Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Gehitu osagai bat Lilyri](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Sortu gai bat](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migratu Bootstrapetik](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Sortu erabiltzailearen ibilbidea hainbat urratsetan](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
 
 ## Gehitu trebetasun bat
 
-Trebetasun bakoitza [`SKILL.md`](https://code.claude.com/docs/en/skills) fitxategi bat da — gehi laguntza-fitxategiak, eraikitze-pausorik gabe. Klonatu behar duzuna zure Claude Code konfigurazioak trebetasunak kargatzen dituen tokira (ikusi goiko dokumentazio ofiziala zure proiektuaren edo kontuaren trebetasun-direktorioa jakiteko):
+Klonatu [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) biltegia 38 trebetasunak eskuratzeko. Adibide honek Svelteren trebetasunaren karpeta irekitzen du.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Framework ugaritan ari zara lanean, edo monorepoan bertan? Klonatu [monorepo kanonikoa](https://github.com/LilyDesignSystem/lily-design-system) — 30 trebetasunak jada bere erroan daude, deskribatzen dituzten liburutegi buru gabeekin, laguntzaile-katalogoekin eta adibide-aplikazioekin batera.
+Kopiatu [`SKILL.md`](https://code.claude.com/docs/en/skills) duen karpeta osoa zure agentearen trebetasunen direktorioan.

@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills suteikia Claude Code kuruotą, įkeliamą įėjimo tašką į Lily Design System — bendrąsias sąvokas, skėtinius įgūdžius kiekvienam karkasui ir išsamius įgūdžius kiekvienam paprojekčiui bevaigei bibliotekai ir *-picker pagalbininkams.
+Description: 38 Claude Skills suteikia Claude Code kuruotą, įkeliamą įėjimo tašką į Lily Design System — bendrąsias sąvokas, skėtinius įgūdžius kiekvienam karkasui ir išsamius įgūdžius kiekvienam paprojekčiui bevaigei bibliotekai ir *-picker pagalbininkams.
 
 # DI agentų įgūdžiai Lily padaro dar paprastesnį
 
@@ -13,10 +13,10 @@ Lily tiekia sutelktus įgūdžius — bendruosius, kiekvienam karkasui ir kiekvi
 Kiekvienas lygis atsako į skirtingą klausimą. Įkelkite bendrąjį įgūdį, kai dar nepažįstate Lily. Įkelkite karkaso įgūdį, kai pažįstate savo karkasą, bet nežinote, kurio paprojekčio jums reikia. Įkelkite headless-skill ar helpers-skill tiesiogiai, kai jau tiksliai žinote, su kuo dirbate.
 
 - **Bendrasis / prižiūrėtojas** — „Kas yra Lily?” / „Kaip sudėtas šis monorepo?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Karkaso skėtis** — „Kas prieinama {framework} ir kurios dalies man reikia?” — 8, po vieną `{framework}-skill`
-- **Bevaigis / pagalbininkai** — „Kaip tiksliai naudoti {framework} komponentus / *-picker pagalbininkus?” — 16, po vieną `{framework}-headless-skill` ir vieną `{framework}-helpers-skill`
+- **Karkaso skėtis** — „Kas prieinama {framework} ir kurios dalies man reikia?” — 9, po vieną `{framework}-skill`
+- **Bevaigis / pagalbininkai** — „Kaip tiksliai naudoti {framework} komponentus / *-picker pagalbininkus?” — 18, po vieną `{framework}-headless-skill` ir vieną `{framework}-helpers-skill`
 
-## Aštuoni karkasai
+## 9 karkasai
 
 Kiekvienas karkasas gauna tą patį trijų lygių rinkinį. Skėtinis įgūdis atvaizduoja visus to karkaso tikruosius paprojekčius — įskaitant pavyzdinę programą, kurios neapima nė vienas iš dviejų jo seserinių įgūdžių — ir nukreipia žemyn į juos, užuot kartojęs jų sutartis.
 
@@ -34,13 +34,31 @@ Kiekvienas karkasas gauna tą patį trijų lygių rinkinį. Skėtinis įgūdis a
 
 Web Components yra vienintelė išimtis abiem kryptimis: jo bevaigis katalogas turi sąmoningą 639 iš 674 apimtį (vietiniai pasirinktiniai elementai, jokios karkaso vykdymo aplinkos; likę 35 komponentai nuolat neįtraukti), ir Web Components pavyzdinės programos dar nėra — jo skėtinis įgūdis tai sako, užuot leidęs suprasti, kad ji yra.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Vienas įgūdis apima komponentus, pagalbinius įrankius ir pavyzdinę programėlę.
+
+## Vietinės programėlės
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Užduotys
+
+- [Įdiegti Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Pridėti komponentą prie Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Sukurti temą](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Pereiti iš Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Sukurti kelių žingsnių naudotojo kelionę](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Pridėkite vieną įgūdį
 
-Kiekvienas įgūdis yra [`SKILL.md`](https://code.claude.com/docs/en/skills) failas — plius pagalbiniai failai, jokio kūrimo žingsnio. Klonuokite reikalingą ten, iš kur jūsų Claude Code sąranka įkelia įgūdžius (žr. aukščiau pateiktą oficialią dokumentaciją dėl jūsų projekto ar paskyros įgūdžių katalogo):
+Klonuokite [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) saugyklą, kad gautumėte visus 38 įgūdžius. Šis pavyzdys atveria „Svelte“ įgūdžio aplanką.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Dirbate su keliais karkasais ar pačiu monorepo? Vietoj to klonuokite [kanoninį monorepo](https://github.com/LilyDesignSystem/lily-design-system) — visi 30 įgūdžiai jau yra jo šaknyje, šalia bevaigių bibliotekų, pagalbininkų katalogų ir pavyzdinių programų, kurias jie aprašo.
+Nukopijuokite visą aplanką, kuriame yra [`SKILL.md`](https://code.claude.com/docs/en/skills), į savo agento įgūdžių katalogą.

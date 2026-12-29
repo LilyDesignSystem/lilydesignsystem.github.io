@@ -1,5 +1,5 @@
 <!-- title: Lily + Claude Code — Lily Design System -->
-<!-- description: 30 Claude Skills daje Claude Code urejeno, nalagljivo vstopno točko v Lily Design System — splošne pojme, krovne spretnosti po ogrodju in poglobljene spretnosti po podprojektu za brezglavo knjižnico in pomočnike *-picker. -->
+<!-- description: 38 Claude Skills daje Claude Code urejeno, nalagljivo vstopno točko v Lily Design System — splošne pojme, krovne spretnosti po ogrodju in poglobljene spretnosti po podprojektu za brezglavo knjižnico in pomočnike *-picker. -->
 <section class="page-intro">
   <h1>Spretnosti pri agentih UI naredijo Lily še lažji</h1>
   <p class="page-intro-tagline">
@@ -24,14 +24,14 @@
       >
     </li>
     <li>
-      <strong>Krov ogrodja</strong> — „Kaj je na voljo za {framework} in kateri del potrebujem?” — 8, po ena <code>{framework}-skill</code>
+      <strong>Krov ogrodja</strong> — „Kaj je na voljo za {framework} in kateri del potrebujem?” — 9, po ena <code>{framework}-skill</code>
     </li>
     <li>
-      <strong>Brezglavo / pomočniki</strong> — „Kako natanko uporabljam komponente / pomočnike *-picker za {framework}?” — 16, po ena <code>{framework}-headless-skill</code> in ena <code>{framework}-helpers-skill</code>
+      <strong>Brezglavo / pomočniki</strong> — „Kako natanko uporabljam komponente / pomočnike *-picker za {framework}?” — 18, po ena <code>{framework}-headless-skill</code> in ena <code>{framework}-helpers-skill</code>
     </li>
   </ul>
 
-  <h2>Osem ogrodij</h2>
+  <h2>9 ogrodij</h2>
   <p>
     Vsako ogrodje dobi isti tristopenjski sklad. Krovna spretnost preslika vse prave podprojekte tega ogrodja — vključno z vzorčno aplikacijo, ki je ne pokrije nobena od njenih dveh sestrskih spretnosti — in kaže navzdol nanje, namesto da ponavlja njihove pogodbe.
   </p>
@@ -113,14 +113,28 @@
     Web Components je edina izjema v obe smeri: njegov brezglavi katalog ima namenski obseg 639 od 674 (izvorni elementi po meri, brez izvajalnega okolja ogrodja; preostalih 35 komponent je trajno izključenih) in vzorčne aplikacije Web Components še ni — njegova krovna spretnost to pove, namesto da bi namigovala, da obstaja.
   </p>
 
+  <h2><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill">Alpine.js</a></h2>
+  <p>Ena spretnost pokriva komponente, pomožna orodja in vzorčno aplikacijo.</p>
+
+  <h2>Izvorne aplikacije</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill">.NET MAUI</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill">SwiftUI (Swift)</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill">Jetpack Compose (Kotlin)</a></li>
+  </ul>
+
+  <h2>Opravila</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install">Namestite Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component">Dodajte komponento v Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme">Ustvarite temo</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap">Preidite z Bootstrapa na Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey">Ustvarite uporabniško pot v več korakih</a></li>
+  </ul>
+
   <h2>Dodajte eno spretnost</h2>
-  <p>
-    Vsaka spretnost je datoteka <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> — plus podporne datoteke, brez koraka gradnje. Klonirajte tisto, ki jo potrebujete, tja, od koder vaša nastavitev Claude Code nalaga spretnosti (glejte zgoraj povezano uradno dokumentacijo za mapo spretnosti vašega projekta ali računa):
-  </p>
-  
+  <p>Klonirajte repozitorij <a href="https://github.com/LilyDesignSystem/lily-design-system">Lily Design System</a>, da pridobite vseh 38 spretnosti. Primer odpre mapo spretnosti za Svelte.</p>
   <pre tabindex="0"><code>git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill</code></pre>
-  <p>
-    Delate čez več ogrodij ali na samem monorepozitoriju? Namesto tega klonirajte <a href="https://github.com/LilyDesignSystem/lily-design-system">kanonični monorepozitorij</a> — vseh 30 spretnosti je že v njegovem korenu, ob brezglavih knjižnicah, katalogih pomočnikov in vzorčnih aplikacijah, ki jih opisujejo.
-  </p>
+  <p>Kopirajte celotno mapo, ki vsebuje <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a>, v imenik spretnosti svojega agenta.</p>
 </section>

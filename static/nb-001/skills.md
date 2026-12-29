@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude-ferdigheter gir Claude Code et kuratert, lastbart inngangspunkt til Lily Design System — generelle konsepter, paraplyer per rammeverk og dypdykk per delprosjekt for det hodeløse biblioteket og *-picker-hjelperne.
+Description: 38 Claude-ferdigheter gir Claude Code et kuratert, lastbart inngangspunkt til Lily Design System — generelle konsepter, paraplyer per rammeverk og dypdykk per delprosjekt for det hodeløse biblioteket og *-picker-hjelperne.
 
 # Ferdigheter for KI-agenter gjør Lily enda enklere
 
@@ -13,10 +13,10 @@ Lily leverer fokuserte ferdigheter — generelle, per rammeverk og per delprosje
 Hvert nivå svarer på et ulikt spørsmål. Last den generelle ferdigheten når du ikke kjenner Lily ennå. Last en rammeverksferdighet når du kjenner rammeverket ditt, men ikke vet hvilket delprosjekt du trenger. Last en headless-skill eller helpers-skill direkte når du allerede vet nøyaktig hva du jobber med.
 
 - **Generell / vedlikeholder** — «Hva er Lily?» / «Hvordan er dette monorepoet satt sammen?» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Rammeverksparaply** — «Hva finnes for {framework}, og hvilken del trenger jeg?» — 8, én `{framework}-skill` hver
-- **Hodeløs / hjelpere** — «Hvordan bruker jeg nøyaktig {framework}s komponenter / *-picker-hjelpere?» — 16, én `{framework}-headless-skill` og én `{framework}-helpers-skill` hver
+- **Rammeverksparaply** — «Hva finnes for {framework}, og hvilken del trenger jeg?» — 9, én `{framework}-skill` hver
+- **Hodeløs / hjelpere** — «Hvordan bruker jeg nøyaktig {framework}s komponenter / *-picker-hjelpere?» — 18, én `{framework}-headless-skill` og én `{framework}-helpers-skill` hver
 
-## De åtte rammeverkene
+## 9 rammeverk
 
 Hvert rammeverk får samme tredelte stabel. Paraplyferdigheten kartlegger alle rammeverkets ekte delprosjekter — inkludert eksempelappen, som ingen av de to søsterferdighetene dekker — og peker nedover til dem i stedet for å gjenta kontraktene deres.
 
@@ -34,13 +34,31 @@ Hvert rammeverk får samme tredelte stabel. Paraplyferdigheten kartlegger alle r
 
 Web Components er det eneste unntaket i begge retninger: det hodeløse katalogomfanget er bevisst 639 av 674 (native egendefinerte elementer, ingen rammeverkskjøretid; de øvrige 35 komponentene er permanent utelatt), og det finnes ennå ingen Web Components-eksempelapp — paraplyferdigheten sier det i stedet for å antyde at en finnes.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Én ferdighet dekker komponentene, hjelperne og eksempelappen.
+
+## Plattformspesifikke apper
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Oppgaver
+
+- [Installer Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Legg til en komponent i Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Lag et tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migrer fra Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Lag en brukerreise med flere trinn](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Legg til én ferdighet
 
-Hver ferdighet er en [`SKILL.md`](https://code.claude.com/docs/en/skills)-fil — pluss støttefiler, uten byggesteg. Klon den du trenger dit Claude Code-oppsettet ditt laster ferdigheter fra (se den offisielle dokumentasjonen lenket ovenfor for prosjektets eller kontoens ferdighetskatalog):
+Klon kodelageret til [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) for å hente alle 38 ferdighetene. Eksemplet åpner mappen for Svelte-ferdigheten.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Jobber du på tvers av flere rammeverk, eller på selve monorepoet? Klon det [kanoniske monorepoet](https://github.com/LilyDesignSystem/lily-design-system) i stedet — alle 30 ferdighetene ligger allerede i roten, ved siden av de hodeløse bibliotekene, hjelperkatalogene og eksempelappene de beskriver.
+Kopier hele mappen som inneholder [`SKILL.md`](https://code.claude.com/docs/en/skills), til agentens ferdighetsmappe.

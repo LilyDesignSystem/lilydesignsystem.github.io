@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills gie Claude Code a curatit, loadable entry pynt intae Lily Design System — general concepts, per-framework umbrellas, an per-subproject deep dives for the headless library an the *-picker helpers.
+Description: 38 Claude Skills gie Claude Code a curatit, loadable entry pynt intae Lily Design System — general concepts, per-framework umbrellas, an per-subproject deep dives for the headless library an the *-picker helpers.
 
 # Skills on AI agents mak Lily even easier
 
@@ -13,10 +13,10 @@ Lily ships focused skills — general, per-framework, an per-subproject — sae 
 Ilka tier answers a different question. Load the general skill whan ye dinnae ken Lily yet. Load a framework skill whan ye ken yer framework but no whit subproject ye need. Load a headless-skill or helpers-skill directly whan ye aareadies ken exactly whit ye're wirkin on.
 
 - **General / maintainer** — “Whit is Lily?” / “Hoo is this monorepo pit thegither?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework umbrella** — “Whit's available for {framework}, an whit piece dae I need?” — 8, ane `{framework}-skill` ilkane
-- **Headless / helpers** — “Hoo exactly dae I uise {framework}'s components / *-picker helpers?” — 16, ane `{framework}-headless-skill` an ane `{framework}-helpers-skill` ilkane
+- **Framework umbrella** — “Whit's available for {framework}, an whit piece dae I need?” — 9, ane `{framework}-skill` ilkane
+- **Headless / helpers** — “Hoo exactly dae I uise {framework}'s components / *-picker helpers?” — 18, ane `{framework}-headless-skill` an ane `{framework}-helpers-skill` ilkane
 
-## The aicht frameworks
+## 9 frameworks
 
 Ilka framework gits the same three-deep stack. The umbrella skill maps aw that framework's real subprojects — includin the example app, which neither o its twa sibling skills covers — an points doun intae them raither than repeatin their contracts.
 
@@ -34,13 +34,31 @@ Ilka framework gits the same three-deep stack. The umbrella skill maps aw that f
 
 Web Components is the ae exception in baith directions: its headless catalog is a deliberate 639-o-674 scope (native custom elements, nae framework runtime; the ither 35 components are permanently excludit), an there's nae Web Components example app yet — its umbrella skill says sae raither than implyin ane exists.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Ae skill covers the components, helpers an ensaumple app.
+
+## Native apps
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tasks
+
+- [Instaw Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Eik a component tae Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Mak a theme](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Flit fae Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Mak a user journey wi several steps](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Add ae skill
 
-Ilka skill is a [`SKILL.md`](https://code.claude.com/docs/en/skills) file — plus supportin files, nae build step. Clone the ane ye need intae whaurever yer Claude Code setup loads skills frae (see the official docs linkit abune for yer project's or account's skills directory):
+Clone the [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) repo tae get aw 38 skills. This ensaumple opens the Svelte skill folder.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Wirkin athort several frameworks, or on the monorepo itsel? Clone the [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) insteid — ilka ane o the 30 skills aareadies lives at its root, alangside the headless libraries, the helpers catalogs, an the example apps they describe.
+Copy the hale folder wi [`SKILL.md`](https://code.claude.com/docs/en/skills) intae yer agent’s skills directory.

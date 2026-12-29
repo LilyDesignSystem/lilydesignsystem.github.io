@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: ৩০টি Claude স্কিল Claude Code-কে Lily Design System-এ একটি বাছাই করা, লোডযোগ্য প্রবেশপথ দেয় — সাধারণ ধারণা, প্রতি-ফ্রেমওয়ার্ক ছাতা স্কিল, এবং headless লাইব্রেরি ও *-picker সহায়কের জন্য প্রতি-উপপ্রকল্প গভীর বিবরণ।
+Description: ৩৮টি Claude স্কিল Claude Code-কে Lily Design System-এ একটি বাছাই করা, লোডযোগ্য প্রবেশপথ দেয় — সাধারণ ধারণা, প্রতি-ফ্রেমওয়ার্ক ছাতা স্কিল, এবং headless লাইব্রেরি ও *-picker সহায়কের জন্য প্রতি-উপপ্রকল্প গভীর বিবরণ।
 
 # AI এজেন্টের স্কিল Lily-কে আরও সহজ করে
 
@@ -13,10 +13,10 @@ Lily কেন্দ্রীভূত স্কিল নিয়ে আসে
 প্রতিটি স্তর একটি আলাদা প্রশ্নের উত্তর দেয়। আপনি যখন এখনো Lily চেনেন না তখন সাধারণ স্কিল লোড করুন। আপনার ফ্রেমওয়ার্ক জানেন কিন্তু কোন উপপ্রকল্প লাগবে তা জানেন না তখন ফ্রেমওয়ার্ক স্কিল লোড করুন। আপনি ঠিক কী নিয়ে কাজ করছেন তা জানলে সরাসরি headless স্কিল বা সহায়ক স্কিল লোড করুন।
 
 - **সাধারণ / রক্ষণাবেক্ষণ** — «Lily কী?» / «এই মনোরিপো কীভাবে সাজানো?» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ফ্রেমওয়ার্ক ছাতা** — «{framework}-এর জন্য কী পাওয়া যায়, আর আমার কোন অংশটি লাগবে?» — ৮টি, প্রতিটির জন্য একটি `{framework}-skill`
-- **Headless / সহায়ক** — «আমি {framework}-এর কম্পোনেন্ট / *-picker সহায়ক ঠিক কীভাবে ব্যবহার করব?» — ১৬টি, প্রতিটির জন্য একটি `{framework}-headless-skill` ও একটি `{framework}-helpers-skill`
+- **ফ্রেমওয়ার্ক ছাতা** — «{framework}-এর জন্য কী পাওয়া যায়, আর আমার কোন অংশটি লাগবে?» — ৯টি, প্রতিটির জন্য একটি `{framework}-skill`
+- **Headless / সহায়ক** — «আমি {framework}-এর কম্পোনেন্ট / *-picker সহায়ক ঠিক কীভাবে ব্যবহার করব?» — ১৮টি, প্রতিটির জন্য একটি `{framework}-headless-skill` ও একটি `{framework}-helpers-skill`
 
-## আটটি ফ্রেমওয়ার্ক
+## ৯টি ফ্রেমওয়ার্ক
 
 প্রতিটি ফ্রেমওয়ার্ক একই তিন-স্তরের কাঠামো পায়। ছাতা স্কিল সেই ফ্রেমওয়ার্কের সব আসল উপপ্রকল্পের মানচিত্র আঁকে — উদাহরণ অ্যাপসহ, যা তার দুই সহোদর স্কিলের কোনোটিই কভার করে না — এবং তাদের চুক্তি পুনরাবৃত্তি না করে সেগুলোর দিকে নির্দেশ করে।
 
@@ -32,15 +32,33 @@ Lily কেন্দ্রীভূত স্কিল নিয়ে আসে
 | Vue | [স্কিল](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [স্কিল](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [স্কিল](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
 | Web Components | [স্কিল](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [স্কিল](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [স্কিল](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components দুই দিকেই একমাত্র ব্যতিক্রম: এর headless ক্যাটালগের পরিধি ইচ্ছাকৃতভাবে ৫৭১-এর মধ্যে ৫৩৬ (নেটিভ কাস্টম এলিমেন্ট, কোনো ফ্রেমওয়ার্ক রানটাইম নেই; বাকি ৩৫টি কম্পোনেন্ট স্থায়ীভাবে বাদ), এবং এখনো কোনো Web Components উদাহরণ অ্যাপ নেই — এর ছাতা স্কিল একটি আছে বলে আভাস না দিয়ে সেটাই জানিয়ে দেয়।
+Web Components দুই দিকেই একমাত্র ব্যতিক্রম: এর headless ক্যাটালগের পরিধি ইচ্ছাকৃতভাবে ৬৭৪-এর মধ্যে ৬৩৯ (নেটিভ কাস্টম এলিমেন্ট, কোনো ফ্রেমওয়ার্ক রানটাইম নেই; বাকি ৩৫টি কম্পোনেন্ট স্থায়ীভাবে বাদ), এবং এখনো কোনো Web Components উদাহরণ অ্যাপ নেই — এর ছাতা স্কিল একটি আছে বলে আভাস না দিয়ে সেটাই জানিয়ে দেয়।
+
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+একটি স্কিলে কম্পোনেন্ট, সহায়ক ও উদাহরণ অ্যাপ অন্তর্ভুক্ত আছে।
+
+## নেটিভ অ্যাপ
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## কাজ
+
+- [Lily ইনস্টল করুন](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily-তে একটি কম্পোনেন্ট যোগ করুন](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [থিম তৈরি করুন](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap থেকে স্থানান্তর করুন](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [একাধিক ধাপে ব্যবহারকারীর যাত্রা তৈরি করুন](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
 
 ## একটি স্কিল যোগ করুন
 
-প্রতিটি স্কিল একটি [`SKILL.md`](https://code.claude.com/docs/en/skills) ফাইল এবং সহায়ক ফাইলও, কোনো বিল্ড ধাপ ছাড়াই। আপনার যেটি দরকার সেটি সেখানে ক্লোন করুন যেখান থেকে আপনার Claude Code সেটআপ স্কিল লোড করে (আপনার প্রকল্প বা অ্যাকাউন্টের স্কিল ডিরেক্টরির জন্য উপরে যুক্ত সরকারি নথি দেখুন):
+৩৮টি স্কিল পেতে [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) রিপোজিটরি ক্লোন করুন। এই উদাহরণে Svelte স্কিলের ফোল্ডার খোলে।
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-একাধিক ফ্রেমওয়ার্কে কাজ করছেন, বা মনোরিপো নিজেই? তার বদলে [আদর্শ মনোরিপো](https://github.com/LilyDesignSystem/lily-design-system) ক্লোন করুন — সব ৩০টি স্কিল ইতিমধ্যেই তার মূলে আছে, সঙ্গে সেই headless লাইব্রেরি, সহায়ক ক্যাটালগ ও উদাহরণ অ্যাপ যেগুলোর তারা বর্ণনা দেয়।
+[`SKILL.md`](https://code.claude.com/docs/en/skills) সহ পুরো ফোল্ডারটি আপনার এজেন্টের স্কিলের ডিরেক্টরিতে কপি করুন।

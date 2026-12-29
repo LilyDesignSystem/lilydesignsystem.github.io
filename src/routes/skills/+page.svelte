@@ -2,7 +2,7 @@
   <title>Lily + Claude Code — Lily Design System</title>
   <meta
     name="description"
-    content="30 Claude Skills give Claude Code a curated, loadable entry point into Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for the headless library and the *-picker helpers."
+    content="38 Claude Skills give Claude Code a curated, loadable entry point into Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for the headless library and the *-picker helpers."
   />
 </svelte:head>
 
@@ -38,23 +38,21 @@
     </li>
     <li>
       <strong>Framework umbrella</strong> — "What's available for
-      {`{framework}`}, and which piece do I need?" — 8, one
+      {`{framework}`}, and which piece do I need?" — 9, one
       <code>{`{framework}`}-skill</code> each
     </li>
     <li>
       <strong>Headless / helpers</strong> — "How exactly do I use
-      {`{framework}`}'s components / *-picker helpers?" — 16, one
+      {`{framework}`}'s components / *-picker helpers?" — 18, one
       <code>{`{framework}`}-headless-skill</code> and one
       <code>{`{framework}`}-helpers-skill</code> each
     </li>
   </ul>
 
-  <h2>The eight frameworks</h2>
+  <h2>9 frameworks</h2>
   <p>
-    Every framework gets the same three-deep stack. The umbrella skill maps
-    all of that framework's real subprojects — including the example app,
-    which neither of its two sibling skills covers — and points down into
-    them rather than repeating their contracts.
+    Each row links to three skills. The umbrella skill guides you to the headless
+    and helpers skills and covers the framework’s example app where available.
   </p>
 
   <table>
@@ -131,30 +129,33 @@
     </tbody>
   </table>
   <p>
-    Web Components is the one exception in both directions: its headless
-    catalog is a deliberate 639-of-674 scope (native custom elements, no
-    framework runtime; the other 35 components are permanently excluded), and there is no Web Components example app yet — its
-    umbrella skill says so rather than implying one exists. A ninth catalog,
-    Alpine.js, is covered by a headless skill
-    (lily-design-system-alpine-headless-skill) for all 674 components, but it
-    has no helpers or example app yet, so it has no umbrella or helpers skill.
+    Web Components has no example app yet. Its headless catalog includes 639 of the
+    674 components. The other 35 are permanently excluded from the native custom element catalog.
   </p>
 
+  <h2><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill">Alpine.js</a></h2>
+  <p>One skill covers the components, helpers and example app.</p>
+
+  <h2>Native apps</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill">.NET MAUI</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill">SwiftUI (Swift)</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill">Jetpack Compose (Kotlin)</a></li>
+  </ul>
+
+  <h2>Tasks</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install">Install Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component">Add a component to Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme">Create a theme</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap">Migrate from Bootstrap</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey">Build a multi-step user journey</a></li>
+  </ul>
+
   <h2>Add one skill</h2>
-  <p>
-    Each skill is a <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a>
-    file — plus supporting files, no build step. Clone the one you need into wherever your Claude Code setup loads
-    skills from (see the official docs linked above for your project's or
-    account's skills directory):
-  </p>
+  <p>Clone the <a href="https://github.com/LilyDesignSystem/lily-design-system">Lily Design System</a> repository to get all 38 skills. This example opens the Svelte skill folder.</p>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <pre tabindex="0"><code>{`git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill`}</code></pre>
-  <p>
-    Working across several frameworks, or on the monorepo itself? Clone the
-    <a href="https://github.com/LilyDesignSystem/lily-design-system">canonical monorepo</a>
-    instead — every one of the 30 skills already lives at its root, alongside
-    the headless libraries, the helpers catalogs, and the example apps they
-    describe.
-  </p>
+  <p>Copy the entire folder containing <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> into your agent’s skills directory.</p>
 </section>

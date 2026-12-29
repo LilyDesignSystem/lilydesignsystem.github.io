@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills dod Claude Code kurētu, ielādējamu ieejas punktu Lily Design System — vispārīgi jēdzieni, jumta prasmes katram ietvaram un dziļas prasmes katram apakšprojektam bezgalvas bibliotēkai un *-picker palīgiem.
+Description: 38 Claude Skills dod Claude Code kurētu, ielādējamu ieejas punktu Lily Design System — vispārīgi jēdzieni, jumta prasmes katram ietvaram un dziļas prasmes katram apakšprojektam bezgalvas bibliotēkai un *-picker palīgiem.
 
 # Prasmes MI aģentos padara Lily vēl vieglāku
 
@@ -13,10 +13,10 @@ Lily piegādā fokusētas prasmes — vispārīgas, katram ietvaram un katram ap
 Katrs līmenis atbild uz citu jautājumu. Ielādējiet vispārīgo prasmi, kad vēl nepazīstat Lily. Ielādējiet ietvara prasmi, kad pazīstat savu ietvaru, bet nezināt, kurš apakšprojekts jums vajadzīgs. Ielādējiet headless-skill vai helpers-skill tieši, kad jau precīzi zināt, ar ko strādājat.
 
 - **Vispārīgā / uzturētāja** — „Kas ir Lily?” / „Kā ir uzbūvēts šis monorepo?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Ietvara jumts** — „Kas ir pieejams {framework} un kura daļa man vajadzīga?” — 8, katram viena `{framework}-skill`
-- **Bezgalvas / palīgi** — „Kā precīzi izmantot {framework} komponentes / *-picker palīgus?” — 16, katram viena `{framework}-headless-skill` un viena `{framework}-helpers-skill`
+- **Ietvara jumts** — „Kas ir pieejams {framework} un kura daļa man vajadzīga?” — 9, katram viena `{framework}-skill`
+- **Bezgalvas / palīgi** — „Kā precīzi izmantot {framework} komponentes / *-picker palīgus?” — 18, katram viena `{framework}-headless-skill` un viena `{framework}-helpers-skill`
 
-## Astoņi ietvari
+## 9 ietvari
 
 Katrs ietvars saņem to pašu trīs līmeņu kaudzi. Jumta prasme kartē visus šī ietvara reālos apakšprojektus — ieskaitot paraugu lietotni, ko neaptver neviena no tās divām māsu prasmēm — un norāda uz tiem lejup, nevis atkārto to līgumus.
 
@@ -34,13 +34,31 @@ Katrs ietvars saņem to pašu trīs līmeņu kaudzi. Jumta prasme kartē visus �
 
 Web Components ir vienīgais izņēmums abos virzienos: tā bezgalvas katalogam ir apzināts apjoms 639 no 674 (dabiskie pielāgotie elementi, nav ietvara izpildlaika; atlikušās 35 komponentes ir pastāvīgi izslēgtas), un Web Components paraugu lietotnes vēl nav — tā jumta prasme to saka, nevis netieši norāda, ka tāda ir.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Viena prasme aptver komponentus, palīgrīkus un lietotnes piemēru.
+
+## Vietējās lietotnes
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Uzdevumi
+
+- [Instalēt Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Pievienot komponentu sistēmai Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Izveidot motīvu](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Pāriet no Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Izveidot lietotāja ceļu vairākos soļos](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Pievienojiet vienu prasmi
 
-Katra prasme ir [`SKILL.md`](https://code.claude.com/docs/en/skills) fails — plus atbalsta faili, nav būvēšanas soļa. Klonējiet vajadzīgo tur, no kurienes jūsu Claude Code iestatījums ielādē prasmes (skatiet augstāk saistīto oficiālo dokumentāciju par jūsu projekta vai konta prasmju direktoriju):
+Klonējiet [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) repozitoriju, lai iegūtu visas 38 prasmes. Šajā piemērā tiek atvērta Svelte prasmes mape.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Strādājat ar vairākiem ietvariem vai pašu monorepo? Tā vietā klonējiet [kanonisko monorepo](https://github.com/LilyDesignSystem/lily-design-system) — visas 30 prasmes jau atrodas tā saknē, blakus bezgalvas bibliotēkām, palīgu katalogiem un paraugu lietotnēm, ko tās apraksta.
+Kopējiet visu mapi, kurā ir [`SKILL.md`](https://code.claude.com/docs/en/skills), sava aģenta prasmju direktorijā.

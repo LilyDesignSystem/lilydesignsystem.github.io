@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills menehi Claude Code lawang mlebu sing wis dipilih lan bisa dimuat menyang Lily Design System — konsèp umum, kaprigelan payung saben framework, lan kaprigelan jero saben subproyèk kanggo pustaka tanpa sirah lan pembantu *-picker.
+Description: 38 Claude Skills menehi Claude Code lawang mlebu sing wis dipilih lan bisa dimuat menyang Lily Design System — konsèp umum, kaprigelan payung saben framework, lan kaprigelan jero saben subproyèk kanggo pustaka tanpa sirah lan pembantu *-picker.
 
 # Kaprigelan ing agèn AI ndadèkaké Lily luwih gampang
 
@@ -13,10 +13,10 @@ Lily nyedhiyakaké kaprigelan sing fokus — umum, saben framework, lan saben su
 Saben tingkat njawab pitakon sing béda. Muat kaprigelan umum nalika sampéyan durung ngerti Lily. Muat kaprigelan framework nalika sampéyan ngerti framework sampéyan nanging ora ngerti subproyèk endi sing dibutuhaké. Muat headless-skill utawa helpers-skill langsung nalika sampéyan wis ngerti persis apa sing lagi dikerjakaké.
 
 - **Umum / pangreksa** — “Apa kuwi Lily?” / “Kepriyé monorepo iki disusun?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Payung framework** — “Apa sing kasedhiya kanggo {framework}, lan bagéan endi sing dibutuhaké?” — 8, siji `{framework}-skill` saben siji
-- **Tanpa sirah / pembantu** — “Kepriyé carané nggunakaké komponèn / pembantu *-picker {framework} kanthi pas?” — 16, siji `{framework}-headless-skill` lan siji `{framework}-helpers-skill` saben siji
+- **Payung framework** — “Apa sing kasedhiya kanggo {framework}, lan bagéan endi sing dibutuhaké?” — 9, siji `{framework}-skill` saben siji
+- **Tanpa sirah / pembantu** — “Kepriyé carané nggunakaké komponèn / pembantu *-picker {framework} kanthi pas?” — 18, siji `{framework}-headless-skill` lan siji `{framework}-helpers-skill` saben siji
 
-## Wolung framework
+## 9 framework
 
 Saben framework entuk tumpukan telung tingkat sing padha. Kaprigelan payung mapakaké kabèh subproyèk nyata saka framework kuwi — kalebu aplikasi conto, sing ora dicakup salah siji saka rong kaprigelan sedulurné — lan nuding mudhun menyang kuwi tinimbang ngulang kontraké.
 
@@ -34,13 +34,31 @@ Saben framework entuk tumpukan telung tingkat sing padha. Kaprigelan payung mapa
 
 Web Components iku siji-sijiné pangecualian ing rong arah: katalog tanpa sirahé duwé wilayah sing disengaja 639 saka 674 (elemèn kustom asli, ora ana runtime framework; 35 komponèn liyané dikecualèkaké permanèn), lan durung ana aplikasi conto Web Components — kaprigelan payungé ngomong ngono tinimbang nyiratké yèn ana.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Siji kaprigelan nyakup komponen, piranti pambiyantu lan aplikasi tuladha.
+
+## Aplikasi asli
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tugas
+
+- [Pasang Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Tambah komponen menyang Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Gawe tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Pindhah saka Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Gawe alur pangguna kanthi pirang-pirang langkah](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Tambahna siji kaprigelan
 
-Saben kaprigelan iku berkas [`SKILL.md`](https://code.claude.com/docs/en/skills) — ditambah berkas pendukung, ora ana langkah build. Kloning sing sampéyan butuhaké menyang panggonan sing dienggo persiyapan Claude Code sampéyan kanggo muat kaprigelan (delengen dokumentasi resmi sing ditautaké ing ndhuwur kanggo direktori kaprigelan proyèk utawa akun sampéyan):
+Klon repositori [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) kanggo njupuk kabeh 38 kaprigelan. Tuladha iki mbukak folder kaprigelan Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Makarya ing pirang-pirang framework, utawa ing monorepo dhéwé? Kloning [monorepo kanonik](https://github.com/LilyDesignSystem/lily-design-system) waé — kabèh 30 kaprigelan wis ana ing oyodé, jejer karo pustaka tanpa sirah, katalog pembantu, lan aplikasi conto sing diterangaké.
+Salin kabeh folder sing ngemot [`SKILL.md`](https://code.claude.com/docs/en/skills) menyang direktori kaprigelan agen sampeyan.

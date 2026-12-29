@@ -1,5 +1,5 @@
 <!-- title: Lily + Claude Code — Lily Design System -->
-<!-- description: 30 навичок Claude надають Claude Code добірну, придатну до завантаження точку входу до Lily Design System — загальні поняття, парасолькові навички для кожного фреймворку та глибокі навички для кожного підпроєкту «безголової» бібліотеки й допоміжних засобів *-picker. -->
+<!-- description: 38 навичок Claude надають Claude Code добірну, придатну до завантаження точку входу до Lily Design System — загальні поняття, парасолькові навички для кожного фреймворку та глибокі навички для кожного підпроєкту «безголової» бібліотеки й допоміжних засобів *-picker. -->
 <section class="page-intro">
   <h1>Навички для ШІ-агентів роблять Lily ще простішою</h1>
   <p class="page-intro-tagline">
@@ -24,14 +24,14 @@
       >
     </li>
     <li>
-      <strong>Парасолькова для фреймворку</strong> — «Що доступно для {framework} і який елемент мені потрібен?» — 8, по одній <code>{framework}-skill</code> на кожен
+      <strong>Парасолькова для фреймворку</strong> — «Що доступно для {framework} і який елемент мені потрібен?» — 9, по одній <code>{framework}-skill</code> на кожен
     </li>
     <li>
-      <strong>«Безголова» / допоміжні засоби</strong> — «Як саме користуватися компонентами / допоміжними засобами *-picker для {framework}?» — 16, по одній <code>{framework}-headless-skill</code> і одній <code>{framework}-helpers-skill</code> на кожен
+      <strong>«Безголова» / допоміжні засоби</strong> — «Як саме користуватися компонентами / допоміжними засобами *-picker для {framework}?» — 18, по одній <code>{framework}-headless-skill</code> і одній <code>{framework}-helpers-skill</code> на кожен
     </li>
   </ul>
 
-  <h2>Вісім фреймворків</h2>
+  <h2>9 фреймворків</h2>
   <p>
     Кожен фреймворк отримує той самий триглибинний стек. Парасолькова навичка зіставляє всі справжні підпроєкти цього фреймворку — включно з прикладом застосунку, якого не охоплює жодна з двох сусідніх навичок — і вказує вниз на них, а не повторює їхні контракти.
   </p>
@@ -113,14 +113,28 @@
     Web Components — єдиний виняток в обидва боки: його «безголовий» каталог навмисно охоплює 639 із 674 (нативні кастомні елементи, без середовища виконання фреймворку; решта 35 компонентів назавжди виключені), а прикладу застосунку Web Components поки немає — його парасолькова навичка так і каже, а не натякає, що він існує.
   </p>
 
+  <h2><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill">Alpine.js</a></h2>
+  <p>Одна навичка охоплює компоненти, допоміжні інструменти та приклад застосунку.</p>
+
+  <h2>Нативні застосунки</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill">.NET MAUI</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill">SwiftUI (Swift)</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill">Jetpack Compose (Kotlin)</a></li>
+  </ul>
+
+  <h2>Завдання</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install">Установити Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component">Додати компонент до Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme">Створити тему</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap">Перейти з Bootstrap</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey">Створити багатоетапний шлях користувача</a></li>
+  </ul>
+
   <h2>Додайте одну навичку</h2>
-  <p>
-    Кожна навичка — це файл <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> плюс допоміжні файли, без кроку збирання. Клонуйте потрібну туди, звідки ваше налаштування Claude Code завантажує навички (див. офіційну документацію за посиланням вище щодо каталогу навичок вашого проєкту чи облікового запису):
-  </p>
-  
+  <p>Клонуйте репозиторій <a href="https://github.com/LilyDesignSystem/lily-design-system">Lily Design System</a>, щоб отримати всі 38 навичок. Цей приклад відкриває папку навички для Svelte.</p>
   <pre tabindex="0"><code>git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill</code></pre>
-  <p>
-    Працюєте з кількома фреймворками чи над самим монорепозиторієм? Клонуйте натомість <a href="https://github.com/LilyDesignSystem/lily-design-system">канонічний монорепозиторій</a> — усі 30 навичок уже лежать у його корені поруч із «безголовими» бібліотеками, каталогами допоміжних засобів і прикладами застосунків, які вони описують.
-  </p>
+  <p>Скопіюйте всю папку з файлом <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> у каталог навичок свого агента.</p>
 </section>

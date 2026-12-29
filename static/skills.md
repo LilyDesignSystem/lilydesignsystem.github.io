@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills give Claude Code a curated, loadable entry point into Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for the headless library and the *-picker helpers.
+Description: 38 Claude Skills give Claude Code a curated, loadable entry point into Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for the headless library and the *-picker helpers.
 
 # Skills on AI agents make Lily even easier
 
@@ -13,12 +13,12 @@ Lily ships focused skills — general, per-framework, and per-subproject — so 
 Each tier answers a different question. Load the general skill when you don't know Lily yet. Load a framework skill when you know your framework but not which subproject you need. Load a headless-skill or helpers-skill directly when you already know exactly what you're working on.
 
 - **General / maintainer** — "What is Lily?" / "How is this monorepo put together?" — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework umbrella** — "What's available for {framework}, and which piece do I need?" — 8, one `{framework}-skill` each
-- **Headless / helpers** — "How exactly do I use {framework}'s components / *-picker helpers?" — 16, one `{framework}-headless-skill` and one `{framework}-helpers-skill` each
+- **Framework umbrella** — "What's available for {framework}, and which piece do I need?" — 9, one `{framework}-skill` each
+- **Headless / helpers** — "How exactly do I use {framework}'s components / *-picker helpers?" — 18, one `{framework}-headless-skill` and one `{framework}-helpers-skill` each
 
-## The eight frameworks
+## 9 frameworks
 
-Every framework gets the same three-deep stack. The umbrella skill maps all of that framework's real subprojects — including the example app, which neither of its two sibling skills covers — and points down into them rather than repeating their contracts.
+Each row links to three skills. The umbrella skill guides you to the headless and helpers skills and covers the framework’s example app where available.
 
 | Framework | Umbrella | Headless | Helpers |
 | --- | --- | --- | --- |
@@ -32,15 +32,33 @@ Every framework gets the same three-deep stack. The umbrella skill maps all of t
 | Vue | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
 | Web Components | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components is the one exception in both directions: its headless catalog is a deliberate 639-of-674 scope (native custom elements, no framework runtime; the other 35 components are permanently excluded), and there is no Web Components example app yet — its umbrella skill says so rather than implying one exists. A ninth catalog, Alpine.js, is covered by a headless skill (lily-design-system-alpine-headless-skill) for all 674 components, but it has no helpers or example app yet, so it has no umbrella or helpers skill.
+Web Components has no example app yet. Its headless catalog includes 639 of the 674 components. The other 35 are permanently excluded from the native custom element catalog.
+
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+One skill covers the components, helpers and example app.
+
+## Native apps
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tasks
+
+- [Install Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Add a component to Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Create a theme](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migrate from Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Build a multi-step user journey](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
 
 ## Add one skill
 
-Each skill is a [`SKILL.md`](https://code.claude.com/docs/en/skills) file — plus supporting files, no build step. Clone the one you need into wherever your Claude Code setup loads skills from (see the official docs linked above for your project's or account's skills directory):
+Clone the [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) repository to get all 38 skills. This example opens the Svelte skill folder.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Working across several frameworks, or on the monorepo itself? Clone the [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) instead — every one of the 30 skills already lives at its root, alongside the headless libraries, the helpers catalogs, and the example apps they describe.
+Copy the entire folder containing [`SKILL.md`](https://code.claude.com/docs/en/skills) into your agent’s skills directory.

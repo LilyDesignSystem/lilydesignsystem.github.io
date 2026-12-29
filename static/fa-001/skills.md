@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: ۳۰ Claude Skill یک نقطهٔ ورود گزینش‌شده و بارگذاری‌شدنی به Lily Design System به Claude Code می‌دهند — مفاهیم عمومی، مهارت‌های چتر برای هر چارچوب، و مهارت‌های عمیق برای هر زیرپروژه، برای کتابخانهٔ بدون‌سر و یاریگرهای *-picker.
+Description: ۳۸ Claude Skill یک نقطهٔ ورود گزینش‌شده و بارگذاری‌شدنی به Lily Design System به Claude Code می‌دهند — مفاهیم عمومی، مهارت‌های چتر برای هر چارچوب، و مهارت‌های عمیق برای هر زیرپروژه، برای کتابخانهٔ بدون‌سر و یاریگرهای *-picker.
 
 # مهارت‌ها روی عامل‌های هوش مصنوعی Lily را باز هم آسان‌تر می‌کنند
 
@@ -13,10 +13,10 @@ Lily مهارت‌های متمرکز عرضه می‌کند — عمومی، ب
 هر سطح به پرسش دیگری پاسخ می‌دهد. وقتی هنوز Lily را نمی‌شناسید مهارت عمومی را بارگذاری کنید. وقتی چارچوبتان را می‌شناسید اما نمی‌دانید کدام زیرپروژه لازم است، مهارت چارچوب را بارگذاری کنید. وقتی دقیقاً می‌دانید روی چه کار می‌کنید، headless-skill یا helpers-skill را مستقیماً بارگذاری کنید.
 
 - **عمومی / نگهدار** — «Lily چیست؟» / «این مونورپو چگونه ساخته شده؟» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **چتر چارچوب** — «برای {framework} چه چیزی موجود است و کدام بخش را لازم دارم؟» — ۸ مورد، به‌ازای هر کدام یک `{framework}-skill`
-- **بدون‌سر / یاریگرها** — «دقیقاً چگونه از مؤلفه‌ها / یاریگرهای *-picker چارچوب {framework} استفاده کنم؟» — ۱۶ مورد، به‌ازای هر کدام یک `{framework}-headless-skill` و یک `{framework}-helpers-skill`
+- **چتر چارچوب** — «برای {framework} چه چیزی موجود است و کدام بخش را لازم دارم؟» — ۹ مورد، به‌ازای هر کدام یک `{framework}-skill`
+- **بدون‌سر / یاریگرها** — «دقیقاً چگونه از مؤلفه‌ها / یاریگرهای *-picker چارچوب {framework} استفاده کنم؟» — ۱۸ مورد، به‌ازای هر کدام یک `{framework}-headless-skill` و یک `{framework}-helpers-skill`
 
-## هشت چارچوب
+## ۹ چارچوب
 
 هر چارچوب همان پشتهٔ سه‌لایه را دارد. مهارت چتر همهٔ زیرپروژه‌های واقعی آن چارچوب را نقشه‌برداری می‌کند — از جمله برنامهٔ نمونه، که هیچ‌یک از دو مهارت هم‌نیایش پوشش نمی‌دهد — و به‌جای تکرار قراردادهایشان، به پایین به آن‌ها اشاره می‌کند.
 
@@ -32,15 +32,33 @@ Lily مهارت‌های متمرکز عرضه می‌کند — عمومی، ب
 | Vue | [مهارت](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [مهارت](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [مهارت](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
 | Web Components | [مهارت](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [مهارت](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [مهارت](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components تنها استثنا در هر دو جهت است: فهرست بدون‌سر آن عمداً دامنه‌ای ۵۳۶ از ۵۷۱ دارد (عناصر سفارشی بومی، بدون زمان اجرای چارچوب؛ ۳۵ مؤلفهٔ دیگر برای همیشه کنار گذاشته شده‌اند)، و هنوز برنامهٔ نمونهٔ Web Components وجود ندارد — مهارت چتر آن به‌جای اشارهٔ ضمنی به وجود چنین چیزی، همین را می‌گوید.
+Web Components تنها استثنا در هر دو جهت است: فهرست بدون‌سر آن عمداً دامنه‌ای ۶۳۹ از ۶۷۴ دارد (عناصر سفارشی بومی، بدون زمان اجرای چارچوب؛ ۳۵ مؤلفهٔ دیگر برای همیشه کنار گذاشته شده‌اند)، و هنوز برنامهٔ نمونهٔ Web Components وجود ندارد — مهارت چتر آن به‌جای اشارهٔ ضمنی به وجود چنین چیزی، همین را می‌گوید.
+
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+یک مهارت، مؤلفه‌ها، ابزارهای کمکی و برنامهٔ نمونه را پوشش می‌دهد.
+
+## برنامه‌های بومی
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## کارها
+
+- [نصب Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [افزودن مؤلفه به Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [ساخت پوسته](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [مهاجرت از Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [ساخت مسیر چندمرحله‌ای کاربر](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
 
 ## یک مهارت اضافه کنید
 
-هر مهارت یک فایل [`SKILL.md`](https://code.claude.com/docs/en/skills) است — به‌علاوهٔ فایل‌های پشتیبان، بدون گام ساخت. آنچه نیاز دارید به جایی کلون کنید که تنظیمات Claude Code شما مهارت‌ها را از آن بارگذاری می‌کند (برای پوشهٔ مهارت‌های پروژه یا حساب‌تان مستندات رسمی پیوندشده در بالا را ببینید):
+برای دریافت هر ۳۸ مهارت، مخزن [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) را شبیه‌سازی کنید. این مثال پوشهٔ مهارت Svelte را باز می‌کند.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-روی چند چارچوب کار می‌کنید، یا روی خود مونورپو؟ به‌جای آن [مونورپوی متعارف](https://github.com/LilyDesignSystem/lily-design-system) را کلون کنید — هر ۳۰ مهارت از قبل در ریشهٔ آن‌اند، در کنار کتابخانه‌های بدون‌سر، فهرست‌های یاریگر و برنامه‌های نمونه‌ای که توصیف می‌کنند.
+کل پوشهٔ حاوی [`SKILL.md`](https://code.claude.com/docs/en/skills) را در پوشهٔ مهارت‌های عامل خود کپی کنید.

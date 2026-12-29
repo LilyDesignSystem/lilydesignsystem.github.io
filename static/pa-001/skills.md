@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills, Claude Code ਨੂੰ Lily Design System ਵਿੱਚ ਇੱਕ ਚੁਣਿਆ, ਲੋਡ ਕਰਨ ਯੋਗ ਪ੍ਰਵੇਸ਼ ਬਿੰਦੂ ਦਿੰਦੇ ਹਨ — ਆਮ ਸੰਕਲਪ, ਪ੍ਰਤੀ-ਫ੍ਰੇਮਵਰਕ ਛਤਰੀ ਹੁਨਰ, ਅਤੇ ਹੈੱਡਲੈੱਸ ਲਾਇਬ੍ਰੇਰੀ ਤੇ *-picker ਸਹਾਇਕਾਂ ਲਈ ਪ੍ਰਤੀ-ਉਪ-ਪ੍ਰੋਜੈਕਟ ਡੂੰਘੇ ਹੁਨਰ।
+Description: 38 Claude Skills, Claude Code ਨੂੰ Lily Design System ਵਿੱਚ ਇੱਕ ਚੁਣਿਆ, ਲੋਡ ਕਰਨ ਯੋਗ ਪ੍ਰਵੇਸ਼ ਬਿੰਦੂ ਦਿੰਦੇ ਹਨ — ਆਮ ਸੰਕਲਪ, ਪ੍ਰਤੀ-ਫ੍ਰੇਮਵਰਕ ਛਤਰੀ ਹੁਨਰ, ਅਤੇ ਹੈੱਡਲੈੱਸ ਲਾਇਬ੍ਰੇਰੀ ਤੇ *-picker ਸਹਾਇਕਾਂ ਲਈ ਪ੍ਰਤੀ-ਉਪ-ਪ੍ਰੋਜੈਕਟ ਡੂੰਘੇ ਹੁਨਰ।
 
 # AI ਏਜੰਟਾਂ ਉੱਤੇ ਹੁਨਰ Lily ਨੂੰ ਹੋਰ ਵੀ ਆਸਾਨ ਬਣਾਉਂਦੇ ਹਨ
 
@@ -13,10 +13,10 @@ Lily ਕੇਂਦ੍ਰਿਤ ਹੁਨਰ ਦਿੰਦਾ ਹੈ — ਆਮ, �
 ਹਰ ਦਰਜਾ ਵੱਖਰੇ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿੰਦਾ ਹੈ। ਜਦੋਂ ਤੁਸੀਂ Lily ਨੂੰ ਅਜੇ ਨਹੀਂ ਜਾਣਦੇ ਤਾਂ ਆਮ ਹੁਨਰ ਲੋਡ ਕਰੋ। ਜਦੋਂ ਤੁਸੀਂ ਆਪਣਾ ਫ੍ਰੇਮਵਰਕ ਜਾਣਦੇ ਹੋ ਪਰ ਇਹ ਨਹੀਂ ਕਿ ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਉਪ-ਪ੍ਰੋਜੈਕਟ ਚਾਹੀਦਾ ਹੈ ਤਾਂ ਫ੍ਰੇਮਵਰਕ ਹੁਨਰ ਲੋਡ ਕਰੋ। ਜਦੋਂ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਠੀਕ ਜਾਣਦੇ ਹੋ ਕਿ ਤੁਸੀਂ ਕਿਸ ਉੱਤੇ ਕੰਮ ਕਰ ਰਹੇ ਹੋ ਤਾਂ headless-skill ਜਾਂ helpers-skill ਸਿੱਧਾ ਲੋਡ ਕਰੋ।
 
 - **ਆਮ / ਸੰਭਾਲਕਰਤਾ** — “Lily ਕੀ ਹੈ?” / “ਇਹ ਮੋਨੋਰੈਪੋ ਕਿਵੇਂ ਬਣਿਆ ਹੈ?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ਫ੍ਰੇਮਵਰਕ ਛਤਰੀ** — “{framework} ਲਈ ਕੀ ਉਪਲਬਧ ਹੈ, ਅਤੇ ਮੈਨੂੰ ਕਿਹੜਾ ਹਿੱਸਾ ਚਾਹੀਦਾ ਹੈ?” — 8, ਹਰੇਕ ਲਈ ਇੱਕ `{framework}-skill`
-- **ਹੈੱਡਲੈੱਸ / ਸਹਾਇਕ** — “ਮੈਂ {framework} ਦੇ ਕੰਪੋਨੈਂਟ / *-picker ਸਹਾਇਕ ਠੀਕ ਕਿਵੇਂ ਵਰਤਾਂ?” — 16, ਹਰੇਕ ਲਈ ਇੱਕ `{framework}-headless-skill` ਅਤੇ ਇੱਕ `{framework}-helpers-skill`
+- **ਫ੍ਰੇਮਵਰਕ ਛਤਰੀ** — “{framework} ਲਈ ਕੀ ਉਪਲਬਧ ਹੈ, ਅਤੇ ਮੈਨੂੰ ਕਿਹੜਾ ਹਿੱਸਾ ਚਾਹੀਦਾ ਹੈ?” — 9, ਹਰੇਕ ਲਈ ਇੱਕ `{framework}-skill`
+- **ਹੈੱਡਲੈੱਸ / ਸਹਾਇਕ** — “ਮੈਂ {framework} ਦੇ ਕੰਪੋਨੈਂਟ / *-picker ਸਹਾਇਕ ਠੀਕ ਕਿਵੇਂ ਵਰਤਾਂ?” — 18, ਹਰੇਕ ਲਈ ਇੱਕ `{framework}-headless-skill` ਅਤੇ ਇੱਕ `{framework}-helpers-skill`
 
-## ਅੱਠ ਫ੍ਰੇਮਵਰਕ
+## 9 ਫ੍ਰੇਮਵਰਕ
 
 ਹਰ ਫ੍ਰੇਮਵਰਕ ਨੂੰ ਉਹੀ ਤਿੰਨ-ਪਰਤ ਸਟੈਕ ਮਿਲਦਾ ਹੈ। ਛਤਰੀ ਹੁਨਰ ਉਸ ਫ੍ਰੇਮਵਰਕ ਦੇ ਸਾਰੇ ਅਸਲ ਉਪ-ਪ੍ਰੋਜੈਕਟਾਂ ਦਾ ਨਕਸ਼ਾ ਬਣਾਉਂਦਾ ਹੈ — ਉਦਾਹਰਨ ਐਪ ਸਮੇਤ, ਜਿਸ ਨੂੰ ਇਸ ਦੇ ਦੋਵੇਂ ਭੈਣ ਹੁਨਰਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਕਵਰ ਨਹੀਂ ਕਰਦਾ — ਅਤੇ ਉਨ੍ਹਾਂ ਦੇ ਇਕਰਾਰਨਾਮੇ ਦੁਹਰਾਉਣ ਦੀ ਬਜਾਏ ਉਨ੍ਹਾਂ ਵੱਲ ਹੇਠਾਂ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ।
 
@@ -34,13 +34,31 @@ Lily ਕੇਂਦ੍ਰਿਤ ਹੁਨਰ ਦਿੰਦਾ ਹੈ — ਆਮ, �
 
 Web Components ਦੋਵੇਂ ਦਿਸ਼ਾਵਾਂ ਵਿੱਚ ਇਕੱਲਾ ਅਪਵਾਦ ਹੈ: ਇਸ ਦਾ ਹੈੱਡਲੈੱਸ ਕੈਟਾਲਾਗ 674 ਵਿੱਚੋਂ 639 ਦਾ ਜਾਣ-ਬੁੱਝ ਕੇ ਦਾਇਰਾ ਹੈ (ਨੇਟਿਵ ਕਸਟਮ ਐਲੀਮੈਂਟ, ਕੋਈ ਫ੍ਰੇਮਵਰਕ ਰਨਟਾਈਮ ਨਹੀਂ; ਬਾਕੀ 35 ਕੰਪੋਨੈਂਟ ਸਥਾਈ ਤੌਰ ਤੇ ਬਾਹਰ ਹਨ), ਅਤੇ ਅਜੇ ਕੋਈ Web Components ਉਦਾਹਰਨ ਐਪ ਨਹੀਂ ਹੈ — ਇਸ ਦਾ ਛਤਰੀ ਹੁਨਰ ਇਹ ਦੱਸਦਾ ਹੈ ਬਜਾਏ ਇਹ ਇਸ਼ਾਰਾ ਕਰਨ ਦੇ ਕਿ ਇੱਕ ਹੈ।
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+ਇੱਕੋ ਹੁਨਰ ਵਿੱਚ ਭਾਗ, ਸਹਾਇਕ ਅਤੇ ਉਦਾਹਰਨ ਐਪ ਸ਼ਾਮਲ ਹਨ।
+
+## ਨੇਟਿਵ ਐਪਾਂ
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## ਕੰਮ
+
+- [Lily ਇੰਸਟਾਲ ਕਰੋ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily ਵਿੱਚ ਭਾਗ ਜੋੜੋ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [ਥੀਮ ਬਣਾਓ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap ਤੋਂ ਮਾਈਗ੍ਰੇਟ ਕਰੋ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [ਕਈ ਪੜਾਵਾਂ ਵਾਲੀ ਵਰਤੋਂਕਾਰ ਯਾਤਰਾ ਬਣਾਓ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## ਇੱਕ ਹੁਨਰ ਜੋੜੋ
 
-ਹਰ ਹੁਨਰ ਇੱਕ [`SKILL.md`](https://code.claude.com/docs/en/skills) ਫਾਈਲ ਹੈ — ਨਾਲ ਸਹਾਇਕ ਫਾਈਲਾਂ, ਕੋਈ ਬਿਲਡ ਕਦਮ ਨਹੀਂ। ਜੋ ਤੁਹਾਨੂੰ ਚਾਹੀਦਾ ਹੈ ਉਹ ਉੱਥੇ ਕਲੋਨ ਕਰੋ ਜਿੱਥੋਂ ਤੁਹਾਡਾ Claude Code ਸੈੱਟਅੱਪ ਹੁਨਰ ਲੋਡ ਕਰਦਾ ਹੈ (ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਜਾਂ ਖਾਤੇ ਦੀ ਹੁਨਰ ਡਾਇਰੈਕਟਰੀ ਲਈ ਉੱਪਰ ਲਿੰਕ ਕੀਤੇ ਅਧਿਕਾਰਤ ਦਸਤਾਵੇਜ਼ ਵੇਖੋ):
+ਸਾਰੇ 38 ਹੁਨਰ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) ਦੀ ਰਿਪੋਜ਼ਿਟਰੀ ਕਲੋਨ ਕਰੋ। ਇਹ ਉਦਾਹਰਨ Svelte ਹੁਨਰ ਦਾ ਫੋਲਡਰ ਖੋਲ੍ਹਦੀ ਹੈ।
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ਕਈ ਫ੍ਰੇਮਵਰਕਾਂ ਵਿੱਚ, ਜਾਂ ਮੋਨੋਰੈਪੋ ਉੱਤੇ ਹੀ ਕੰਮ ਕਰ ਰਹੇ ਹੋ? ਇਸ ਦੀ ਬਜਾਏ [ਮਿਆਰੀ ਮੋਨੋਰੈਪੋ](https://github.com/LilyDesignSystem/lily-design-system) ਕਲੋਨ ਕਰੋ — ਸਾਰੇ 30 ਹੁਨਰ ਪਹਿਲਾਂ ਹੀ ਇਸ ਦੀ ਰੂਟ ਵਿੱਚ ਹਨ, ਹੈੱਡਲੈੱਸ ਲਾਇਬ੍ਰੇਰੀਆਂ, ਸਹਾਇਕ ਕੈਟਾਲਾਗਾਂ ਅਤੇ ਉਦਾਹਰਨ ਐਪਾਂ ਦੇ ਨਾਲ ਜਿਨ੍ਹਾਂ ਦਾ ਇਹ ਵਰਣਨ ਕਰਦੇ ਹਨ।
+[`SKILL.md`](https://code.claude.com/docs/en/skills) ਵਾਲਾ ਪੂਰਾ ਫੋਲਡਰ ਆਪਣੇ ਏਜੰਟ ਦੀ ਹੁਨਰ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਕਾਪੀ ਕਰੋ।
